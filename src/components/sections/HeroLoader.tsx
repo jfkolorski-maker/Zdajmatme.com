@@ -17,6 +17,13 @@ export function HeroLoader({ state, barRef }: { state: "loading" | "leaving" | "
       aria-live="polite"
       className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-night text-white transition-[opacity,visibility] duration-500 ease-out ${state === "leaving" ? "invisible opacity-0" : ""}`}
     >
+      {/* before the first paint: arriving from one of our own pages (full page load) skips the screen */}
+      <script
+        dangerouslySetInnerHTML={{
+          __html:
+            "(function(){try{if(document.referrer&&new URL(document.referrer).host===location.host)document.documentElement.classList.add('zm-skip-loader')}catch(e){}})();",
+        }}
+      />
       <noscript>
         <style>{"#hero-loader{display:none}"}</style>
       </noscript>

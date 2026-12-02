@@ -154,9 +154,21 @@ function SoundButton({ muted, onClick, className = "" }: { muted: boolean; onCli
   );
 }
 
+/** The loading screen greets visitors from outside only: coming back to "/" from a subpage skips it
+ *  (client-side navigation via this flag, a full page load via the referrer check in HeroLoader). */
+let loaderShown = false;
+
 /** Loading-screen state: real download progress drives the bar; `ready` lifts the screen (once). */
 function useLoader() {
-  const [state, setState] = useState<"loading" | "leaving" | "done">("loading");
+  // first mount = server HTML being hydrated → loading; a later client-side visit to "/" → no screen
+  const [state, setState] = useState<"loading" | "leaving" | "done">(() => (loaderShown ? "done" : "loading"));
+  useEffect(() => {
+    loaderShown = true;
+    // already hidden by CSS before the first paint; just drop it from the DOM
+    if (!document.documentElement.classList.contains("zm-skip-loader")) return;
+    const t = window.setTimeout(() => setState("done"), 0);
+    return () => window.clearTimeout(t);
+  }, []);
   const barRef = useRef<HTMLSpanElement>(null);
   const shown = useRef(0.08);
   const progress = useCallback((p: number) => {

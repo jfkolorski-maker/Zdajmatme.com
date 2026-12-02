@@ -622,13 +622,16 @@ html.intro-skip #intro {
 .math { font-family: var(--font-math); font-style: italic; }
 
 /* ───────────────── Hero loading screen (until the hero film plays) ───────────────── */
-html:has(#hero-loader[data-state="loading"]),
-html:has(#hero-loader[data-state="loading"]) body {
+html:not(.zm-skip-loader):has(#hero-loader[data-state="loading"]),
+html:not(.zm-skip-loader):has(#hero-loader[data-state="loading"]) body {
   overflow: hidden;
 }
 /* the hero copy rises only once the loading screen lifts */
-html:has(#hero-loader[data-state="loading"]) .hero-rise {
+html:not(.zm-skip-loader):has(#hero-loader[data-state="loading"]) .hero-rise {
   animation-play-state: paused;
+}
+html.zm-skip-loader #hero-loader {
+  display: none;
 }
 /* Fail-safe: the loader can never stay on screen, even if JavaScript breaks. */
 #hero-loader {
