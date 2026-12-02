@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { ConsentBanner } from "@/components/ads/ConsentBanner";
 import { Tracking } from "@/components/ads/Tracking";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
@@ -32,7 +31,6 @@ export default function OnasPage() {
       </main>
       <Footer />
       <StickyCall />
-      <ConsentBanner />
     </Providers>
   );
 }

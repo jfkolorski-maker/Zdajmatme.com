@@ -1,4 +1,3 @@
-import { ConsentBanner } from "@/components/ads/ConsentBanner";
 import { Tracking } from "@/components/ads/Tracking";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
@@ -67,7 +66,6 @@ export default function LandingPage() {
       </main>
       <Footer />
       <StickyCall />
-      <ConsentBanner />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
     </Providers>
   );

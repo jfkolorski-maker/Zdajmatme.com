@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { ConsentBanner } from "@/components/ads/ConsentBanner";
 import { Tracking } from "@/components/ads/Tracking";
 import { KorForWhom, KorHero, KorPricing, KorWhy } from "@/components/korepetycje/KorSections";
 import { Footer } from "@/components/layout/Footer";
@@ -47,7 +46,6 @@ export default function KorepetycjePage() {
       </main>
       <Footer />
       <StickyCall />
-      <ConsentBanner />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
     </Providers>
   );

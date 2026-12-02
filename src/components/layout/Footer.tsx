@@ -1,7 +1,8 @@
 import Link from "next/link";
+import { CookieSettingsButton } from "@/components/ads/CookieSettingsButton";
 import { Icon } from "@/components/ui/icons";
 import { PhoneLink } from "@/components/ui/PhoneLink";
-import { BRAND } from "@/config/brand";
+import { BRAND, LEGAL } from "@/config/brand";
 import { OFFER } from "@/data/content";
 import { Logo } from "./Logo";
 
@@ -49,10 +50,11 @@ export function Footer() {
       </div>
       <div className="border-t border-white/10">
         <div className="shell flex flex-col items-center justify-between gap-2 py-5 text-sm text-white/55 sm:flex-row">
-          <span>© {new Date().getFullYear()} {BRAND.name}. Wszelkie prawa zastrzeżone.</span>
-          <span className="flex gap-5">
-            <a href={BRAND.privacyUrl} className="inline-flex min-h-11 items-center hover:text-white">Polityka prywatności</a>
-            <a href="/regulamin" className="inline-flex min-h-11 items-center hover:text-white">Regulamin</a>
+          <span className="text-center sm:text-left">© {new Date().getFullYear()} {BRAND.name} · {LEGAL.shortName}</span>
+          <span className="flex flex-wrap justify-center gap-x-5">
+            <Link href={BRAND.privacyUrl} className="inline-flex min-h-11 items-center hover:text-white">Polityka prywatności i cookies</Link>
+            <Link href="/regulamin" className="inline-flex min-h-11 items-center hover:text-white">Regulamin</Link>
+            <CookieSettingsButton className="inline-flex min-h-11 cursor-pointer items-center hover:text-white" />
           </span>
         </div>
       </div>

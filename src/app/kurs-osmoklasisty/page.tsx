@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { ConsentBanner } from "@/components/ads/ConsentBanner";
 import { Tracking } from "@/components/ads/Tracking";
 import { E8Enrol, E8Hero, E8Info, E8Pricing, E8Schedule } from "@/components/kurs8/E8Sections";
 import { Footer } from "@/components/layout/Footer";
@@ -47,7 +46,6 @@ export default function Kurs8Page() {
       </main>
       <Footer />
       <StickyCall />
-      <ConsentBanner />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
     </Providers>
   );
