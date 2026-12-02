@@ -73,9 +73,24 @@ function HeroFilm({ videoRef: ref }: { videoRef: React.RefObject<HTMLVideoElemen
       started = true;
       if (visible) void playInline(v);
     };
+    // Loading screen up (first visit): fetch the film right away and tell the screen how far it got.
+    const loading = document.documentElement.classList.contains("zm-loading");
+    const ready = () => {
+      window.__zmHeroReady = true;
+      window.dispatchEvent(new Event("zm:hero-ready"));
+    };
+    const onProgress = () => {
+      if (!v.duration || !v.buffered.length) return;
+      const ahead = v.buffered.end(v.buffered.length - 1) / Math.min(v.duration, 4);
+      window.dispatchEvent(new CustomEvent("zm:hero-progress", { detail: 30 + 62 * Math.min(1, ahead) }));
+    };
+    v.addEventListener("progress", onProgress);
+    v.addEventListener("playing", ready, { once: true });
+    if (reduce) ready();
     let t = 0;
     const onLoad = () => (t = window.setTimeout(start, 250));
-    if (document.readyState === "complete") onLoad();
+    if (loading) start();
+    else if (document.readyState === "complete") onLoad();
     else window.addEventListener("load", onLoad, { once: true });
     const io = new IntersectionObserver(
       ([e]) => {
@@ -90,6 +105,8 @@ function HeroFilm({ videoRef: ref }: { videoRef: React.RefObject<HTMLVideoElemen
       io.disconnect();
       window.clearTimeout(t);
       window.removeEventListener("load", onLoad);
+      v.removeEventListener("progress", onProgress);
+      v.removeEventListener("playing", ready);
     };
   }, [ref]);
 

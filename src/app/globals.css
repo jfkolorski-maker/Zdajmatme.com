@@ -620,3 +620,38 @@ html.intro-skip #intro {
   .caret { animation: none; }
 }
 .math { font-family: var(--font-math); font-style: italic; }
+
+/* ───────── Loading screen (home page, as on zdajmatme.com) ───────── */
+#zm-preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #212121;
+  transition: opacity 0.5s ease-in-out, visibility 0.5s;
+  /* no-JS safety: never stays on screen */
+  animation: zm-preloader-failsafe 0.5s ease-out 7s forwards;
+}
+#zm-preloader.is-out {
+  opacity: 0;
+  visibility: hidden;
+}
+html.zm-skip-loader #zm-preloader {
+  display: none;
+}
+html.zm-loading,
+html.zm-loading body {
+  overflow: hidden;
+}
+/* the hero entrance waits for the loading screen, so nobody misses it */
+html.zm-loading .hero-rise {
+  animation-play-state: paused;
+}
+@keyframes zm-preloader-failsafe {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}

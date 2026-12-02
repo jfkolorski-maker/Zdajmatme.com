@@ -2,6 +2,7 @@ import { ConsentBanner } from "@/components/ads/ConsentBanner";
 import { Tracking } from "@/components/ads/Tracking";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
+import { Preloader } from "@/components/layout/Preloader";
 import { StickyCall } from "@/components/layout/StickyCall";
 import { Providers } from "@/components/Providers";
 import { About } from "@/components/sections/About";
@@ -52,6 +53,7 @@ const jsonLd = {
 export default function LandingPage() {
   return (
     <Providers>
+      <Preloader />
       <Tracking />
       <Header />
       <main>

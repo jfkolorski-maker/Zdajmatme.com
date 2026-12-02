@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { FadeUp, RevealText } from "@/components/motion/Reveal";
 import { Icon } from "@/components/ui/icons";
 import { VIDEO } from "@/data/content";
@@ -19,16 +19,35 @@ export function VideoLesson({
   poster = VIDEO.poster,
 }: { title?: string; accent?: string[]; youtubeId?: string; poster?: string } = {}) {
   const [play, setPlay] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
+  const frame = useRef<HTMLIFrameElement>(null);
+
+  // auto-pause: leaving the section pauses the lesson (YouTube iframe API via postMessage)
+  useEffect(() => {
+    const el = box.current;
+    if (!play || !el) return;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) return;
+        frame.current?.contentWindow?.postMessage(JSON.stringify({ event: "command", func: "pauseVideo", args: [] }), "*");
+      },
+      { threshold: 0.2 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [play]);
+
   return (
     <section id="lekcja" aria-labelledby="video-title" className="section-y bg-surface text-white">
       <div className="shell">
         <RevealText id="video-title" text={title} accent={accent} className="t-h2 text-center" />
         <FadeUp soft className="mx-auto mt-7 max-w-4xl md:mt-10">
-          <div className="relative aspect-video overflow-hidden rounded-[22px] bg-night ring-[5px] ring-accent shadow-[0_0_0_8px_rgba(255,165,80,0.14),0_0_48px_-10px_rgba(255,165,80,0.55)] md:ring-[6px]">
+          <div ref={box} className="relative aspect-video overflow-hidden rounded-[22px] bg-night ring-[5px] ring-accent shadow-[0_0_0_8px_rgba(255,165,80,0.14),0_0_48px_-10px_rgba(255,165,80,0.55)] md:ring-[6px]">
             {play ? (
               <iframe
+                ref={frame}
                 className="absolute inset-0 h-full w-full"
-                src={`https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&rel=0&modestbranding=1&playsinline=1`}
+                src={`https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&rel=0&modestbranding=1&playsinline=1&enablejsapi=1`}
                 title="Przykładowa lekcja – film"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                 allowFullScreen
