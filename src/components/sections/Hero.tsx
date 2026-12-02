@@ -57,7 +57,7 @@ function Typewriter({ words }: { words: readonly string[] }) {
  * Hero film (Oliwia + a problem solved on the tablet). Autoplays muted, inline and in a loop – the only way
  * browsers allow autoplay – with a large sound toggle. The page opens on the ZdajMatme loading screen
  * (HeroLoader), so the film starts downloading right away and the loader lifts once it really plays.
- * `onReady` fires once: on the first `playing`, or when playback is impossible (reduced motion, iPhone
+ * `onReady` fires once: on the first `playing`, or when playback is impossible (iPhone
  * Low Power Mode, a network error) – then the poster (first frame) stays. Pauses when scrolled away.
  */
 function HeroFilm({ videoRef: ref, onReady, onProgress }: { videoRef: React.RefObject<HTMLVideoElement | null>; onReady: () => void; onProgress: (p: number) => void }) {
@@ -66,18 +66,21 @@ function HeroFilm({ videoRef: ref, onReady, onProgress }: { videoRef: React.RefO
   useEffect(() => {
     const v = ref.current;
     if (!v) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      onReady();
-      return;
-    }
     const onBuffer = () => {
       if (v.duration > 0 && v.buffered.length) onProgress(v.buffered.end(v.buffered.length - 1) / v.duration);
     };
     v.addEventListener("progress", onBuffer);
     v.addEventListener("error", onReady, true);
+    // the film starts on its own, muted (the only autoplay browsers allow) – also with "reduce motion" on
     void playInline(v).then((ok) => {
       if (!ok) onReady();
     });
+    // blocked autoplay (iPhone Low Power Mode, data saver): the visitor's first touch, scroll or key starts it
+    const kick = () => {
+      if (v.paused) void playInline(v);
+    };
+    const gestures = ["pointerdown", "touchend", "keydown", "scroll"] as const;
+    gestures.forEach((g) => window.addEventListener(g, kick, { once: true, passive: true }));
     const io = new IntersectionObserver(
       ([e]) => {
         if (!e.isIntersecting) v.pause();
@@ -88,6 +91,7 @@ function HeroFilm({ videoRef: ref, onReady, onProgress }: { videoRef: React.RefO
     io.observe(v);
     return () => {
       io.disconnect();
+      gestures.forEach((g) => window.removeEventListener(g, kick));
       v.removeEventListener("progress", onBuffer);
       v.removeEventListener("error", onReady, true);
     };
@@ -118,10 +122,9 @@ function HeroFilm({ videoRef: ref, onReady, onProgress }: { videoRef: React.RefO
   );
 }
 
-/** Mute state of the hero film; the first unmute restarts it so the greeting is heard. */
+/** Mute state of the hero film; "Włącz dźwięk" always restarts it from the beginning, with sound. */
 function useSound(ref: React.RefObject<HTMLVideoElement | null>) {
   const [muted, setMuted] = useState(true);
-  const heard = useRef(false);
   const toggle = () => {
     const v = ref.current;
     if (!v) return;
@@ -129,10 +132,7 @@ function useSound(ref: React.RefObject<HTMLVideoElement | null>) {
     v.muted = next;
     setMuted(next);
     if (!next) {
-      if (!heard.current) {
-        heard.current = true;
-        v.currentTime = 0;
-      }
+      v.currentTime = 0;
       void v.play().catch(() => {});
     }
     track({ name: "cta_click", placement: "hero_video", label: next ? "sound_off" : "sound_on" });
@@ -140,15 +140,20 @@ function useSound(ref: React.RefObject<HTMLVideoElement | null>) {
   return { muted, toggle };
 }
 
+/** Muted: a large orange "Włącz dźwięk" button that is hard to miss. With sound: a small "Wycisz" pill. */
 function SoundButton({ muted, onClick, className = "" }: { muted: boolean; onClick: () => void; className?: string }) {
   return (
     <button
       type="button"
       onClick={onClick}
       aria-pressed={!muted}
-      className={`h-12 items-center gap-2 whitespace-nowrap rounded-full bg-black/45 px-4 text-[0.88rem] font-semibold text-white ring-1 ring-white/25 backdrop-blur-md transition-colors hover:bg-black/60 active:scale-95 ${className}`}
+      className={`items-center justify-center whitespace-nowrap rounded-full font-bold transition-[background-color,transform] active:scale-95 ${
+        muted
+          ? "sound-cta h-14 gap-2.5 bg-accent px-7 text-[1.05rem] text-night ring-2 ring-white/70 hover:bg-accent-bright md:h-16 md:px-8 md:text-[1.15rem]"
+          : "h-11 gap-2 bg-black/45 px-4 text-[0.88rem] font-semibold text-white ring-1 ring-white/25 backdrop-blur-md hover:bg-black/60"
+      } ${className}`}
     >
-      <Icon name={muted ? "soundOff" : "soundOn"} size={19} className="text-accent" />
+      <Icon name={muted ? "soundOff" : "soundOn"} size={muted ? 24 : 18} className={muted ? "text-night" : "text-accent"} />
       {muted ? "Włącz dźwięk" : "Wycisz"}
     </button>
   );
@@ -208,7 +213,7 @@ export function Hero() {
         <div className="absolute inset-x-0 top-0 aspect-[9/16] w-full md:relative md:order-2 md:w-auto md:aspect-[9/16] md:h-[min(62svh,32rem)] lg:h-[min(76svh,46rem)] md:overflow-hidden md:rounded-[24px] md:shadow-[0_40px_90px_-40px_rgba(0,0,0,0.9)] md:ring-1 md:ring-white/10">
           <HeroFilm videoRef={videoRef} onReady={loader.ready} onProgress={loader.progress} />
           {/* desktop: sound toggle at the bottom edge of the film card */}
-          <SoundButton muted={sound.muted} onClick={sound.toggle} className="absolute bottom-4 left-1/2 z-20 hidden -translate-x-1/2 md:inline-flex" />
+          <SoundButton muted={sound.muted} onClick={sound.toggle} className="absolute bottom-5 left-1/2 z-20 hidden -translate-x-1/2 md:inline-flex" />
           {/* phones: shade only at the bottom, where the copy sits */}
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(30,34,40,0.35)_0%,rgba(30,34,40,0)_14%,rgba(30,34,40,0)_46%,rgba(30,34,40,0.8)_70%,rgba(30,34,40,0.96)_100%)] md:hidden" />
         </div>
@@ -216,7 +221,7 @@ export function Hero() {
         {/* copy */}
         <div className="pointer-events-none relative z-10 flex min-h-[100svh] flex-col justify-end md:order-1 md:block md:min-h-0">
           <div className="shell pointer-events-auto pb-4 pt-28 text-center [text-shadow:0_2px_16px_rgba(30,34,40,0.7)] md:w-auto md:p-0 md:text-left md:[text-shadow:none]">
-            <div className="mb-3 flex justify-end md:hidden">
+            <div className="mb-4 flex justify-center md:hidden">
               <SoundButton muted={sound.muted} onClick={sound.toggle} className="inline-flex" />
             </div>
             <h1 id="hero-title" aria-label={`${HERO.title} ${HERO.words[0]}`} className="font-bold leading-[1.1] tracking-[-0.03em] text-[clamp(1.6rem,6.8vw,3.4rem)] md:max-w-[34rem]">
