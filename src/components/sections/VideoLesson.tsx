@@ -10,8 +10,11 @@ import { track } from "@/lib/ads/track";
 /**
  * Przykładowa lekcja – just the title and the film. Thumbnail = the film's own YouTube thumbnail
  * (served from our domain, so nothing loads from Google until play). Bright orange frame.
- * On tap: youtube-nocookie with autoplay.
+ * On tap: youtube-nocookie with autoplay. Scrolling the film out of view pauses it (IFrame API
+ * postMessage, enabled by `enablejsapi=1`); it does not resume by itself – the viewer taps play again.
  */
+const YT_ORIGIN = "https://www.youtube-nocookie.com";
+
 export function VideoLesson({
   title = VIDEO.title,
   accent = ["lekcja"],
@@ -19,21 +22,21 @@ export function VideoLesson({
   poster = VIDEO.poster,
 }: { title?: string; accent?: string[]; youtubeId?: string; poster?: string } = {}) {
   const [play, setPlay] = useState(false);
-  const box = useRef<HTMLDivElement>(null);
   const frame = useRef<HTMLIFrameElement>(null);
 
-  // auto-pause: leaving the section pauses the lesson (YouTube iframe API via postMessage)
   useEffect(() => {
-    const el = box.current;
-    if (!play || !el) return;
+    const f = frame.current;
+    if (!play || !f) return;
     const io = new IntersectionObserver(
       ([e]) => {
-        if (e.isIntersecting) return;
-        frame.current?.contentWindow?.postMessage(JSON.stringify({ event: "command", func: "pauseVideo", args: [] }), "*");
+        // Fullscreen playback is still "watching", even if the page behind it reports the frame as hidden.
+        const doc = document as Document & { webkitFullscreenElement?: Element | null };
+        if (e.isIntersecting || doc.fullscreenElement || doc.webkitFullscreenElement) return;
+        f.contentWindow?.postMessage(JSON.stringify({ event: "command", func: "pauseVideo", args: [] }), YT_ORIGIN);
       },
-      { threshold: 0.2 },
+      { threshold: 0.25 },
     );
-    io.observe(el);
+    io.observe(f);
     return () => io.disconnect();
   }, [play]);
 
@@ -42,12 +45,12 @@ export function VideoLesson({
       <div className="shell">
         <RevealText id="video-title" text={title} accent={accent} className="t-h2 text-center" />
         <FadeUp soft className="mx-auto mt-7 max-w-4xl md:mt-10">
-          <div ref={box} className="relative aspect-video overflow-hidden rounded-[22px] bg-night ring-[5px] ring-accent shadow-[0_0_0_8px_rgba(255,165,80,0.14),0_0_48px_-10px_rgba(255,165,80,0.55)] md:ring-[6px]">
+          <div className="relative aspect-video overflow-hidden rounded-[22px] bg-night ring-[5px] ring-accent shadow-[0_0_0_8px_rgba(255,165,80,0.14),0_0_48px_-10px_rgba(255,165,80,0.55)] md:ring-[6px]">
             {play ? (
               <iframe
                 ref={frame}
                 className="absolute inset-0 h-full w-full"
-                src={`https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&rel=0&modestbranding=1&playsinline=1&enablejsapi=1`}
+                src={`${YT_ORIGIN}/embed/${youtubeId}?autoplay=1&rel=0&modestbranding=1&playsinline=1&enablejsapi=1`}
                 title="Przykładowa lekcja – film"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                 allowFullScreen
