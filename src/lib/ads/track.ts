@@ -8,12 +8,14 @@
  */
 import type { Consent } from "@/lib/consent";
 
-export const GADS_ID = process.env.NEXT_PUBLIC_GADS_ID || "";
+/** Google Tag Manager container (GTM-…). When set, GA4 and Google Ads tags live in the container and the direct IDs below are ignored. */
+export const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || "";
+export const GADS_ID = GTM_ID ? "" : process.env.NEXT_PUBLIC_GADS_ID || "";
 export const META_PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID || "";
 const LEAD_LABEL = process.env.NEXT_PUBLIC_GADS_LEAD_LABEL || "";
 const CALL_LABEL = process.env.NEXT_PUBLIC_GADS_CALL_LABEL || "";
-export const GA4_ID = process.env.NEXT_PUBLIC_GA4_ID || "";
-export const TRACKING_ENABLED = Boolean(GADS_ID || GA4_ID || META_PIXEL_ID);
+export const GA4_ID = GTM_ID ? "" : process.env.NEXT_PUBLIC_GA4_ID || "";
+export const TRACKING_ENABLED = Boolean(GTM_ID || GADS_ID || GA4_ID || META_PIXEL_ID);
 
 type Fn = (...args: unknown[]) => void;
 declare global {
@@ -41,7 +43,13 @@ export type TrackEvent =
 export function track(e: TrackEvent) {
   if (typeof window === "undefined") return;
   const { name, ...params } = e;
-  gtag("event", name, params);
+  if (GTM_ID) {
+    // Tag Manager: a plain dataLayer event, matched by Custom Event triggers in the container.
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: name, ...params });
+  } else {
+    gtag("event", name, params);
+  }
   switch (name) {
     case "phone_click":
       if (GADS_ID && CALL_LABEL) gtag("event", "conversion", { send_to: `${GADS_ID}/${CALL_LABEL}` });
@@ -54,7 +62,7 @@ export function track(e: TrackEvent) {
       fbq("trackCustom", "QuizComplete");
       break;
     case "lead_submit":
-      gtag("event", "generate_lead", { currency: "PLN" });
+      if (!GTM_ID) gtag("event", "generate_lead", { currency: "PLN" });
       if (GADS_ID && LEAD_LABEL) gtag("event", "conversion", { send_to: `${GADS_ID}/${LEAD_LABEL}`, transaction_id: e.transactionId });
       fbq("track", "Lead");
       break;
