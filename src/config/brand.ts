@@ -35,7 +35,7 @@ export const LEGAL = {
   /** Locative, used as "z siedzibą w …". */
   seat: "Warszawie",
   address: process.env.NEXT_PUBLIC_LEGAL_ADDRESS || "ul. Prymasa Augusta Hlonda 10B/10, 02-972 Warszawa",
-  court: process.env.NEXT_PUBLIC_LEGAL_COURT || "Sąd Rejonowy dla m.st. Warszawy w Warszawie, [UZUPEŁNIJ: XII/XIII/XIV] Wydział Gospodarczy Krajowego Rejestru Sądowego",
+  court: process.env.NEXT_PUBLIC_LEGAL_COURT || "Sąd Rejonowy dla m.st. Warszawy w Warszawie, XIII Wydział Gospodarczy Krajowego Rejestru Sądowego",
   krs: "0001192386",
   nip: "9512629088",
   regon: "542640501",
