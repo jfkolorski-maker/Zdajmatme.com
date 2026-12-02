@@ -34,12 +34,12 @@ export const LEGAL = {
   shortName: "ZDAJ TO sp. z o.o.",
   /** Locative, used as "z siedzibą w …". */
   seat: "Warszawie",
-  address: process.env.NEXT_PUBLIC_LEGAL_ADDRESS || "[UZUPEŁNIJ: ulica i numer, kod pocztowy] Warszawa",
+  address: process.env.NEXT_PUBLIC_LEGAL_ADDRESS || "ul. Prymasa Augusta Hlonda 10B/10, 02-972 Warszawa",
   court: process.env.NEXT_PUBLIC_LEGAL_COURT || "Sąd Rejonowy dla m.st. Warszawy w Warszawie, [UZUPEŁNIJ: XII/XIII/XIV] Wydział Gospodarczy Krajowego Rejestru Sądowego",
   krs: "0001192386",
   nip: "9512629088",
   regon: "542640501",
-  capital: process.env.NEXT_PUBLIC_LEGAL_CAPITAL || "[UZUPEŁNIJ: np. 5 000,00 zł]",
+  capital: process.env.NEXT_PUBLIC_LEGAL_CAPITAL || "5 000,00 zł",
   /** Date the current versions of the policy and terms take effect. */
   effectiveFrom: "2 grudnia 2026 r.",
 } as const;
