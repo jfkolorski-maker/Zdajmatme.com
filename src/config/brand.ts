@@ -27,7 +27,6 @@ export const BRAND = {
 /**
  * Operator of the site (KRS 0001192386, data given by the owner on 2026-12-02).
  * KSH art. 206 requires seat + address, registry court, KRS, NIP and share capital on the website.
- * Fields marked [UZUPEŁNIJ] are still missing – they are visible on the legal pages on purpose.
  */
 export const LEGAL = {
   name: "ZDAJ TO spółka z ograniczoną odpowiedzialnością",

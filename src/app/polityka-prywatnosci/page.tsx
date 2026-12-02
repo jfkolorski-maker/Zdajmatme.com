@@ -77,10 +77,9 @@ export default function PrivacyPage() {
       <p>Dane powierzamy wyłącznie podmiotom, które pomagają nam prowadzić działalność, na podstawie umów powierzenia lub ich warunków ochrony danych:</p>
       <ul>
         <li>hosting serwisu – Vercel Inc.,</li>
-        <li>system obsługi zgłoszeń (CRM) – [UZUPEŁNIJ: dostawca, np. Base44 / Google],</li>
-        <li>poczta e-mail i dokumenty – Google (Gmail, Google Workspace),</li>
+        <li>poczta e-mail i ewidencja zgłoszeń – Google (Gmail, Arkusze Google),</li>
         <li>zajęcia online – Microsoft (Microsoft Teams),</li>
-        <li>księgowość – [UZUPEŁNIJ: biuro rachunkowe / program księgowy],</li>
+        <li>biuro rachunkowe, które prowadzi naszą księgowość,</li>
         <li>po wyrażeniu zgody na cookies – Google Ireland Ltd. (Google Analytics, Google Ads) i Meta Platforms Ireland Ltd. (Facebook, Instagram),</li>
         <li>po kliknięciu „odtwórz” przy filmie „Przykładowa lekcja” – Google (YouTube, tryb youtube-nocookie.com).</li>
       </ul>
