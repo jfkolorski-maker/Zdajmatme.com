@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { HeroLoader } from "@/components/sections/HeroLoader";
 import { Icon } from "@/components/ui/icons";
 import { PhoneLink } from "@/components/ui/PhoneLink";
 import { BRAND } from "@/config/brand";
@@ -54,65 +55,47 @@ function Typewriter({ words }: { words: readonly string[] }) {
 
 /**
  * Hero film (Oliwia + a problem solved on the tablet). Autoplays muted, inline and in a loop – the only way
- * browsers allow autoplay – with a large sound toggle. The poster (first frame) is server-rendered
- * underneath, so the first paint never waits for the video. Pauses when scrolled away.
+ * browsers allow autoplay – with a large sound toggle. The page opens on the ZdajMatme loading screen
+ * (HeroLoader), so the film starts downloading right away and the loader lifts once it really plays.
+ * `onReady` fires once: on the first `playing`, or when playback is impossible (reduced motion, iPhone
+ * Low Power Mode, a network error) – then the poster (first frame) stays. Pauses when scrolled away.
  */
-function HeroFilm({ videoRef: ref }: { videoRef: React.RefObject<HTMLVideoElement | null> }) {
+function HeroFilm({ videoRef: ref, onReady, onProgress }: { videoRef: React.RefObject<HTMLVideoElement | null>; onReady: () => void; onProgress: (p: number) => void }) {
   const [playing, setPlaying] = useState(false);
 
   useEffect(() => {
     const v = ref.current;
     if (!v) return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let started = false;
-    let visible = true;
-    // The film (~1 MB) starts downloading only after the page has loaded, so it never competes with the
-    // first paint; the server-rendered first frame (poster image) covers the gap.
-    const start = () => {
-      if (started || reduce) return;
-      started = true;
-      if (visible) void playInline(v);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      onReady();
+      return;
+    }
+    const onBuffer = () => {
+      if (v.duration > 0 && v.buffered.length) onProgress(v.buffered.end(v.buffered.length - 1) / v.duration);
     };
-    // Loading screen up (first visit): fetch the film right away and tell the screen how far it got.
-    const loading = document.documentElement.classList.contains("zm-loading");
-    const ready = () => {
-      window.__zmHeroReady = true;
-      window.dispatchEvent(new Event("zm:hero-ready"));
-    };
-    const onProgress = () => {
-      if (!v.duration || !v.buffered.length) return;
-      const ahead = v.buffered.end(v.buffered.length - 1) / Math.min(v.duration, 4);
-      window.dispatchEvent(new CustomEvent("zm:hero-progress", { detail: 30 + 62 * Math.min(1, ahead) }));
-    };
-    v.addEventListener("progress", onProgress);
-    v.addEventListener("playing", ready, { once: true });
-    if (reduce) ready();
-    let t = 0;
-    const onLoad = () => (t = window.setTimeout(start, 250));
-    if (loading) start();
-    else if (document.readyState === "complete") onLoad();
-    else window.addEventListener("load", onLoad, { once: true });
+    v.addEventListener("progress", onBuffer);
+    v.addEventListener("error", onReady, true);
+    void playInline(v).then((ok) => {
+      if (!ok) onReady();
+    });
     const io = new IntersectionObserver(
       ([e]) => {
-        visible = e.isIntersecting;
-        if (!visible) v.pause();
-        else if (started || !v.muted) void v.play().catch(() => {});
+        if (!e.isIntersecting) v.pause();
+        else void v.play().catch(() => {});
       },
       { threshold: 0.25 },
     );
     io.observe(v);
     return () => {
       io.disconnect();
-      window.clearTimeout(t);
-      window.removeEventListener("load", onLoad);
-      v.removeEventListener("progress", onProgress);
-      v.removeEventListener("playing", ready);
+      v.removeEventListener("progress", onBuffer);
+      v.removeEventListener("error", onReady, true);
     };
-  }, [ref]);
+  }, [ref, onReady, onProgress]);
 
   return (
     <>
-      {/* first frame – the LCP element, painted from the server HTML */}
+      {/* first frame of the film – painted from the server HTML, shown until the film plays */}
       <Image src={VIDEO.poster} alt="" fill priority sizes="(min-width: 768px) 26rem, 100vw" className="object-cover" />
       <video
         ref={ref}
@@ -120,9 +103,12 @@ function HeroFilm({ videoRef: ref }: { videoRef: React.RefObject<HTMLVideoElemen
         muted
         loop
         playsInline
-        preload="none"
+        preload="auto"
         disablePictureInPicture
-        onPlaying={() => setPlaying(true)}
+        onPlaying={() => {
+          setPlaying(true);
+          onReady();
+        }}
         aria-label="Film: Oliwia z ZdajMatme.com rozwiązuje zadanie z procentów na tablecie"
       >
         <source src={VIDEO.webm} type="video/webm" />
@@ -168,16 +154,59 @@ function SoundButton({ muted, onClick, className = "" }: { muted: boolean; onCli
   );
 }
 
+/** The loading screen greets visitors from outside only: coming back to "/" from a subpage skips it
+ *  (client-side navigation via this flag, a full page load via the referrer check in HeroLoader). */
+let loaderShown = false;
+
+/** Loading-screen state: real download progress drives the bar; `ready` lifts the screen (once). */
+function useLoader() {
+  // first mount = server HTML being hydrated → loading; a later client-side visit to "/" → no screen
+  const [state, setState] = useState<"loading" | "leaving" | "done">(() => (loaderShown ? "done" : "loading"));
+  useEffect(() => {
+    loaderShown = true;
+    // already hidden by CSS before the first paint; just drop it from the DOM
+    if (!document.documentElement.classList.contains("zm-skip-loader")) return;
+    const t = window.setTimeout(() => setState("done"), 0);
+    return () => window.clearTimeout(t);
+  }, []);
+  const barRef = useRef<HTMLSpanElement>(null);
+  const shown = useRef(0.08);
+  const progress = useCallback((p: number) => {
+    // never go backwards, keep the last stretch for the moment the film actually plays
+    const next = Math.max(shown.current, Math.min(0.92, p));
+    shown.current = next;
+    if (barRef.current) barRef.current.style.transform = `scaleX(${next})`;
+  }, []);
+  const ready = useCallback(() => {
+    if (barRef.current) barRef.current.style.transform = "scaleX(1)";
+    setState((s) => (s === "loading" ? "leaving" : s));
+  }, []);
+  useEffect(() => {
+    if (state !== "leaving") return;
+    const t = window.setTimeout(() => setState("done"), 650);
+    return () => window.clearTimeout(t);
+  }, [state]);
+  // a slow connection never holds the page: after 6 s the poster takes over and the film fades in later
+  useEffect(() => {
+    const t = window.setTimeout(ready, 6000);
+    return () => window.clearTimeout(t);
+  }, [ready]);
+  return { state, barRef, progress, ready };
+}
+
 /** Phones: full-screen film, copy + buttons at the bottom. Desktop: copy left, the portrait film as a card on the right. */
 export function Hero() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const sound = useSound(videoRef);
+  const loader = useLoader();
   return (
+    <>
+    <HeroLoader state={loader.state} barRef={loader.barRef} />
     <section id="start" aria-labelledby="hero-title" className="relative overflow-hidden bg-night text-white">
       <div className="md:shell md:grid md:min-h-[min(100svh,58rem)] md:grid-cols-[1fr_auto] md:items-center md:gap-14 md:pb-12 md:pt-[6.5rem]">
         {/* film: full-bleed background on phones, portrait card on desktop */}
         <div className="absolute inset-x-0 top-0 aspect-[9/16] w-full md:relative md:order-2 md:w-auto md:aspect-[9/16] md:h-[min(62svh,32rem)] lg:h-[min(76svh,46rem)] md:overflow-hidden md:rounded-[24px] md:shadow-[0_40px_90px_-40px_rgba(0,0,0,0.9)] md:ring-1 md:ring-white/10">
-          <HeroFilm videoRef={videoRef} />
+          <HeroFilm videoRef={videoRef} onReady={loader.ready} onProgress={loader.progress} />
           {/* desktop: sound toggle at the bottom edge of the film card */}
           <SoundButton muted={sound.muted} onClick={sound.toggle} className="absolute bottom-4 left-1/2 z-20 hidden -translate-x-1/2 md:inline-flex" />
           {/* phones: shade only at the bottom, where the copy sits */}
@@ -229,5 +258,6 @@ export function Hero() {
         </div>
       </div>
     </section>
+    </>
   );
 }

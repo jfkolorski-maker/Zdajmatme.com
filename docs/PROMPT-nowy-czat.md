@@ -33,7 +33,7 @@ Kontynuujemy pracę nad stroną **ZdajMatme.com** (korepetycje i kursy z matemat
 - Jeden pomarańcz: #FFA550. Tła ciemnoszare (night/surface), nagłówek ciemniejszy. Kafelki, ceny, FAQ, „Najważniejsze informacje” i terminarz: **białe karty** (jaśniej, czytelniej) z **pomarańczową obwódką** (`border-2 border-accent`, zaokrąglone ~28px). Linie podziału też pomarańczowe.
 - Paski przesuwane w bok (oferta, proces, opinie): bez animacji wjazdu pojedynczych kart (podskakiwały przy przesuwaniu) – animuje się tylko cały pasek.
 - Quiz bez odpowiedzi „Jeszcze nie wiem” (usunięte z oferty i poziomu). Podpis Oliwii wszędzie: „Założycielka – ZdajMatme.com” (`BRAND.owner.role`).
-- Ekran ładowania jak na zdajmatme.com (`src/components/layout/Preloader.tsx`, tylko strona główna, tylko przy wejściu z zewnątrz): czeka na film w hero, maks. 5 s.
+- Ekran ładowania w stylu ZdajMatme (`src/components/sections/HeroLoader.tsx`, stan w `Hero.tsx`, tylko strona główna, nie przy powrocie z podstron): logo, symbole matematyczne, pasek postępu wg buforowania filmu hero; znika, gdy film rusza (maks. 6 s, awaryjnie CSS po 9 s).
 - Film hero: SDR BT.709 (oryginał był HDR/HLG – stąd wyblakła okładka); okładka = pierwsza klatka filmu. Filmy pauzują się po wyjechaniu z sekcji (hero: IntersectionObserver; YouTube: postMessage pauseVideo).
 - Bez numeracji sekcji i etapów („01”, „Etap 01” itp.).
 - „Pierwsza lekcja” (nie „lekcja próbna”). Zajęcia na **Microsoft Teams** (nie ZOOM).
