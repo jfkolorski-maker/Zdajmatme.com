@@ -24,6 +24,25 @@ export const BRAND = {
   },
 } as const;
 
+/**
+ * Operator of the site (KRS 0001192386, data given by the owner on 2026-12-02).
+ * KSH art. 206 requires seat + address, registry court, KRS, NIP and share capital on the website.
+ */
+export const LEGAL = {
+  name: "ZDAJ TO spółka z ograniczoną odpowiedzialnością",
+  shortName: "ZDAJ TO sp. z o.o.",
+  /** Locative, used as "z siedzibą w …". */
+  seat: "Warszawie",
+  address: process.env.NEXT_PUBLIC_LEGAL_ADDRESS || "ul. Prymasa Augusta Hlonda 10B/10, 02-972 Warszawa",
+  court: process.env.NEXT_PUBLIC_LEGAL_COURT || "Sąd Rejonowy dla m.st. Warszawy w Warszawie, XIII Wydział Gospodarczy Krajowego Rejestru Sądowego",
+  krs: "0001192386",
+  nip: "9512629088",
+  regon: "542640501",
+  capital: process.env.NEXT_PUBLIC_LEGAL_CAPITAL || "5 000,00 zł",
+  /** Date the current versions of the policy and terms take effect. */
+  effectiveFrom: "2 grudnia 2026 r.",
+} as const;
+
 /** tel: link – Polish numbers get +48. */
 export const telHref = (phone: string = BRAND.phone) => {
   const d = phone.replace(/[^\d+]/g, "");

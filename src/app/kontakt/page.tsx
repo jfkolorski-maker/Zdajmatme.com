@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { ConsentBanner } from "@/components/ads/ConsentBanner";
 import { Tracking } from "@/components/ads/Tracking";
 import { KontaktDirect, KontaktHero } from "@/components/kontakt/KontaktSections";
 import { Footer } from "@/components/layout/Footer";
@@ -28,7 +27,6 @@ export default function KontaktPage() {
       </main>
       <Footer />
       <StickyCall />
-      <ConsentBanner />
     </Providers>
   );
 }

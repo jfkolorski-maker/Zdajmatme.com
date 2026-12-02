@@ -620,3 +620,43 @@ html.intro-skip #intro {
   .caret { animation: none; }
 }
 .math { font-family: var(--font-math); font-style: italic; }
+
+/* ───────────────── Hero loading screen (until the hero film plays) ───────────────── */
+html:not(.zm-skip-loader):has(#hero-loader[data-state="loading"]),
+html:not(.zm-skip-loader):has(#hero-loader[data-state="loading"]) body {
+  overflow: hidden;
+}
+/* the hero copy rises only once the loading screen lifts */
+html:not(.zm-skip-loader):has(#hero-loader[data-state="loading"]) .hero-rise {
+  animation-play-state: paused;
+}
+html.zm-skip-loader #hero-loader {
+  display: none;
+}
+/* Fail-safe: the loader can never stay on screen, even if JavaScript breaks. */
+#hero-loader {
+  animation: intro-failsafe 0.6s ease-out 9s forwards;
+}
+.loader-in {
+  animation: hero-rise 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes loader-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+    background: rgb(255 255 255 / 0.04);
+  }
+  50% {
+    transform: translateY(-6px);
+    background: rgb(255 165 80 / 0.12);
+  }
+}
+.loader-symbol {
+  animation: loader-bob 1.4s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .loader-symbol,
+  .loader-in {
+    animation: none;
+  }
+}
