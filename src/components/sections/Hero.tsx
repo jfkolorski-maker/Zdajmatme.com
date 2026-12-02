@@ -11,6 +11,9 @@ import { track } from "@/lib/ads/track";
 import { playInline } from "@/lib/video";
 
 const VIDEO = { mp4: "/video/hero.mp4", webm: "/video/hero.webm", poster: "/video/hero-poster.webp" };
+const VIDEO_HTML =
+  `<video class="absolute inset-x-0 bottom-px top-0 h-[calc(100%-1px)] w-full object-cover" autoplay muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture poster="${VIDEO.poster}" aria-label="Film: Oliwia z ZdajMatme.com rozwiązuje zadanie z procentów na tablecie">` +
+  `<source src="${VIDEO.webm}" type="video/webm"><source src="${VIDEO.mp4}" type="video/mp4"></video>`;
 
 /**
  * zdajmatme.com typewriter ("prosta" → "łatwa" → "intuicyjna"). The first word is server-rendered,
@@ -61,26 +64,34 @@ function Typewriter({ words }: { words: readonly string[] }) {
  * Low Power Mode, a network error) – then the poster (first frame) stays. Pauses when scrolled away.
  */
 function HeroFilm({ videoRef: ref, onReady, onProgress }: { videoRef: React.RefObject<HTMLVideoElement | null>; onReady: () => void; onProgress: (p: number) => void }) {
-  const [playing, setPlaying] = useState(false);
+  const wrapRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const v = ref.current;
+    const v = wrapRef.current?.querySelector("video");
     if (!v) return;
+    ref.current = v;
+    const onPlaying = () => onReady();
     const onBuffer = () => {
       if (v.duration > 0 && v.buffered.length) onProgress(v.buffered.end(v.buffered.length - 1) / v.duration);
     };
+    v.addEventListener("playing", onPlaying);
     v.addEventListener("progress", onBuffer);
     v.addEventListener("error", onReady, true);
+    // the browser may already have started it from the HTML (autoplay) before React woke up
+    if (!v.paused && v.readyState >= 3) onReady();
     // the film starts on its own, muted (the only autoplay browsers allow) – also with "reduce motion" on
     void playInline(v).then((ok) => {
       if (!ok) onReady();
     });
-    // blocked autoplay (iPhone Low Power Mode, data saver): the visitor's first touch, scroll or key starts it
-    const kick = () => {
+    // retry as soon as there is data (some browsers reject play() before that)
+    const retry = () => {
       if (v.paused) void playInline(v);
     };
+    v.addEventListener("loadeddata", retry);
+    v.addEventListener("canplay", retry);
+    // blocked autoplay (iPhone Low Power Mode, data saver): the visitor's first touch, scroll or key starts it
     const gestures = ["pointerdown", "touchend", "keydown", "scroll"] as const;
-    gestures.forEach((g) => window.addEventListener(g, kick, { once: true, passive: true }));
+    gestures.forEach((g) => window.addEventListener(g, retry, { once: true, passive: true }));
     const io = new IntersectionObserver(
       ([e]) => {
         if (!e.isIntersecting) v.pause();
@@ -91,7 +102,10 @@ function HeroFilm({ videoRef: ref, onReady, onProgress }: { videoRef: React.RefO
     io.observe(v);
     return () => {
       io.disconnect();
-      gestures.forEach((g) => window.removeEventListener(g, kick));
+      gestures.forEach((g) => window.removeEventListener(g, retry));
+      v.removeEventListener("loadeddata", retry);
+      v.removeEventListener("canplay", retry);
+      v.removeEventListener("playing", onPlaying);
       v.removeEventListener("progress", onBuffer);
       v.removeEventListener("error", onReady, true);
     };
@@ -101,23 +115,15 @@ function HeroFilm({ videoRef: ref, onReady, onProgress }: { videoRef: React.RefO
     <>
       {/* first frame of the film – painted from the server HTML, shown until the film plays */}
       <Image src={VIDEO.poster} alt="" fill priority sizes="(min-width: 768px) 26rem, 100vw" className="object-cover" />
-      <video
-        ref={ref}
-        className={`absolute inset-x-0 bottom-px top-0 h-[calc(100%-1px)] w-full object-cover transition-opacity duration-500 ${playing ? "opacity-100" : "opacity-0"}`}
-        muted
-        loop
-        playsInline
-        preload="auto"
-        disablePictureInPicture
-        onPlaying={() => {
-          setPlaying(true);
-          onReady();
-        }}
-        aria-label="Film: Oliwia z ZdajMatme.com rozwiązuje zadanie z procentów na tablecie"
-      >
-        <source src={VIDEO.webm} type="video/webm" />
-        <source src={VIDEO.mp4} type="video/mp4" />
-      </video>
+      {/* The <video> comes as raw HTML so `autoplay muted playsinline` are real attributes from the first byte
+          (React drops `muted` from server HTML, and iOS refuses muted autoplay without it). It is never hidden
+          with opacity: Safari does not autoplay invisible videos. Its poster is the same first frame. */}
+      <div
+        ref={wrapRef}
+        className="contents"
+        suppressHydrationWarning
+        dangerouslySetInnerHTML={{ __html: VIDEO_HTML }}
+      />
     </>
   );
 }
