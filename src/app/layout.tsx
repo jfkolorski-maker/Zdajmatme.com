@@ -6,6 +6,7 @@ import "@fontsource/poppins/600.css";
 import "@fontsource/poppins/700.css";
 import "./globals.css";
 import { AdsScripts } from "@/components/ads/AdsScripts";
+import { ConsentBanner } from "@/components/ads/ConsentBanner";
 import { BRAND } from "@/config/brand";
 
 export const metadata: Metadata = {
@@ -37,8 +38,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a href="#zapisy" className="skip-link">
           Przejdź do zapisów
         </a>
-        {children}
         <AdsScripts />
+        {children}
+        <ConsentBanner />
       </body>
     </html>
   );

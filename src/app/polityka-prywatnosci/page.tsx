@@ -1,64 +1,153 @@
 import type { Metadata } from "next";
-import { CompanyCard, H, LegalShell, SITE_HOST } from "@/components/legal/LegalShell";
-import { BRAND } from "@/config/brand";
+import { CookieSettingsButton } from "@/components/ads/CookieSettingsButton";
+import { CompanyCard, H, LegalShell, SITE_HOST, Table } from "@/components/legal/LegalShell";
+import { BRAND, LEGAL } from "@/config/brand";
 
 export const metadata: Metadata = {
-  title: "Polityka prywatności | ZdajMatme.com",
-  description: "Zasady przetwarzania danych osobowych i plików cookies w serwisie ZdajMatme.com.",
+  title: "Polityka prywatności i cookies | ZdajMatme.com",
+  description: "Kto administruje danymi w serwisie ZdajMatme.com, w jakim celu je przetwarzamy, jakie masz prawa i jak działają pliki cookies.",
   alternates: { canonical: `${BRAND.url}/polityka-prywatnosci` },
 };
 
-/** TODO: potwierdzić – wersja robocza do weryfikacji prawnej przed uruchomieniem kampanii. */
+const mail = <a href={`mailto:${BRAND.email}`}>{BRAND.email}</a>;
+
+/** Wersja do weryfikacji prawnej. Dane spółki: src/config/brand.ts (LEGAL). */
 export default function PrivacyPage() {
   return (
-    <LegalShell title="Polityka prywatności" updated="[UZUPEŁNIJ: data]">
-      <H n={1}>Administrator danych</H>
-      <p>Administratorem danych osobowych zbieranych w serwisie {SITE_HOST} jest:</p>
-      <CompanyCard />
+    <LegalShell title="Polityka prywatności i cookies" updated={LEGAL.effectiveFrom}>
+      <p className="mt-8">
+        Ta polityka wyjaśnia, jak przetwarzamy dane osobowe osób korzystających z serwisu {SITE_HOST} oraz jak używamy plików cookies. Stosujemy
+        rozporządzenie Parlamentu Europejskiego i Rady (UE) 2016/679 (RODO) oraz ustawę z dnia 12 lipca 2024 r. – Prawo komunikacji elektronicznej.
+      </p>
 
-      <H n={2}>Jakie dane i w jakim celu</H>
+      <H n={1}>Administrator danych</H>
+      <p>Administratorem Twoich danych osobowych jest:</p>
+      <CompanyCard />
+      <p className="mt-3">
+        {BRAND.name} to marka, pod którą {LEGAL.shortName} prowadzi zajęcia z matematyki. Nie wyznaczyliśmy inspektora ochrony danych – we wszystkich
+        sprawach dotyczących danych napisz na {mail} albo listownie na adres siedziby.
+      </p>
+
+      <H n={2}>Jakie dane przetwarzamy, w jakim celu i na jakiej podstawie</H>
       <ul>
         <li>
-          <strong>Obsługa zgłoszenia (pierwsza lekcja, kontakt)</strong> – imię, numer telefonu, opcjonalnie e-mail, preferowane godziny, treść wiadomości
-          oraz odpowiedzi z quizu (oferta, etap i poziom nauki, cel, termin startu). Podstawa: podjęcie działań na żądanie osoby, której dane dotyczą
-          (art. 6 ust. 1 lit. b RODO) oraz zgoda wyrażona w formularzu (art. 6 ust. 1 lit. a RODO).
+          <strong>Zgłoszenie na pierwszą lekcję lub kurs (quiz i formularz)</strong> – imię, numer telefonu, opcjonalnie e-mail, preferowany termin i godziny
+          kontaktu, treść wiadomości oraz odpowiedzi z quizu (rodzaj zajęć, klasa lub etap nauki, poziom, cel). Cel: kontakt zwrotny, dobór zajęć i
+          przygotowanie oferty. Podstawa: działania na Twoje żądanie przed zawarciem umowy (art. 6 ust. 1 lit. b RODO).
         </li>
         <li>
-          <strong>Informacje o ofercie</strong> – tylko po zaznaczeniu dobrowolnej zgody marketingowej (art. 6 ust. 1 lit. a RODO). Zgodę można wycofać w każdej chwili.
+          <strong>Kontakt telefoniczny i e-mailowy</strong> – dane, które podasz, dzwoniąc lub pisząc do nas. Cel: odpowiedź na wiadomość. Podstawa: nasz
+          prawnie uzasadniony interes, czyli prowadzenie korespondencji (art. 6 ust. 1 lit. f RODO).
         </li>
         <li>
-          <strong>Źródło zgłoszenia</strong> – parametry UTM i identyfikatory kliknięć reklam (np. GCLID), aby wiedzieć, z której kampanii przyszło zgłoszenie
-          (prawnie uzasadniony interes, art. 6 ust. 1 lit. f RODO).
+          <strong>Zajęcia</strong> – dane rodzica lub opiekuna i ucznia potrzebne do zawarcia i wykonania umowy (np. imię i nazwisko, kontakt, klasa, termin
+          zajęć, rozliczenia). Podstawa: umowa (art. 6 ust. 1 lit. b RODO), a dla dokumentów księgowych i podatkowych – obowiązek prawny (art. 6 ust. 1 lit.
+          c RODO).
+        </li>
+        <li>
+          <strong>Informacje o ofercie (e-mail, SMS)</strong> – tylko jeśli zaznaczysz dobrowolną zgodę marketingową w formularzu. Podstawa: zgoda (art. 6 ust.
+          1 lit. a RODO) oraz zgoda na kontakt elektroniczny i telefoniczny wymagana przez Prawo komunikacji elektronicznej.
+        </li>
+        <li>
+          <strong>Źródło zgłoszenia</strong> – parametry kampanii z adresu strony (UTM, identyfikatory kliknięć reklam, np. GCLID) dołączane do zgłoszenia,
+          żebyśmy wiedzieli, która reklama zadziałała. Podstawa: prawnie uzasadniony interes – ocena skuteczności działań marketingowych (art. 6 ust. 1 lit.
+          f RODO).
+        </li>
+        <li>
+          <strong>Statystyki i reklamy (cookies)</strong> – opisane w punkcie 9, tylko po wyrażeniu zgody (art. 6 ust. 1 lit. a RODO).
+        </li>
+        <li>
+          <strong>Roszczenia</strong> – w razie sporu możemy przetwarzać dane w celu ustalenia, dochodzenia lub obrony roszczeń (art. 6 ust. 1 lit. f RODO).
         </li>
       </ul>
 
       <H n={3}>Dane uczniów niepełnoletnich</H>
       <p>
-        Jeżeli uczeń jest niepełnoletni, dane kontaktowe podaje rodzic lub opiekun prawny. Odpowiedzi z quizu nie są przekazywane do narzędzi analitycznych
-        ani reklamowych.
+        Jeżeli uczeń jest niepełnoletni, zgłoszenie wysyła i umowę zawiera rodzic lub opiekun prawny. Prosimy, aby osoby poniżej 16 lat nie wysyłały
+        formularza samodzielnie. Odpowiedzi z quizu nie są przekazywane do narzędzi analitycznych ani reklamowych.
       </p>
 
-      <H n={4}>Odbiorcy danych</H>
+      <H n={4}>Czy musisz podać dane</H>
       <p>
-        Dane mogą być powierzane podmiotom, które świadczą dla nas usługi: hosting strony (Vercel), system obsługi zgłoszeń / CRM ([UZUPEŁNIJ: dostawca]), poczta
-        e-mail, a po wyrażeniu zgody na cookies – Google (Google Ads, Google Analytics) i Meta (Facebook, Instagram). Film „Przykładowa lekcja” ładuje się z
-        YouTube (youtube-nocookie.com) dopiero po kliknięciu przycisku odtwarzania.
+        Podanie danych jest dobrowolne, ale bez imienia i numeru telefonu nie oddzwonimy w sprawie zgłoszenia, a bez danych potrzebnych do umowy nie
+        poprowadzimy zajęć. Nie podejmujemy decyzji w sposób zautomatyzowany i nie profilujemy Cię w sposób wywołujący skutki prawne.
       </p>
 
-      <H n={5}>Okres przechowywania</H>
-      <p>Dane ze zgłoszenia przechowujemy przez czas potrzebny do jego obsługi, a jeśli nie dojdzie do współpracy – nie dłużej niż [UZUPEŁNIJ: np. 12 miesięcy]. Dane przetwarzane na podstawie zgody – do jej wycofania.</p>
+      <H n={5}>Komu przekazujemy dane</H>
+      <p>Dane powierzamy wyłącznie podmiotom, które pomagają nam prowadzić działalność, na podstawie umów powierzenia lub ich warunków ochrony danych:</p>
+      <ul>
+        <li>hosting serwisu – Vercel Inc.,</li>
+        <li>system obsługi zgłoszeń (CRM) – [UZUPEŁNIJ: dostawca, np. Base44 / Google],</li>
+        <li>poczta e-mail i dokumenty – Google (Gmail, Google Workspace),</li>
+        <li>zajęcia online – Microsoft (Microsoft Teams),</li>
+        <li>księgowość – [UZUPEŁNIJ: biuro rachunkowe / program księgowy],</li>
+        <li>po wyrażeniu zgody na cookies – Google Ireland Ltd. (Google Analytics, Google Ads) i Meta Platforms Ireland Ltd. (Facebook, Instagram),</li>
+        <li>po kliknięciu „odtwórz” przy filmie „Przykładowa lekcja” – Google (YouTube, tryb youtube-nocookie.com).</li>
+      </ul>
+      <p className="mt-3">Dane mogą też otrzymać organy publiczne, jeśli wymagają tego przepisy. Nie sprzedajemy danych.</p>
 
-      <H n={6}>Twoje prawa</H>
+      <H n={6}>Przekazywanie danych poza Europejski Obszar Gospodarczy</H>
       <p>
-        Masz prawo dostępu do danych, ich sprostowania, usunięcia, ograniczenia przetwarzania, przenoszenia, wniesienia sprzeciwu oraz cofnięcia zgody (bez
-        wpływu na zgodność z prawem przetwarzania przed jej cofnięciem), a także prawo skargi do Prezesa UODO. Kontakt w sprawie danych:{" "}
-        <a href={`mailto:${BRAND.email}`}>{BRAND.email}</a>.
+        Niektórzy dostawcy (Vercel, Google, Meta, Microsoft) mogą przetwarzać dane w Stanach Zjednoczonych. Odbywa się to na podstawie decyzji Komisji
+        Europejskiej w sprawie EU-US Data Privacy Framework (wobec certyfikowanych firm) lub standardowych klauzul umownych zatwierdzonych przez Komisję
+        Europejską. Kopię zabezpieczeń możesz otrzymać, pisząc na {mail}.
       </p>
 
-      <H n={7}>Pliki cookies</H>
+      <H n={7}>Jak długo przechowujemy dane</H>
+      <ul>
+        <li>zgłoszenie, które nie zakończyło się umową – do 12 miesięcy od ostatniego kontaktu,</li>
+        <li>dane z umowy – przez czas jej trwania, a potem do upływu terminów przedawnienia roszczeń,</li>
+        <li>dokumenty księgowe – 5 lat od końca roku, w którym upłynął termin płatności podatku,</li>
+        <li>dane przetwarzane na podstawie zgody – do jej wycofania,</li>
+        <li>dane przetwarzane na podstawie prawnie uzasadnionego interesu – do skutecznego sprzeciwu.</li>
+      </ul>
+
+      <H n={8}>Twoje prawa</H>
       <p>
-        Serwis używa niezbędnego przechowywania danych w przeglądarce (postęp quizu w bieżącej sesji, Twój wybór dotyczący cookies). Pliki cookies Google i Meta
-        do mierzenia skuteczności reklam są używane wyłącznie po kliknięciu „Akceptuję” w banerze. Ustawienia cookies możesz też zmienić w swojej przeglądarce.
+        Masz prawo dostępu do swoich danych, ich sprostowania, usunięcia, ograniczenia przetwarzania, przenoszenia oraz wniesienia sprzeciwu wobec
+        przetwarzania opartego na prawnie uzasadnionym interesie. Zgodę możesz wycofać w każdej chwili, bez wpływu na zgodność z prawem przetwarzania przed
+        jej wycofaniem. Wystarczy napisać na {mail}. Masz też prawo złożyć skargę do Prezesa Urzędu Ochrony Danych Osobowych (ul. Stawki 2, 00-193
+        Warszawa, uodo.gov.pl).
+      </p>
+
+      <H n={9}>Pliki cookies</H>
+      <p>
+        Cookies to małe pliki zapisywane w przeglądarce. Podobnie działa pamięć przeglądarki (localStorage, sessionStorage), dlatego opisujemy je razem.
+        Przy pierwszej wizycie pytamy o zgodę w banerze. Bez Twojej zgody nie ładujemy żadnych skryptów Google ani Meta – działają wyłącznie elementy
+        niezbędne.
+      </p>
+      <Table
+        head={["Rodzaj", "Do czego służy", "Narzędzie / nazwa", "Jak długo"]}
+        rows={[
+          [<strong key="n">Niezbędne</strong>, "Zapamiętanie Twojego wyboru w banerze cookies", "ZdajMatme – zdajmatme.consent (localStorage)", "do zmiany wyboru lub wyczyszczenia przeglądarki"],
+          ["", "Postęp quizu i źródło wejścia (kampania) w bieżącej wizycie", "ZdajMatme – sessionStorage", "do zamknięcia karty"],
+          [<strong key="a">Analityczne</strong>, "Statystyki odwiedzin: ile osób odwiedza stronę i które podstrony", "Google Analytics – _ga, _ga_*", "do 2 lat"],
+          [<strong key="m">Marketingowe</strong>, "Pomiar konwersji i dopasowanie reklam Google", "Google Ads – _gcl_au i podobne", "do 90 dni"],
+          ["", "Pomiar konwersji i dopasowanie reklam na Facebooku i Instagramie", "Meta Pixel – _fbp, _fbc", "do 90 dni"],
+          ["", "Odtworzenie filmu „Przykładowa lekcja” (dopiero po kliknięciu)", "YouTube (youtube-nocookie.com)", "wg zasad Google"],
+        ]}
+      />
+      <p className="mt-4">
+        Zgodę możesz w każdej chwili zmienić lub wycofać: <CookieSettingsButton className="cursor-pointer font-semibold text-ink underline decoration-accent decoration-2 underline-offset-2" />{" "}
+        (link jest też w stopce każdej strony). Po wycofaniu zgody usuwamy pliki cookies Google i Meta zapisane w domenie serwisu. Cookies możesz też usunąć
+        lub zablokować w ustawieniach przeglądarki – zablokowanie niezbędnych może utrudnić korzystanie ze strony.
+      </p>
+      <p className="mt-3">
+        Więcej o tym, jak dane przetwarzają Google i Meta:{" "}
+        <a href="https://policies.google.com/privacy?hl=pl" target="_blank" rel="noopener noreferrer">
+          polityka prywatności Google
+        </a>
+        ,{" "}
+        <a href="https://www.facebook.com/privacy/policy" target="_blank" rel="noopener noreferrer">
+          polityka prywatności Meta
+        </a>
+        .
+      </p>
+
+      <H n={10}>Zmiany polityki</H>
+      <p>
+        Politykę aktualizujemy, gdy zmieniają się przepisy lub sposób działania serwisu. Aktualna wersja jest zawsze dostępna na tej stronie, z datą, od
+        której obowiązuje.
       </p>
     </LegalShell>
   );

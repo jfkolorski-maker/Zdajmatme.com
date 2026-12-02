@@ -6,11 +6,14 @@
  * configured every call is a harmless no-op. No placeholder IDs.
  * PRIVACY: no personal data and no answers about the student are ever sent (only step numbers / ids).
  */
+import type { Consent } from "@/lib/consent";
+
 export const GADS_ID = process.env.NEXT_PUBLIC_GADS_ID || "";
 export const META_PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID || "";
 const LEAD_LABEL = process.env.NEXT_PUBLIC_GADS_LEAD_LABEL || "";
 const CALL_LABEL = process.env.NEXT_PUBLIC_GADS_CALL_LABEL || "";
-export const TRACKING_ENABLED = Boolean(GADS_ID || META_PIXEL_ID);
+export const GA4_ID = process.env.NEXT_PUBLIC_GA4_ID || "";
+export const TRACKING_ENABLED = Boolean(GADS_ID || GA4_ID || META_PIXEL_ID);
 
 type Fn = (...args: unknown[]) => void;
 declare global {
@@ -18,6 +21,7 @@ declare global {
     gtag?: Fn;
     fbq?: Fn;
     dataLayer?: unknown[];
+    zmApplyConsent?: (analytics: boolean, marketing: boolean) => void;
   }
 }
 
@@ -57,8 +61,7 @@ export function track(e: TrackEvent) {
   }
 }
 
-export type ConsentChoice = "granted" | "denied";
-export function updateConsent(choice: ConsentChoice) {
-  gtag("consent", "update", { ad_storage: choice, ad_user_data: choice, ad_personalization: choice, analytics_storage: choice });
-  fbq("consent", choice === "granted" ? "grant" : "revoke");
+/** Applies a banner choice to the tags (defined by the inline script in AdsScripts; no-op without IDs). */
+export function updateConsent(c: Pick<Consent, "analytics" | "marketing">) {
+  window.zmApplyConsent?.(c.analytics, c.marketing);
 }

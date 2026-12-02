@@ -1,17 +1,8 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Logo } from "@/components/layout/Logo";
-import { BRAND } from "@/config/brand";
-
-/**
- * Operator data shared by the privacy policy and the terms.
- * TODO: potwierdzić – set NEXT_PUBLIC_LEGAL_NAME / _ADDRESS / _IDS before launch (placeholders are visible on purpose).
- */
-export const COMPANY = {
-  name: process.env.NEXT_PUBLIC_LEGAL_NAME || "[UZUPEŁNIJ: nazwa firmy / imię i nazwisko przedsiębiorcy]",
-  address: process.env.NEXT_PUBLIC_LEGAL_ADDRESS || "[UZUPEŁNIJ: adres]",
-  ids: process.env.NEXT_PUBLIC_LEGAL_IDS || "[UZUPEŁNIJ: NIP / REGON]",
-};
+import { CookieSettingsButton } from "@/components/ads/CookieSettingsButton";
+import { BRAND, LEGAL, telHref } from "@/config/brand";
 
 export const SITE_HOST = BRAND.url.replace(/^https?:\/\//, "");
 
@@ -27,14 +18,46 @@ export function H({ n, children }: { n: number; children: ReactNode }) {
 export function CompanyCard() {
   return (
     <p className="mt-2 rounded-xl bg-surface/[0.04] p-4 font-medium text-ink">
-      {COMPANY.name}
+      <strong>{LEGAL.name}</strong> z siedzibą w {LEGAL.seat}
       <br />
-      {COMPANY.address}
+      adres: {LEGAL.address}
       <br />
-      {COMPANY.ids}
+      wpisana do rejestru przedsiębiorców KRS pod numerem {LEGAL.krs}, prowadzonego przez {LEGAL.court}
       <br />
-      E-mail: <a href={`mailto:${BRAND.email}`}>{BRAND.email}</a> · tel. <a href={`tel:${BRAND.phone.replace(/\s/g, "")}`}>{BRAND.phone}</a>
+      NIP {LEGAL.nip} · REGON {LEGAL.regon} · kapitał zakładowy {LEGAL.capital}
+      <br />
+      E-mail: <a href={`mailto:${BRAND.email}`}>{BRAND.email}</a> · tel. <a href={telHref()}>{BRAND.phone}</a>
     </p>
+  );
+}
+
+/** Simple two-column-plus table for the cookie list; scrolls sideways on phones. */
+export function Table({ head, rows }: { head: string[]; rows: ReactNode[][] }) {
+  return (
+    <div className="mt-4 overflow-x-auto rounded-xl border border-surface/10">
+      <table className="w-full min-w-[34rem] text-left text-[0.9rem] leading-snug">
+        <thead className="bg-surface/[0.04] text-surface">
+          <tr>
+            {head.map((h) => (
+              <th key={h} className="px-3 py-2.5 font-semibold">
+                {h}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r, i) => (
+            <tr key={i} className="border-t border-surface/10 align-top">
+              {r.map((c, j) => (
+                <td key={j} className="px-3 py-2.5">
+                  {c}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }
 
@@ -60,8 +83,9 @@ export function LegalShell({ title, updated, children }: { title: string; update
           <Link href="/" className="btn btn-primary !text-night !no-underline">
             Wróć na stronę główną
           </Link>
-          <Link href="/polityka-prywatnosci">Polityka prywatności</Link>
+          <Link href="/polityka-prywatnosci">Polityka prywatności i cookies</Link>
           <Link href="/regulamin">Regulamin</Link>
+          <CookieSettingsButton className="cursor-pointer font-semibold text-ink underline decoration-accent decoration-2 underline-offset-2" />
         </nav>
       </main>
     </div>

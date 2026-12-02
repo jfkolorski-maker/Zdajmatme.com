@@ -1,52 +1,117 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { CompanyCard, H, LegalShell, SITE_HOST } from "@/components/legal/LegalShell";
-import { BRAND } from "@/config/brand";
+import { BRAND, LEGAL } from "@/config/brand";
 
 export const metadata: Metadata = {
   title: "Regulamin serwisu | ZdajMatme.com",
-  description: "Zasady korzystania z serwisu ZdajMatme.com i formularza zgłoszeniowego.",
+  description: "Zasady korzystania z serwisu ZdajMatme.com, formularza zgłoszeniowego i informacje o zawieraniu umowy o zajęcia.",
   alternates: { canonical: `${BRAND.url}/regulamin` },
 };
 
-/** TODO: potwierdzić – wersja robocza do weryfikacji prawnej przed uruchomieniem kampanii. */
+const mail = <a href={`mailto:${BRAND.email}`}>{BRAND.email}</a>;
+
+/** Regulamin świadczenia usług drogą elektroniczną (art. 8 ustawy o ŚUDE). Wersja do weryfikacji prawnej. */
 export default function TermsPage() {
   return (
-    <LegalShell title="Regulamin serwisu" updated="[UZUPEŁNIJ: data]">
-      <H n={1}>Usługodawca</H>
-      <p>Serwis {SITE_HOST} prowadzi:</p>
+    <LegalShell title="Regulamin serwisu" updated={LEGAL.effectiveFrom}>
+      <H n={1}>Postanowienia ogólne</H>
+      <ol>
+        <li>
+          Regulamin określa zasady korzystania z serwisu internetowego {SITE_HOST} (dalej: Serwis) i jest regulaminem, o którym mowa w art. 8 ustawy z dnia
+          18 lipca 2002 r. o świadczeniu usług drogą elektroniczną.
+        </li>
+        <li>Serwis prowadzi i usługi w nim świadczy (dalej: Usługodawca):</li>
+      </ol>
       <CompanyCard />
+      <ol start={3}>
+        <li>{BRAND.name} jest marką, pod którą Usługodawca prowadzi korepetycje i kursy z matematyki (oraz fizyki, chemii i biologii) online.</li>
+        <li>Użytkownikiem jest każda osoba korzystająca z Serwisu. Korzystanie z Serwisu jest bezpłatne.</li>
+      </ol>
 
-      <H n={2}>Zakres serwisu</H>
-      <p>
-        Serwis prezentuje ofertę ZdajMatme.com: korepetycje indywidualne z matematyki online, kurs do egzaminu ósmoklasisty i kurs maturalny, oraz umożliwia
-        wysłanie zgłoszenia na pierwszą lekcję przez quiz i formularz.
+      <H n={2}>Usługi w Serwisie</H>
+      <p>Usługodawca świadczy w Serwisie drogą elektroniczną następujące usługi:</p>
+      <ul>
+        <li>udostępnianie informacji o ofercie: korepetycjach indywidualnych online, kursie do egzaminu ósmoklasisty i kursie maturalnym,</li>
+        <li>quiz i formularz zgłoszeniowy, przez które można poprosić o kontakt w sprawie pierwszej lekcji lub zapisu na kurs,</li>
+        <li>odtwarzanie przykładowej lekcji wideo.</li>
+      </ul>
+      <p className="mt-3">
+        Umowa o świadczenie tych usług zawierana jest z chwilą rozpoczęcia korzystania z Serwisu (dla formularza – z chwilą jego wysłania) i rozwiązuje się z
+        chwilą opuszczenia Serwisu. Użytkownik może w każdej chwili zrezygnować z usług, opuszczając Serwis.
       </p>
 
-      <H n={3}>Zgłoszenie</H>
+      <H n={3}>Wymagania techniczne</H>
       <ul>
-        <li>Wysłanie zgłoszenia jest bezpłatne i nie oznacza zawarcia umowy o zajęcia.</li>
-        <li>Odpowiedzi z quizu służą do przygotowania rozmowy i doboru zajęć; nie są diagnozą edukacyjną.</li>
-        <li>W przypadku ucznia niepełnoletniego dane kontaktowe podaje rodzic lub opiekun prawny.</li>
+        <li>urządzenie z dostępem do internetu i aktualna przeglądarka (np. Chrome, Safari, Firefox, Edge) z włączoną obsługą JavaScript,</li>
+        <li>do udziału w zajęciach – aplikacja lub przeglądarkowa wersja Microsoft Teams, mikrofon i głośniki lub słuchawki.</li>
+      </ul>
+      <p className="mt-3">
+        Korzystanie z internetu wiąże się z typowymi zagrożeniami (np. złośliwe oprogramowanie, phishing). Zalecamy aktualne oprogramowanie i program
+        antywirusowy.
+      </p>
+
+      <H n={4}>Zasady korzystania</H>
+      <ul>
+        <li>Użytkownik podaje w formularzu prawdziwe dane i nie wprowadza treści o charakterze bezprawnym.</li>
+        <li>Zgłoszenie dotyczące ucznia niepełnoletniego wysyła rodzic lub opiekun prawny.</li>
         <li>
-          Cena referencyjna lekcji indywidualnej online: {BRAND.price.label} (poziom rozszerzony: 125 zł / 60 min). Lekcje indywidualne rozliczane są po każdym miesiącu nauki, kursy grupowe – jednorazowo
-          lub w ratach. Szczegóły ustalane są indywidualnie.
+          Treści Serwisu (teksty, zdjęcia, filmy, logo) są chronione prawem autorskim. Ich kopiowanie w celach innych niż własny użytek wymaga zgody
+          Usługodawcy.
         </li>
-        <li>Odwołanie lekcji indywidualnej najpóźniej 24 godziny przed terminem pozwala bezpłatnie przełożyć zajęcia.</li>
       </ul>
 
-      <H n={4}>Wymagania techniczne</H>
-      <p>Do korzystania z serwisu wystarczy aktualna przeglądarka. Zajęcia odbywają się na platformie Microsoft Teams i wymagają urządzenia z dostępem do internetu.</p>
+      <H n={5}>Zgłoszenie i umowa o zajęcia</H>
+      <ol>
+        <li>Wysłanie zgłoszenia jest bezpłatne i nie oznacza zawarcia umowy o zajęcia. Po zgłoszeniu oddzwaniamy, aby omówić potrzeby i termin.</li>
+        <li>Odpowiedzi z quizu służą do przygotowania rozmowy i doboru zajęć. Nie są diagnozą edukacyjną.</li>
+        <li>
+          Ceny podane w Serwisie są cenami brutto (cena referencyjna lekcji indywidualnej online: {BRAND.price.label}, poziom rozszerzony 125 zł / 60
+          min) i mają charakter informacyjny. Nie stanowią oferty w rozumieniu Kodeksu cywilnego. Ostateczne warunki (zakres, terminy, cena, sposób płatności)
+          ustalamy indywidualnie i potwierdzamy e-mailem lub SMS-em.
+        </li>
+        <li>Lekcje indywidualne rozliczane są po każdym miesiącu nauki, kursy grupowe – jednorazowo lub w ratach.</li>
+        <li>Lekcję indywidualną można bezpłatnie przełożyć, odwołując ją najpóźniej 24 godziny przed terminem.</li>
+        <li>
+          Konsument, który zawarł umowę na odległość, może od niej odstąpić w terminie 14 dni bez podawania przyczyny, wysyłając oświadczenie na {mail}. Jeśli
+          na wyraźną prośbę konsumenta zajęcia rozpoczną się przed upływem tego terminu, konsument płaci za zajęcia przeprowadzone do chwili odstąpienia, a po
+          pełnym wykonaniu usługi prawo odstąpienia wygasa. Te same uprawnienia przysługują osobie fizycznej prowadzącej działalność gospodarczą, jeśli umowa
+          nie ma dla niej charakteru zawodowego.
+        </li>
+      </ol>
 
-      <H n={5}>Reklamacje</H>
+      <H n={6}>Reklamacje</H>
+      <ol>
+        <li>
+          Reklamacje dotyczące Serwisu lub zajęć można zgłaszać e-mailem na {mail} lub telefonicznie pod numerem {BRAND.phone}. Prosimy o opis problemu i
+          dane kontaktowe.
+        </li>
+        <li>Odpowiadamy w ciągu 14 dni od otrzymania reklamacji, w ten sam sposób, w jaki ją złożono, chyba że poprosisz o inny.</li>
+        <li>
+          Konsument może skorzystać z pozasądowych sposobów rozwiązywania sporów, np. pomocy miejskiego lub powiatowego rzecznika konsumentów albo
+          Wojewódzkiego Inspektoratu Inspekcji Handlowej. Informacje są dostępne na stronie{" "}
+          <a href="https://prawakonsumenta.uokik.gov.pl" target="_blank" rel="noopener noreferrer">
+            prawakonsumenta.uokik.gov.pl
+          </a>
+          .
+        </li>
+      </ol>
+
+      <H n={7}>Dane osobowe i cookies</H>
       <p>
-        Uwagi dotyczące serwisu można zgłaszać na adres <a href={`mailto:${BRAND.email}`}>{BRAND.email}</a> lub telefonicznie. Odpowiadamy w terminie [UZUPEŁNIJ: np. 14
-        dni].
+        Zasady przetwarzania danych osobowych i używania plików cookies opisuje <Link href="/polityka-prywatnosci">polityka prywatności i cookies</Link>.
       </p>
 
-      <H n={6}>Dane osobowe</H>
-      <p>
-        Zasady przetwarzania danych opisuje <a href="/polityka-prywatnosci">polityka prywatności</a>.
-      </p>
+      <H n={8}>Postanowienia końcowe</H>
+      <ol>
+        <li>Regulamin jest dostępny bezpłatnie na tej stronie i można go zapisać lub wydrukować.</li>
+        <li>
+          Usługodawca może zmienić Regulamin z ważnych przyczyn (np. zmiana przepisów, zmiana usług). Zmiany obowiązują od dnia publikacji nowej wersji i
+          nie dotyczą umów zawartych wcześniej.
+        </li>
+        <li>W sprawach nieuregulowanych stosuje się przepisy prawa polskiego, w szczególności Kodeksu cywilnego i ustawy o prawach konsumenta.</li>
+        <li>Regulamin obowiązuje od {LEGAL.effectiveFrom}</li>
+      </ol>
     </LegalShell>
   );
 }
