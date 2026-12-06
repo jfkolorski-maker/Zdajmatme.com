@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { Tracking } from "@/components/ads/Tracking";
 import { KorForWhom, KorHero, KorPricing, KorWhy } from "@/components/korepetycje/KorSections";
 import { Footer } from "@/components/layout/Footer";
@@ -10,11 +11,7 @@ import { QuizSection } from "@/components/sections/QuizSection";
 import { VideoLesson } from "@/components/sections/VideoLesson";
 import { BRAND } from "@/config/brand";
 
-export const metadata: Metadata = {
-  title: "Korepetycje indywidualne z matematyki online | ZdajMatme.com",
-  description: "Lekcje 1-na-1 z matematyki online na Microsoft Teams: szkoła podstawowa, egzamin ósmoklasisty, liceum i matura. Poziom podstawowy 110 zł, rozszerzony 125 zł za 60 minut.",
-  alternates: { canonical: `${BRAND.url}/korepetycje-indywidualne` },
-};
+export const metadata: Metadata = pageMeta("/korepetycje-indywidualne", "Korepetycje indywidualne z matematyki online | ZdajMatme.com", "Korepetycje z matematyki 1-na-1 online – szkoła podstawowa, egzamin ósmoklasisty, liceum i matura. 110 zł za 60 minut, poziom rozszerzony 125 zł. Umów pierwszą lekcję.");
 
 const jsonLd = {
   "@context": "https://schema.org",

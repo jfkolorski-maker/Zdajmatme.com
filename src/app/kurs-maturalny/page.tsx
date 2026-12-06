@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { Tracking } from "@/components/ads/Tracking";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
@@ -9,11 +10,7 @@ import { FinalCta } from "@/components/sections/FinalCta";
 import { QuizSection } from "@/components/sections/QuizSection";
 import { BRAND } from "@/config/brand";
 
-export const metadata: Metadata = {
-  title: "Kurs maturalny z matematyki online – podstawa i rozszerzenie | ZdajMatme.com",
-  description: "Kurs maturalny z matematyki online na poziomie podstawowym i rozszerzonym: 22 spotkania po 2 godziny, nagrania, prace domowe, małe grupy. Zapisy na rok szkolny 2027/2028.",
-  alternates: { canonical: `${BRAND.url}/kurs-maturalny` },
-};
+export const metadata: Metadata = pageMeta("/kurs-maturalny", "Kurs maturalny z matematyki online – podstawa i rozszerzenie | ZdajMatme.com", "Kurs maturalny z matematyki online – poziom podstawowy lub rozszerzony. 22 spotkania po 2 godziny w małej grupie, nagrania i prace domowe zgodne z wymaganiami CKE.");
 
 const jsonLd = {
   "@context": "https://schema.org",

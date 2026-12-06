@@ -20,7 +20,7 @@ export const BRAND = {
   seo: {
     title: "Korepetycje z matematyki online 1:1, kurs ósmoklasisty i maturalny | ZdajMatme.com",
     description:
-      "Korepetycje indywidualne z matematyki online, kurs do egzaminu ósmoklasisty i kurs maturalny 2026 (podstawa i rozszerzenie). Zajęcia na Microsoft Teams z wirtualną tablicą. Umów pierwszą lekcję.",
+      "Korepetycje z matematyki online 1-na-1, kurs do egzaminu ósmoklasisty i kurs maturalny (podstawa i rozszerzenie). Zajęcia na Microsoft Teams – umów pierwszą lekcję.",
   },
 } as const;
 

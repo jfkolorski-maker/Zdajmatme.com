@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { Tracking } from "@/components/ads/Tracking";
 import { E8Enrol, E8Hero, E8Info, E8Pricing, E8Schedule } from "@/components/kurs8/E8Sections";
 import { Footer } from "@/components/layout/Footer";
@@ -10,11 +11,7 @@ import { QuizSection } from "@/components/sections/QuizSection";
 import { VideoLesson } from "@/components/sections/VideoLesson";
 import { BRAND } from "@/config/brand";
 
-export const metadata: Metadata = {
-  title: "Kurs do egzaminu ósmoklasisty z matematyki online | ZdajMatme.com",
-  description: "Kurs online do egzaminu ósmoklasisty z matematyki: 60-minutowe spotkania w poniedziałki o 18:00, nagrania, notatki i zadania domowe. 45 zł za lekcję lub 890 zł za cały kurs.",
-  alternates: { canonical: `${BRAND.url}/kurs-osmoklasisty` },
-};
+export const metadata: Metadata = pageMeta("/kurs-osmoklasisty", "Kurs do egzaminu ósmoklasisty z matematyki online | ZdajMatme.com", "Kurs online do egzaminu ósmoklasisty z matematyki: zajęcia w poniedziałki o 18:00, nagrania, notatki i zadania domowe zgodne z wymaganiami CKE. 45 zł za lekcję.");
 
 const jsonLd = {
   "@context": "https://schema.org",

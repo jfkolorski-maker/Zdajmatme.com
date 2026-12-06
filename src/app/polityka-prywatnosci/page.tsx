@@ -1,13 +1,10 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { CookieSettingsButton } from "@/components/ads/CookieSettingsButton";
 import { CompanyCard, H, LegalShell, SITE_HOST, Table } from "@/components/legal/LegalShell";
 import { BRAND, LEGAL } from "@/config/brand";
 
-export const metadata: Metadata = {
-  title: "Polityka prywatności i cookies | ZdajMatme.com",
-  description: "Kto administruje danymi w serwisie ZdajMatme.com, w jakim celu je przetwarzamy, jakie masz prawa i jak działają pliki cookies.",
-  alternates: { canonical: `${BRAND.url}/polityka-prywatnosci` },
-};
+export const metadata: Metadata = pageMeta("/polityka-prywatnosci", "Polityka prywatności i cookies | ZdajMatme.com", "Kto administruje danymi w serwisie ZdajMatme.com, w jakim celu je przetwarzamy, jakie masz prawa i jak działają pliki cookies.");
 
 const mail = <a href={`mailto:${BRAND.email}`}>{BRAND.email}</a>;
 
@@ -54,7 +51,9 @@ export default function PrivacyPage() {
           f RODO).
         </li>
         <li>
-          <strong>Statystyki i reklamy (cookies)</strong> – opisane w punkcie 9, tylko po wyrażeniu zgody (art. 6 ust. 1 lit. a RODO).
+          <strong>Statystyki i reklamy (cookies)</strong> – opisane w punkcie 9. Pliki cookies analityczne i marketingowe – tylko po wyrażeniu zgody (art. 6 ust. 1
+          lit. a RODO). Anonimowe sygnały bez plików cookies wysyłane do Google przed decyzją w banerze (tryb zgody Google) – prawnie uzasadniony interes:
+          podstawowy pomiar skuteczności reklam (art. 6 ust. 1 lit. f RODO).
         </li>
         <li>
           <strong>Roszczenia</strong> – w razie sporu możemy przetwarzać dane w celu ustalenia, dochodzenia lub obrony roszczeń (art. 6 ust. 1 lit. f RODO).
@@ -80,7 +79,8 @@ export default function PrivacyPage() {
         <li>poczta e-mail i ewidencja zgłoszeń – Google (Gmail, Arkusze Google),</li>
         <li>zajęcia online – Microsoft (Microsoft Teams),</li>
         <li>biuro rachunkowe, które prowadzi naszą księgowość,</li>
-        <li>po wyrażeniu zgody na cookies – Google Ireland Ltd. (Google Analytics, Google Ads) i Meta Platforms Ireland Ltd. (Facebook, Instagram),</li>
+        <li>Google Ireland Ltd. (Google Tag Manager, Google Analytics, Google Ads) – bez zgody wyłącznie anonimowe sygnały bez plików cookies, po zgodzie także dane z plików cookies,</li>
+        <li>po wyrażeniu zgody na cookies marketingowe – Meta Platforms Ireland Ltd. (Facebook, Instagram),</li>
         <li>po kliknięciu „odtwórz” przy filmie „Przykładowa lekcja” – Google (YouTube, tryb youtube-nocookie.com).</li>
       </ul>
       <p className="mt-3">Dane mogą też otrzymać organy publiczne, jeśli wymagają tego przepisy. Nie sprzedajemy danych.</p>
@@ -112,8 +112,10 @@ export default function PrivacyPage() {
       <H n={9}>Pliki cookies</H>
       <p>
         Cookies to małe pliki zapisywane w przeglądarce. Podobnie działa pamięć przeglądarki (localStorage, sessionStorage), dlatego opisujemy je razem.
-        Przy pierwszej wizycie pytamy o zgodę w banerze. Bez Twojej zgody nie ładujemy żadnych skryptów Google ani Meta – działają wyłącznie elementy
-        niezbędne.
+        Przy pierwszej wizycie pytamy o zgodę w banerze. Korzystamy z trybu zgody Google (Consent Mode v2): skrypt Google Tag Manager ładuje się przy
+        wejściu na stronę, ale dopóki nie wyrazisz zgody, narzędzia Google nie zapisują ani nie odczytują żadnych plików cookies – wysyłają jedynie anonimowe
+        sygnały bez identyfikatorów (np. że nastąpiła wizyta lub zgłoszenie), z których Google szacuje skuteczność reklam. Pliki cookies analityczne
+        i marketingowe zapisujemy dopiero po Twojej zgodzie. Skrypt Meta (Facebook, Instagram) ładujemy wyłącznie po zgodzie na cookies marketingowe.
       </p>
       <Table
         head={["Rodzaj", "Do czego służy", "Narzędzie / nazwa", "Jak długo"]}
