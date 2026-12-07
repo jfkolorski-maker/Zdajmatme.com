@@ -14,6 +14,23 @@ const nextConfig: NextConfig = {
   turbopack: { root: path.join(__dirname) },
   poweredByHeader: false,
   images: { formats: ["image/avif", "image/webp"] },
+  // Old zdajmatme.com (PHP) addresses – search results, old ads, bookmarks – go to the new pages.
+  async redirects() {
+    const old: [string, string][] = [
+      ["/index.php", "/"],
+      ["/index.html", "/"],
+      ["/korepetycje-indywidualne.php", "/korepetycje-indywidualne"],
+      ["/kurs-osmoklasisty.php", "/kurs-osmoklasisty"],
+      ["/kurs-maturalny.php", "/kurs-maturalny"],
+      ["/o-nas.php", "/o-nas"],
+      ["/kontakt.php", "/kontakt"],
+      ["/polityka-prywatnosci.php", "/polityka-prywatnosci"],
+      ["/polityka-prywatnosci.html", "/polityka-prywatnosci"],
+      ["/regulamin.php", "/regulamin"],
+      ["/regulamin.html", "/regulamin"],
+    ];
+    return old.map(([source, destination]) => ({ source, destination, permanent: true }));
+  },
   async headers() {
     return [{ source: "/(.*)", headers: securityHeaders }];
   },

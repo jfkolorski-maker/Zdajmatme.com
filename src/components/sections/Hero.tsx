@@ -197,9 +197,9 @@ function useLoader() {
     const t = window.setTimeout(() => setState("done"), 650);
     return () => window.clearTimeout(t);
   }, [state]);
-  // a slow connection never holds the page: after 6 s the poster takes over and the film fades in later
+  // a slow connection never holds the page: after 2 s the poster takes over and the film fades in later
   useEffect(() => {
-    const t = window.setTimeout(ready, 6000);
+    const t = window.setTimeout(ready, 2000);
     return () => window.clearTimeout(t);
   }, [ready]);
   return { state, barRef, progress, ready };
