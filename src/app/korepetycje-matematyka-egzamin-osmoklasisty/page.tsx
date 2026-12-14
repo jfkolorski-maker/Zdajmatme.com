@@ -1,0 +1,87 @@
+import type { Metadata } from "next";
+import { Tracking } from "@/components/ads/Tracking";
+import { KorPricing } from "@/components/korepetycje/KorSections";
+import { LandingHelp, LandingHero } from "@/components/landing/IntentLanding";
+import { Footer } from "@/components/layout/Footer";
+import { Header } from "@/components/layout/Header";
+import { StickyCall } from "@/components/layout/StickyCall";
+import { Providers } from "@/components/Providers";
+import { Faq } from "@/components/sections/Faq";
+import { FinalCta } from "@/components/sections/FinalCta";
+import { QuizSection } from "@/components/sections/QuizSection";
+import { Testimonials } from "@/components/sections/Testimonials";
+import { VideoLesson } from "@/components/sections/VideoLesson";
+import { BRAND } from "@/config/brand";
+import { pageMeta } from "@/lib/seo";
+
+/** Intent landing for "korepetycje matematyka 8 klasa / egzamin ósmoklasisty" (Google Ads ad group + SEO). 1:1 lessons only. */
+export const metadata: Metadata = pageMeta(
+  "/korepetycje-matematyka-egzamin-osmoklasisty",
+  "Korepetycje z matematyki do egzaminu ósmoklasisty online | ZdajMatme.com",
+  "Korepetycje z matematyki dla ucznia 8 klasy, 1-na-1 online: zadania egzaminacyjne CKE i nadrabianie zaległości. 110 zł za 60 minut. Umów pierwszą lekcję.",
+);
+
+const HELP = [
+  { art: "exam", title: "Zadania egzaminacyjne", text: "Ćwiczymy typowe zadania z egzaminu ósmoklasisty." },
+  { art: "grades", title: "Zaległości z klas 4–7", text: "Spokojnie uzupełniamy luki, na których buduje się egzamin." },
+  { art: "kor-homework", title: "Bieżąca nauka", text: "Sprawdziany, kartkówki i prace domowe w 8 klasie." },
+  { art: "confidence", title: "Mniej stresu", text: "Dziecko idzie na egzamin, wiedząc, co je czeka." },
+];
+
+const FAQ = [
+  {
+    q: "Ile kosztuje lekcja?",
+    a: "Lekcja 1-na-1 trwa 60 minut i kosztuje 110 zł. Pakiet 10 lekcji jest tańszy o 10% (990 zł). Za lekcje indywidualne rozliczamy się po każdym miesiącu.",
+  },
+  { q: "Jak wyglądają lekcje online?", a: "Na Microsoft Teams, z wirtualną tablicą – rozwiązujemy zadania razem, tak jakbyśmy siedzieli obok siebie." },
+  { q: "Jak będę informowany/a o postępach dziecka?", a: "Po każdej serii zajęć dostajesz podsumowanie: postępy, przerobiony materiał i to, nad czym teraz pracujemy." },
+  { q: "Macie też kurs w grupie?", a: "Tak, prowadzimy kurs do egzaminu ósmoklasisty w małej grupie – szczegóły znajdziesz na stronie kursu." },
+  { q: "Co jeśli musimy odwołać lekcję?", a: "Dajcie znać najpóźniej 24 godziny wcześniej – przełożymy lekcję indywidualną bezpłatnie na inny termin." },
+];
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "Korepetycje z matematyki do egzaminu ósmoklasisty online",
+  serviceType: "Korepetycje z matematyki",
+  areaServed: { "@type": "Country", name: "Polska" },
+  provider: { "@type": "EducationalOrganization", name: BRAND.name, url: BRAND.url },
+  offers: [{ "@type": "Offer", name: "Lekcja 1-na-1 – 60 min", price: 110, priceCurrency: "PLN" }],
+};
+
+export default function E8TutoringPage() {
+  return (
+    <Providers>
+      <Tracking />
+      <Header />
+      <main>
+        <LandingHero
+          slug="kme8"
+          image="/images/e8-hero.webp"
+          kicker="Egzamin ósmoklasisty · 1-na-1 online"
+          title="Korepetycje z matematyki do"
+          accent="egzaminu ósmoklasisty"
+          lead="Lekcje 1-na-1 dla ucznia 8 klasy. Ćwiczymy zadania egzaminacyjne CKE w tempie dziecka."
+          points={["Lekcje 1-na-1", "Zadania jak na egzaminie", "Online na Teams"]}
+        />
+        <LandingHelp
+          slug="kme8"
+          kicker="Przed egzaminem"
+          title="Z czym pomagamy ósmoklasistom"
+          accent={["ósmoklasistom"]}
+          lead="Na pierwszej lekcji sprawdzamy, co dziecko już umie, i ustalamy, nad czym pracujemy."
+          items={HELP}
+        />
+        <VideoLesson />
+        <Testimonials />
+        <KorPricing />
+        <Faq items={FAQ} lead="Ceny, lekcje online, postępy dziecka i odwoływanie zajęć." />
+        <QuizSection />
+        <FinalCta />
+      </main>
+      <Footer />
+      <StickyCall />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+    </Providers>
+  );
+}

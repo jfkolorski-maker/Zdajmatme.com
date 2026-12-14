@@ -4,13 +4,16 @@ import { Icon } from "@/components/ui/icons";
 import { PhoneLink } from "@/components/ui/PhoneLink";
 import { FAQ } from "@/data/content";
 
-export function Faq() {
+type FaqItem = { q: string; a: string };
+
+/** FAQ accordion. Landing pages pass their own questions; the home page uses the shared FAQ. */
+export function Faq({ items = FAQ, lead = "Ceny, lekcje online, postępy dziecka i odwoływanie zajęć." }: { items?: readonly FaqItem[]; lead?: string } = {}) {
   return (
     <section id="faq" aria-labelledby="faq-title" className="section-y bg-surface text-white">
       <div className="shell">
-        <SectionHead chapter="faq" title="Najczęściej zadawane pytania" lead="Ceny, lekcje online, postępy dziecka i odwoływanie zajęć." id="faq-title" />
+        <SectionHead chapter="faq" title="Najczęściej zadawane pytania" lead={lead} id="faq-title" />
         <div className="mx-auto mt-8 max-w-3xl space-y-2.5 md:mt-12">
-          {FAQ.map((f, i) => (
+          {items.map((f, i) => (
             <FadeUp key={f.q} delay={Math.min(i, 3) * 0.04}>
               <details className="faq group overflow-hidden rounded-[22px] border-2 border-accent bg-white text-[#1e2228] shadow-[0_18px_40px_-30px_rgba(255,165,80,0.6)]">
                 <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-left text-[1rem] font-semibold md:text-[1.08rem]">
