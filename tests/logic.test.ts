@@ -31,6 +31,17 @@ describe("quiz paths", () => {
     }
   });
 
+  it("landing preset (matura): starts at who and skips the preset stage question", () => {
+    let s = run([
+      { type: "answer", id: "offer", value: "indiv" },
+      { type: "answer", id: "stage", value: "prep" },
+      { type: "goTo", step: SUMMARY_STEP },
+    ]);
+    assert.equal(at(s), "who");
+    s = run(pick("who", "child"), s);
+    assert.equal(at(s), "level");
+  });
+
   it("8th-grade course: only offer → who, then the form (2)", () => {
     const s = run([...pick("offer", "e8"), ...pick("who", "child")]);
     assert.equal(s.step, SUMMARY_STEP);

@@ -60,19 +60,27 @@ export function ConsentBanner() {
 
   if (view === "closed") return null;
 
-  const btn = "btn !min-h-12 !px-3 !text-sm sm:!px-5";
+  const btn = "btn !min-h-11 !px-1.5 !text-[0.78rem] !leading-tight !whitespace-normal !tracking-normal sm:!min-h-12 sm:!px-5 sm:!text-sm";
   return (
     <div
       role="dialog"
       aria-labelledby={titleId}
-      className="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-[70] mx-auto max-h-[calc(100dvh-2rem)] max-w-xl overflow-y-auto rounded-3xl border border-line bg-white p-5 text-left shadow-[0_30px_80px_-30px_rgba(10,22,51,0.5)] md:bottom-6 md:p-6"
+      className="fixed inset-x-2 bottom-[max(0.5rem,env(safe-area-inset-bottom))] z-[70] mx-auto max-h-[calc(100dvh-2rem)] max-w-xl overflow-y-auto rounded-3xl border border-line bg-white p-4 text-left shadow-[0_30px_80px_-30px_rgba(10,22,51,0.5)] sm:inset-x-3 sm:p-5 md:bottom-6 md:p-6"
     >
-      <h2 id={titleId} className="text-[1.05rem] font-bold text-surface">
+      <h2 id={titleId} className="text-[0.95rem] font-bold text-surface sm:text-[1.05rem]">
         {view === "settings" ? "Ustawienia cookies" : "Szanujemy Twoją prywatność"}
       </h2>
 
       {view === "banner" ? (
-        <p className="mt-2 text-sm leading-relaxed text-muted">
+        <p className="mt-1.5 text-[0.8rem] leading-snug text-muted sm:hidden">
+          Cookies niezbędne działają zawsze. Za zgodą użyjemy też analitycznych i marketingowych (Google, Meta). Zmienisz to w stopce.{" "}
+          <Link href={BRAND.privacyUrl} className="font-semibold text-surface underline underline-offset-2">
+            Polityka cookies
+          </Link>
+        </p>
+      ) : null}
+      {view === "banner" ? (
+        <p className="mt-2 hidden text-sm leading-relaxed text-muted sm:block">
           Używamy plików cookies niezbędnych do działania strony. Za Twoją zgodą użyjemy też cookies analitycznych (statystyki odwiedzin) i marketingowych
           (Google, Meta – pomiar skuteczności reklam). Zgodę możesz w każdej chwili zmienić w stopce, w „Ustawieniach cookies”. Więcej w{" "}
           <Link href={BRAND.privacyUrl} className="font-semibold text-surface underline underline-offset-2">
@@ -98,7 +106,7 @@ export function ConsentBanner() {
         </ul>
       )}
 
-      <div className="mt-4 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:justify-end">
+      <div className={`mt-3 grid gap-2 sm:mt-4 sm:flex sm:flex-wrap sm:justify-end ${view === "banner" ? "grid-cols-3" : "grid-cols-2"}`}>
         {view === "banner" ? (
           <button type="button" onClick={() => setView("settings")} className={`${btn} btn-secondary sm:mr-auto`}>
             Ustawienia
@@ -111,8 +119,9 @@ export function ConsentBanner() {
         <button type="button" onClick={() => save(false, false)} className={`${btn} btn-secondary`}>
           Tylko niezbędne
         </button>
-        <button type="button" onClick={() => save(true, true)} className={`${btn} btn-primary col-span-2 sm:col-span-1`}>
-          Akceptuję wszystkie
+        <button type="button" onClick={() => save(true, true)} className={`${btn} btn-primary ${view === "banner" ? "" : "col-span-2"} sm:col-span-1`}>
+          <span className="sm:hidden">Akceptuję</span>
+          <span className="hidden sm:inline">Akceptuję wszystkie</span>
         </button>
       </div>
     </div>

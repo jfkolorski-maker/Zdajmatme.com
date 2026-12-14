@@ -27,6 +27,8 @@ export function Footer() {
                 </Link>
               </li>
             ))}
+            <li><Link href="/korepetycje-matematyka-matura" className={link}>Korepetycje do matury</Link></li>
+            <li><Link href="/korepetycje-matematyka-egzamin-osmoklasisty" className={link}>Korepetycje do egzaminu ósmoklasisty</Link></li>
             <li className="mt-1 text-[0.9rem] text-white/50">Uczymy też: fizyka, chemia, biologia</li>
           </ul>
         </nav>

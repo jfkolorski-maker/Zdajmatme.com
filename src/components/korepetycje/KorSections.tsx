@@ -7,6 +7,8 @@ import { presetQuiz } from "@/components/sections/Offer";
 import { Icon } from "@/components/ui/icons";
 import { OtherSubjects } from "@/components/ui/OtherSubjects";
 import { FeatureList, PriceCard } from "@/components/ui/Premium";
+import { PhoneLink } from "@/components/ui/PhoneLink";
+import { BRAND } from "@/config/brand";
 import { track } from "@/lib/ads/track";
 
 /**
@@ -27,7 +29,7 @@ export function KorHero() {
       <div className="relative mx-auto flex max-w-3xl flex-col items-center px-5 pb-20 pt-[148px] text-center md:pb-24 md:pt-[180px]">
         <p className="text-[0.72rem] font-semibold uppercase tracking-[0.3em] text-accent">Matematyka 1-na-1 · online</p>
         <h1 id="kor-title" className="t-h1 mt-4">
-          Korepetycje indywidualne <span className="text-accent">online</span>
+          Korepetycje z matematyki <span className="text-accent">online</span>
         </h1>
         <p className="t-lead mt-4 max-w-xl text-white/80">Cała lekcja tylko dla Ciebie – w Twoim tempie, z Twoim materiałem.</p>
         <p className="mt-5 inline-flex items-baseline gap-2 rounded-full border border-accent/50 bg-night/50 px-5 py-2 backdrop-blur">
@@ -39,10 +41,17 @@ export function KorHero() {
           <a href="#zapisy" onClick={() => toQuiz("kor_hero")} className="btn btn-primary">
             Umów pierwszą lekcję <Icon name="arrow" size={18} />
           </a>
-          <a href="#cennik" onClick={() => track({ name: "cta_click", placement: "kor_hero", label: "pricing" })} className="btn btn-on-dark">
+          <PhoneLink placement="kor_hero" className="btn btn-on-dark">
+            <Icon name="phone" size={18} />
+            Zadzwoń: {BRAND.phone}
+          </PhoneLink>
+        </div>
+        <p className="mt-4 text-[0.88rem] text-white/70">
+          Oddzwonimy i ustalimy termin pierwszej lekcji.{" "}
+          <a href="#cennik" onClick={() => track({ name: "cta_click", placement: "kor_hero", label: "pricing" })} className="font-semibold text-white underline decoration-accent underline-offset-4 hover:text-accent">
             Zobacz cennik
           </a>
-        </div>
+        </p>
       </div>
     </section>
   );

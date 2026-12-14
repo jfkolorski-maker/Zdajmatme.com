@@ -14,8 +14,12 @@ import { SUMMARY_STEP, clearQuiz, initialQuizState, quizReducer } from "./quizSt
 
 const ADVANCE_MS = 340;
 
-/** Quiz as a small app: one screen per question, segmented progress, spring feedback. */
-export function Quiz() {
+/**
+ * Quiz as a small app: one screen per question, segmented progress, spring feedback.
+ * `preset` – answers already known from the page the visitor landed on (e.g. the matura ad landing
+ * knows the offer and the stage), so the quiz opens on the first question that is still open.
+ */
+export function Quiz({ preset }: { preset?: QuizAnswers }) {
   const [state, dispatch] = useReducer(quizReducer, initialQuizState);
   const [sent, setSent] = useState(false);
   const reduced = useReducedMotion();
@@ -27,10 +31,18 @@ export function Quiz() {
   const interacted = useRef(false);
 
   // Every visit (and every refresh) starts the quiz from the first question – no saved progress.
+  const presetKey = JSON.stringify(preset ?? {});
+  const applyPreset = () => {
+    const known = JSON.parse(presetKey) as QuizAnswers;
+    for (const [id, value] of Object.entries(known)) if (value) dispatch({ type: "answer", id: id as QuizStepDef["id"], value });
+    if (Object.keys(known).length) dispatch({ type: "goTo", step: SUMMARY_STEP });
+  };
   useEffect(() => {
     clearQuiz();
+    applyPreset();
     return () => window.clearTimeout(timer.current);
-  }, []);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [presetKey]);
 
   // offer cards pre-select "Czego szukasz?" and open the next question
   useEffect(() => {
@@ -106,6 +118,7 @@ export function Quiz() {
     setSent(false);
     started.current = false;
     dispatch({ type: "reset" });
+    applyPreset();
   };
 
   // questions that apply to these answers (e.g. no colour question when only walls are painted)
