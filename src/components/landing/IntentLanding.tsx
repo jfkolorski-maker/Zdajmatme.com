@@ -6,6 +6,8 @@ import { SectionHead } from "@/components/motion/SectionHead";
 import { presetQuiz } from "@/components/sections/Offer";
 import { Icon } from "@/components/ui/icons";
 import { FeatureList } from "@/components/ui/Premium";
+import { PhoneLink } from "@/components/ui/PhoneLink";
+import { BRAND } from "@/config/brand";
 import { track } from "@/lib/ads/track";
 
 /**
@@ -39,7 +41,7 @@ export function LandingHero({
     <section id="start" aria-labelledby={`${slug}-title`} className="relative overflow-hidden text-white">
       <Image src={image} alt="" fill priority sizes="100vw" className="object-cover" />
       <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,rgba(21,24,28,0.78),rgba(21,24,28,0.85)_70%,var(--color-night))]" />
-      <div className="relative mx-auto flex max-w-3xl flex-col items-center px-5 pb-16 pt-[132px] text-center md:pb-24 md:pt-[180px]">
+      <div className="relative mx-auto flex max-w-3xl flex-col items-center px-5 pb-16 pt-[100px] text-center md:pb-24 md:pt-[180px]">
         <p className="text-[0.72rem] font-semibold uppercase tracking-[0.3em] text-accent">{kicker}</p>
         <h1 id={`${slug}-title`} className="t-h1 mt-4">
           {title} <span className="text-accent">{accent}</span>
@@ -62,10 +64,17 @@ export function LandingHero({
           <a href="#zapisy" onClick={() => toQuiz(`${slug}_hero`)} className="btn btn-primary">
             Umów pierwszą lekcję <Icon name="arrow" size={18} />
           </a>
-          <a href="#cennik" onClick={() => track({ name: "cta_click", placement: `${slug}_hero`, label: "pricing" })} className="btn btn-on-dark">
+          <PhoneLink placement={`${slug}_hero`} className="btn btn-on-dark">
+            <Icon name="phone" size={18} />
+            Zadzwoń: {BRAND.phone}
+          </PhoneLink>
+        </div>
+        <p className="mt-4 text-[0.88rem] text-white/70">
+          Oddzwonimy i ustalimy termin pierwszej lekcji.{" "}
+          <a href="#cennik" onClick={() => track({ name: "cta_click", placement: `${slug}_hero`, label: "pricing" })} className="font-semibold text-white underline decoration-accent underline-offset-4 hover:text-accent">
             Zobacz cennik
           </a>
-        </div>
+        </p>
       </div>
     </section>
   );

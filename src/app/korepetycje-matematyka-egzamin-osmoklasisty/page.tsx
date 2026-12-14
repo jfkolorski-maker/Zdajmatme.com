@@ -62,7 +62,7 @@ export default function E8TutoringPage() {
           title="Korepetycje z matematyki do"
           accent="egzaminu ósmoklasisty"
           lead="Lekcje 1-na-1 dla ucznia 8 klasy. Ćwiczymy zadania egzaminacyjne CKE w tempie dziecka."
-          points={["Lekcje 1-na-1", "Zadania jak na egzaminie", "Online na Teams"]}
+          points={["Lekcje 1-na-1", "Zadania jak na egzaminie", "Online na Teams", "Płatność co miesiąc"]}
         />
         <LandingHelp
           slug="kme8"
@@ -76,7 +76,7 @@ export default function E8TutoringPage() {
         <Testimonials />
         <KorPricing />
         <Faq items={FAQ} lead="Ceny, lekcje online, postępy dziecka i odwoływanie zajęć." />
-        <QuizSection />
+        <QuizSection preset={{ offer: "indiv", stage: "e8prep" }} />
         <FinalCta />
       </main>
       <Footer />

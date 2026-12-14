@@ -65,7 +65,7 @@ export default function MaturaTutoringPage() {
           title="Korepetycje z matematyki do"
           accent="matury"
           lead="Poziom podstawowy i rozszerzony. Uczymy na zadaniach maturalnych CKE, w tempie ucznia."
-          points={["Lekcje 1-na-1", "Podstawa i rozszerzenie", "Online na Teams"]}
+          points={["Lekcje 1-na-1", "Podstawa i rozszerzenie", "Online na Teams", "Płatność co miesiąc"]}
         />
         <LandingHelp
           slug="kmm"
@@ -79,7 +79,7 @@ export default function MaturaTutoringPage() {
         <Testimonials />
         <KorPricing />
         <Faq items={FAQ} lead="Ceny, poziom rozszerzony, lekcje online i odwoływanie zajęć." />
-        <QuizSection />
+        <QuizSection preset={{ offer: "indiv", stage: "prep" }} />
         <FinalCta />
       </main>
       <Footer />

@@ -56,7 +56,10 @@ export function quizReducer(state: QuizState, action: QuizAction): QuizState {
       if (current && !state.answers[current]) return state;
       // All answered (first pass done, or an edit from the summary) → summary; otherwise one step on.
       const open = firstOpenStep(state.answers);
-      const step = open === SUMMARY_STEP ? SUMMARY_STEP : Math.min(nextVisible(state.step, state.answers), open);
+      // Skip questions answered already (e.g. preset by the landing page the visitor came from).
+      let step = nextVisible(state.step, state.answers);
+      while (step < QUIZ_IDS.length && state.answers[QUIZ_IDS[step]]) step = nextVisible(step, state.answers);
+      if (open === SUMMARY_STEP || step >= QUIZ_IDS.length) step = open;
       return { ...state, step, direction: 1 };
     }
     case "back":
