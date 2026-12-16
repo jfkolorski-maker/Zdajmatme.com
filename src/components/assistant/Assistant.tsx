@@ -25,8 +25,8 @@ type Msg = { role: "user" | "assistant"; content: string };
 
 const STORE = "zdajmatme.assistant.v1";
 const TEASER_SEEN = "zdajmatme.assistant.teaser";
-/** Illustration, not a photo of a real person – she is always labelled as an AI assistant. */
-const AVATAR = "/asystent/aleksandra.svg";
+/** AI-generated portrait (Juliusz 16.12), not a real person – she is always labelled as an AI assistant. */
+const AVATAR = "/asystent/aleksandra.webp";
 const GREET_AFTER_MS = 10_000;
 const NAME = "Aleksandra";
 
@@ -249,6 +249,9 @@ export function Assistant() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={AVATAR} alt="" width={64} height={64} className="relative h-full w-full rounded-full object-cover" />
               <span className="absolute top-0.5 right-0.5 h-3.5 w-3.5 rounded-full bg-emerald-400 ring-2 ring-white" aria-hidden="true" />
+              <span className="absolute -bottom-1 -left-1 rounded-full bg-night px-1.5 py-0.5 text-[0.6rem] leading-none font-bold text-accent ring-2 ring-accent" aria-hidden="true">
+                AI
+              </span>
             </button>
           </motion.div>
         )}
