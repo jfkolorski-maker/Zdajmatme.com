@@ -36,6 +36,7 @@ export const OFFER_PAGES: { href: string; label: string }[] = [
   { href: "/cennik", label: "Cennik korepetycji i kursów" },
   { href: "/kurs-maturalny", label: "Kurs maturalny z matematyki" },
   { href: "/kurs-osmoklasisty", label: "Kurs do egzaminu ósmoklasisty" },
+  { href: "/poradnik", label: "Poradnik: matura i egzamin ósmoklasisty 2027" },
 ];
 
 export function SeeAlso({ current }: { current: string }) {

@@ -687,3 +687,4 @@ html.zm-skip-loader #hero-loader {
 .seo-prose th, .seo-prose td { border-bottom: 1px solid rgb(255 255 255 / 0.12); padding: 0.6rem 0.5rem; text-align: left; vertical-align: top; }
 .seo-prose th { color: #fff; font-weight: 600; }
 .seo-prose td { color: rgb(255 255 255 / 0.8); }
+.seo-prose a.btn, .seo-prose a.btn:hover { color: var(--color-night); text-decoration: none; }
