@@ -25,7 +25,7 @@ type Msg = { role: "user" | "assistant"; content: string };
 
 const STORE = "zdajmatme.assistant.v1";
 const TEASER_SEEN = "zdajmatme.assistant.teaser";
-/** AI-generated portrait (Juliusz 16.12), not a real person – she is always labelled as an AI assistant. */
+/** AI-generated portrait (Juliusz 16.12). Juliusz 16.12: no "AI" labels in the bubble – "wirtualna asystentka" + one AI disclosure in the chat footer (AI Act art. 50). */
 const AVATAR = "/asystent/aleksandra.webp";
 const GREET_AFTER_MS = 10_000;
 const NAME = "Aleksandra";
@@ -207,7 +207,7 @@ export function Assistant() {
                     <Icon name="close" size={16} />
                   </button>
                   <p className="text-[0.95rem] font-bold leading-tight">{greeting?.hello ?? `Cześć, jestem ${NAME} 👋`}</p>
-                  <p className="mt-0.5 text-[0.7rem] font-semibold tracking-wide text-accent uppercase">Asystentka AI · {BRAND.name}</p>
+                  <p className="mt-0.5 text-[0.7rem] font-semibold tracking-wide text-accent uppercase">Wirtualna asystentka · {BRAND.name}</p>
                   {typing ? (
                     <div className="mt-2 flex w-fit gap-1 rounded-full bg-white/10 px-3 py-2" aria-label={`${NAME} pisze`}>
                       {[0, 1, 2].map((d) => (
@@ -249,9 +249,6 @@ export function Assistant() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={AVATAR} alt="" width={64} height={64} className="relative h-full w-full rounded-full object-cover" />
               <span className="absolute top-0.5 right-0.5 h-3.5 w-3.5 rounded-full bg-emerald-400 ring-2 ring-white" aria-hidden="true" />
-              <span className="absolute -bottom-1 -left-1 rounded-full bg-night px-1.5 py-0.5 text-[0.6rem] leading-none font-bold text-accent ring-2 ring-accent" aria-hidden="true">
-                AI
-              </span>
             </button>
           </motion.div>
         )}
@@ -287,7 +284,7 @@ export function Assistant() {
                 </span>
                 <div className="min-w-0 flex-1">
                   <p className="font-bold leading-tight">{NAME}</p>
-                  <p className="text-xs text-white/65">Asystentka AI · odpowiada od razu</p>
+                  <p className="text-xs text-white/65">Wirtualna asystentka · odpowiada od razu</p>
                 </div>
                 <PhoneLink placement="assistant" className="grid h-10 w-10 place-items-center rounded-full bg-white/10 ring-1 ring-white/15 transition-colors hover:bg-white/20">
                   <Icon name="phone" size={18} className="text-accent" />
@@ -299,7 +296,7 @@ export function Assistant() {
               </header>
 
               <div ref={listRef} className="flex-1 space-y-3 overflow-y-auto overscroll-contain px-4 py-4" aria-live="polite">
-                <Bubble role="assistant">{greeting ? `${greeting.hello} ${greeting.text}` : `Cześć, jestem ${NAME} 👋 asystentka AI ${BRAND.name}. W czym mogę pomóc?`}</Bubble>
+                <Bubble role="assistant">{greeting ? `${greeting.hello} ${greeting.text}` : `Cześć, jestem ${NAME} 👋 wirtualna asystentka ${BRAND.name}. W czym mogę pomóc?`}</Bubble>
                 {messages.length === 0 && (
                   <div className="flex flex-wrap gap-2 pt-1">
                     {(greeting?.chips ?? ["Ile kosztuje lekcja?", "Oddzwońcie do mnie"]).map((c) => (
@@ -395,7 +392,7 @@ export function Assistant() {
                   </button>
                 </div>
                 <p className="mt-2 text-center text-[0.7rem] leading-tight text-white/55">
-                  Rozmawiasz z AI. Podając numer, zgadzasz się na kontakt w sprawie zajęć. Uczniów poniżej 16 lat prosimy, by numer podał rodzic.{" "}
+                  Aleksandra to asystentka AI. Podając numer, zgadzasz się na kontakt w sprawie zajęć. Uczniów poniżej 16 lat prosimy, by numer podał rodzic.{" "}
                   <a href={`${BRAND.privacyUrl}#asystent`} className="underline">
                     Prywatność
                   </a>
