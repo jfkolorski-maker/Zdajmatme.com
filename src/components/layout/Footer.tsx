@@ -38,6 +38,7 @@ export function Footer() {
           <h2 className="text-[1rem] font-semibold text-accent">Na skróty</h2>
           <ul className="mt-2">
             <li><Link href="/cennik" className={link}>Cennik</Link></li>
+            <li><Link href="/poradnik" className={link}>Poradnik</Link></li>
             <li><Link href="/korepetycje-matematyka-warszawa" className={link}>Korepetycje z matematyki – Warszawa</Link></li>
             <li><Link href="/o-nas" className={link}>O nas</Link></li>
             <li><Link href="/kontakt" className={link}>Kontakt</Link></li>
