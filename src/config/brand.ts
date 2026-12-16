@@ -20,9 +20,9 @@ export const BRAND = {
   /** Reference price for individual 1:1 lessons (owner's brief). Courses: price discussed on the call. */
   price: { amount: 110, minutes: 60, label: "110 zł / 60 min" },
   seo: {
-    title: "Korepetycje z matematyki online 1:1, kurs ósmoklasisty i maturalny | ZdajMatme.com",
+    title: "Korepetycje z matematyki online 1-na-1 – podstawówka, liceum, matura | ZdajMatme.com",
     description:
-      "Korepetycje z matematyki online 1-na-1, kurs do egzaminu ósmoklasisty i kurs maturalny (podstawa i rozszerzenie). Zajęcia na Microsoft Teams – umów pierwszą lekcję.",
+      "Korepetycje z matematyki online 1-na-1: szkoła podstawowa, egzamin ósmoklasisty, liceum i matura (podstawa i rozszerzenie). 110 zł za 60 minut, zajęcia na Teams. Umów pierwszą lekcję.",
   },
 } as const;
 

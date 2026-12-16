@@ -230,7 +230,9 @@ export function Hero() {
             <div className="mb-4 flex justify-center md:hidden">
               <SoundButton muted={sound.muted} onClick={sound.toggle} className="inline-flex" />
             </div>
-            <h1 id="hero-title" aria-label={`${HERO.title} ${HERO.words[0]}`} className="font-bold leading-[1.1] tracking-[-0.03em] text-[clamp(1.6rem,6.8vw,3.4rem)] md:max-w-[34rem]">
+            <h1 id="hero-title" aria-label={`${HERO.seoLine}. ${HERO.title} ${HERO.words[0]}`} className="font-bold leading-[1.1] tracking-[-0.03em] text-[clamp(1.6rem,6.8vw,3.4rem)] md:max-w-[34rem]">
+              {/* the search phrase, small above the slogan – Google reads the H1, the eye reads the slogan */}
+              <span className="mb-2 block text-[0.72rem] font-semibold uppercase leading-snug tracking-[0.18em] text-accent md:mb-3 md:text-[0.82rem]">{HERO.seoLine}</span>
               <span className="block">{HERO.title}</span>
               <span className="block" aria-hidden="true">
                 <Typewriter words={HERO.words} />

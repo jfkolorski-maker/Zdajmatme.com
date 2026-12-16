@@ -12,7 +12,7 @@ import { Process } from "@/components/sections/Process";
 import { QuizSection } from "@/components/sections/QuizSection";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { VideoLesson } from "@/components/sections/VideoLesson";
-import { BRAND } from "@/config/brand";
+import { BRAND, LEGAL } from "@/config/brand";
 import { FAQ, OFFER } from "@/data/content";
 
 const jsonLd = {
@@ -29,7 +29,11 @@ const jsonLd = {
       image: `${BRAND.url}/opengraph-image.jpg`,
       description: BRAND.seo.description,
       founder: { "@type": "Person", name: BRAND.owner.name },
-      knowsAbout: ["Matematyka", "Egzamin ósmoklasisty", "Matura z matematyki", "Korepetycje online"],
+      knowsAbout: ["Matematyka", "Egzamin ósmoklasisty", "Matura z matematyki", "Korepetycje online", "Fizyka", "Chemia", "Biologia"],
+      address: { "@type": "PostalAddress", streetAddress: "ul. Prymasa Augusta Hlonda 10B/10", postalCode: "02-972", addressLocality: "Warszawa", addressCountry: "PL" },
+      areaServed: { "@type": "Country", name: "Polska" },
+      legalName: LEGAL.name,
+      taxID: LEGAL.nip,
     },
     {
       "@type": "Service",

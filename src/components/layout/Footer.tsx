@@ -29,12 +29,16 @@ export function Footer() {
             ))}
             <li><Link href="/korepetycje-matematyka-matura" className={link}>Korepetycje do matury</Link></li>
             <li><Link href="/korepetycje-matematyka-egzamin-osmoklasisty" className={link}>Korepetycje do egzaminu ósmoklasisty</Link></li>
-            <li className="mt-1 text-[0.9rem] text-white/50">Uczymy też: fizyka, chemia, biologia</li>
+            <li><Link href="/korepetycje-matematyka-szkola-podstawowa" className={link}>Matematyka – szkoła podstawowa</Link></li>
+            <li><Link href="/korepetycje-matematyka-liceum" className={link}>Matematyka – liceum i technikum</Link></li>
+            <li><Link href="/korepetycje-online" className={link}>Korepetycje online: fizyka, chemia, biologia</Link></li>
           </ul>
         </nav>
         <nav aria-label="Na skróty">
           <h2 className="text-[1rem] font-semibold text-accent">Na skróty</h2>
           <ul className="mt-2">
+            <li><Link href="/cennik" className={link}>Cennik</Link></li>
+            <li><Link href="/korepetycje-matematyka-warszawa" className={link}>Korepetycje z matematyki – Warszawa</Link></li>
             <li><Link href="/o-nas" className={link}>O nas</Link></li>
             <li><Link href="/kontakt" className={link}>Kontakt</Link></li>
             <li><a href="#zapisy" className={link}>Pierwsza lekcja</a></li>

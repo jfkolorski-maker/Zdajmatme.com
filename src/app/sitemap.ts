@@ -3,10 +3,15 @@ import { BRAND } from "@/config/brand";
 
 /** lastModified = the date a page's content last changed; update it by hand when you edit that page. */
 const PAGES: [path: string, lastModified: string, changeFrequency: "monthly" | "yearly", priority: number][] = [
-  ["", "2026-12-14", "monthly", 1],
-  ["/korepetycje-indywidualne", "2026-12-07", "monthly", 0.8],
+  ["", "2026-12-16", "monthly", 1],
+  ["/korepetycje-indywidualne", "2026-12-16", "monthly", 0.8],
   ["/korepetycje-matematyka-matura", "2026-12-14", "monthly", 0.8],
   ["/korepetycje-matematyka-egzamin-osmoklasisty", "2026-12-14", "monthly", 0.8],
+  ["/korepetycje-online", "2026-12-16", "monthly", 0.8],
+  ["/korepetycje-matematyka-szkola-podstawowa", "2026-12-16", "monthly", 0.8],
+  ["/korepetycje-matematyka-liceum", "2026-12-16", "monthly", 0.8],
+  ["/korepetycje-matematyka-warszawa", "2026-12-16", "monthly", 0.7],
+  ["/cennik", "2026-12-16", "monthly", 0.7],
   ["/kurs-osmoklasisty", "2026-12-07", "monthly", 0.7],
   ["/kurs-maturalny", "2026-12-07", "monthly", 0.7],
   ["/o-nas", "2026-12-07", "monthly", 0.6],
