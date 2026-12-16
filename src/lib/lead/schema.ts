@@ -117,7 +117,14 @@ export const partialLeadSchema = z.object({
 }).refine((p) => p.stage !== "callback" || p.consent === true, { path: ["consent"], message: "Zgoda jest wymagana, abyśmy mogli się skontaktować." });
 
 export type PartialLeadRequest = z.infer<typeof partialLeadSchema>;
-export type LeadStage = PartialLeadRequest["stage"] | "complete";
+/** "chat" = a lead collected by the AI assistant Aleksandra (src/app/api/assistant). */
+export type LeadStage = PartialLeadRequest["stage"] | "complete" | "chat";
+
+/** Extra context sent with a chat lead (stage "chat"). */
+export interface ChatLeadExtra {
+  summary: string;
+  transcript: string;
+}
 
 export type ContactInput = z.input<typeof contactSchema>;
 export type LeadRequest = z.infer<typeof leadRequestSchema>;

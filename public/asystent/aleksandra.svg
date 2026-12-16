@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Aleksandra – asystentka AI (ilustracja)">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffb870"/>
+      <stop offset="1" stop-color="#ff8f2e"/>
+    </linearGradient>
+    <clipPath id="c"><circle cx="64" cy="64" r="64"/></clipPath>
+  </defs>
+  <g clip-path="url(#c)">
+    <rect width="128" height="128" fill="url(#bg)"/>
+    <text x="16" y="36" font-family="Georgia,serif" font-size="18" fill="#fff5e6" opacity=".55">π</text>
+    <text x="98" y="30" font-family="Georgia,serif" font-size="16" fill="#fff5e6" opacity=".5">√</text>
+    <text x="102" y="78" font-family="Georgia,serif" font-size="14" fill="#fff5e6" opacity=".45">x²</text>
+    <!-- hair back -->
+    <path d="M30 70c-4-30 12-48 34-48s38 18 34 48c-2 14-4 26-8 34H38c-4-8-6-20-8-34z" fill="#3b2a24"/>
+    <!-- shoulders / top -->
+    <path d="M18 128c2-22 20-34 46-34s44 12 46 34z" fill="#262a30"/>
+    <path d="M52 94h24l-12 14z" fill="#fff5e6"/>
+    <!-- neck -->
+    <rect x="56" y="78" width="16" height="18" rx="6" fill="#e8b48f"/>
+    <!-- face -->
+    <ellipse cx="64" cy="60" rx="21" ry="25" fill="#f3c6a2"/>
+    <!-- fringe -->
+    <path d="M42 56c2-18 12-27 24-27 13 0 22 9 23 22-10-2-20-8-26-16-4 10-12 17-21 21z" fill="#3b2a24"/>
+    <!-- eyes, smile -->
+    <circle cx="56" cy="62" r="2.4" fill="#262a30"/>
+    <circle cx="72" cy="62" r="2.4" fill="#262a30"/>
+    <path d="M57 72c4 4 10 4 14 0" stroke="#b5654a" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    <!-- headset -->
+    <path d="M40 60a24 26 0 0 1 48 0" stroke="#262a30" stroke-width="3.5" fill="none"/>
+    <rect x="36" y="56" width="8" height="14" rx="4" fill="#262a30"/>
+    <rect x="84" y="56" width="8" height="14" rx="4" fill="#262a30"/>
+    <path d="M40 70c0 8 6 12 14 12" stroke="#262a30" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <circle cx="55" cy="82" r="2.8" fill="#262a30"/>
+  </g>
+</svg>

@@ -32,6 +32,14 @@ export default function PrivacyPage() {
           kontaktu, treść wiadomości oraz odpowiedzi z quizu (rodzaj zajęć, klasa lub etap nauki, poziom, cel). Cel: kontakt zwrotny, dobór zajęć i
           przygotowanie oferty. Podstawa: działania na Twoje żądanie przed zawarciem umowy (art. 6 ust. 1 lit. b RODO).
         </li>
+        <li id="asystent">
+          <strong>Czat z asystentką AI Aleksandrą</strong> – treść rozmowy i dane, które w niej podasz (np. imię, numer telefonu, klasa ucznia). Odpowiedzi
+          generuje automatycznie model sztucznej inteligencji – rozmawiasz z programem, nie z człowiekiem. Gdy podasz numer, zapisujemy go razem z
+          podsumowaniem i zapisem rozmowy jako zgłoszenie, żeby oddzwonić. Cel: odpowiedzi na pytania o zajęcia i kontakt zwrotny. Podstawa: działania na
+          Twoje żądanie przed zawarciem umowy (art. 6 ust. 1 lit. b RODO), a w zakresie samej rozmowy – nasz prawnie uzasadniony interes, czyli obsługa
+          zapytań (art. 6 ust. 1 lit. f RODO). Asystentka nie podejmuje decyzji wywołujących skutki prawne. Uczniów poniżej 16 lat prosimy, by numer podał rodzic
+          lub opiekun. Rozmowa jest przechowywana tylko w Twojej przeglądarce do zamknięcia karty, a zapisane zgłoszenie – tak jak inne zgłoszenia (punkt 7).
+        </li>
         <li>
           <strong>Kontakt telefoniczny i e-mailowy</strong> – dane, które podasz, dzwoniąc lub pisząc do nas. Cel: odpowiedź na wiadomość. Podstawa: nasz
           prawnie uzasadniony interes, czyli prowadzenie korespondencji (art. 6 ust. 1 lit. f RODO).
@@ -77,6 +85,7 @@ export default function PrivacyPage() {
       <ul>
         <li>hosting serwisu – Vercel Inc.,</li>
         <li>poczta e-mail i ewidencja zgłoszeń – Google (Gmail, Arkusze Google),</li>
+        <li>czat z asystentką AI – Anthropic (dostawca modelu językowego Claude), który przetwarza treść rozmowy, by wygenerować odpowiedź,</li>
         <li>zajęcia online – Microsoft (Microsoft Teams),</li>
         <li>biuro rachunkowe, które prowadzi naszą księgowość,</li>
         <li>Google Ireland Ltd. (Google Tag Manager, Google Analytics, Google Ads) – bez zgody wyłącznie anonimowe sygnały bez plików cookies, po zgodzie także dane z plików cookies,</li>
@@ -87,7 +96,7 @@ export default function PrivacyPage() {
 
       <H n={6}>Przekazywanie danych poza Europejski Obszar Gospodarczy</H>
       <p>
-        Niektórzy dostawcy (Vercel, Google, Meta, Microsoft) mogą przetwarzać dane w Stanach Zjednoczonych. Odbywa się to na podstawie decyzji Komisji
+        Niektórzy dostawcy (Vercel, Google, Meta, Microsoft, Anthropic) mogą przetwarzać dane w Stanach Zjednoczonych. Odbywa się to na podstawie decyzji Komisji
         Europejskiej w sprawie EU-US Data Privacy Framework (wobec certyfikowanych firm) lub standardowych klauzul umownych zatwierdzonych przez Komisję
         Europejską. Kopię zabezpieczeń możesz otrzymać, pisząc na {mail}.
       </p>

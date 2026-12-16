@@ -1,6 +1,6 @@
 import "server-only";
 import { SCHOOL_YEAR, coursesFor, hoursLabel, isCourseOffer, labelOf, offerSummary, summarize } from "@/data/quiz";
-import { normalizePhone, type LeadRequest, type LeadStage, type PartialLeadRequest } from "./schema";
+import { normalizePhone, type ChatLeadExtra, type LeadRequest, type LeadStage, type PartialLeadRequest } from "./schema";
 
 export class LeadDeliveryError extends Error {
   constructor(
@@ -11,11 +11,10 @@ export class LeadDeliveryError extends Error {
   }
 }
 
-function sourceOf(attr: LeadRequest["attribution"]): string {
-  if (!attr) return "website";
-  if (attr.gclid || attr.gbraid || attr.wbraid) return "google_ads";
-  if (attr.fbclid) return "meta_ads";
-  return "website";
+function sourceOf(attr: LeadRequest["attribution"], stage?: LeadStage): string {
+  if (attr?.gclid || attr?.gbraid || attr?.wbraid) return "google_ads";
+  if (attr?.fbclid) return "meta_ads";
+  return stage === "chat" ? "website_chat" : "website";
 }
 
 const STAGE_LABEL: Record<LeadStage, string> = {
@@ -23,7 +22,10 @@ const STAGE_LABEL: Record<LeadStage, string> = {
   quiz: "Quiz ukończony – bez formularza",
   callback: "Prośba o telefon (krótki formularz)",
   complete: "Pełne zgłoszenie",
+  chat: "Asystentka AI Aleksandra",
 };
+
+type Lead = LeadRequest & { stage?: LeadStage; chat?: ChatLeadExtra };
 
 /** A phone-only / quiz-only capture, shaped like a full lead with the missing fields empty. */
 export function toLeadShape(p: PartialLeadRequest): LeadRequest & { stage: LeadStage } {
@@ -42,7 +44,7 @@ export function toLeadShape(p: PartialLeadRequest): LeadRequest & { stage: LeadS
  * Payload for LEAD_WEBHOOK_URL (ZdajMatme CRM – e.g. a Base44 backend function or Google Apps Script).
  * Top-level fields are CRM-friendly; `website` carries the full structured quiz + attribution.
  */
-export function buildLeadPayload(lead: LeadRequest & { stage?: LeadStage }, receivedAt = new Date()) {
+export function buildLeadPayload(lead: Lead, receivedAt = new Date()) {
   const { contact, answers } = lead;
   const stage: LeadStage = lead.stage ?? "complete";
   const summary = summarize(answers);
@@ -56,8 +58,10 @@ export function buildLeadPayload(lead: LeadRequest & { stage?: LeadStage }, rece
       ? isCourseOffer(answers)
         ? `Zapis na kurs (rok szkolny ${SCHOOL_YEAR}) ze strony www.`
         : "Zgłoszenie ze strony www (quiz) – pierwsza lekcja."
-      : `Zgłoszenie ze strony www – ${STAGE_LABEL[stage].toLowerCase()}. Oddzwoń.`,
-    `Oferta: ${offer.title}${offer.price ? ` (${offer.price} zł / 60 min)` : ""}`,
+      : stage === "chat"
+        ? "Zapytanie z czatu (asystentka AI Aleksandra). Oddzwoń."
+        : `Zgłoszenie ze strony www – ${STAGE_LABEL[stage].toLowerCase()}. Oddzwoń.`,
+    stage === "chat" && !answers.offer ? "" : `Oferta: ${offer.title}${offer.price ? ` (${offer.price} zł / 60 min)` : ""}`,
     ...summary.map((r) => `${r.label}: ${r.value}`),
     schedule ? `Termin kursu: ${schedule}` : "",
     firstDate ? `Preferowana data pierwszej lekcji: ${firstDate}` : "",
@@ -71,10 +75,10 @@ export function buildLeadPayload(lead: LeadRequest & { stage?: LeadStage }, rece
     lead_stage: stage,
     lead_stage_label: STAGE_LABEL[stage],
     status: "Nowy",
-    full_name: stage === "complete" ? contact.name : `(${STAGE_LABEL[stage]})`,
+    full_name: stage === "complete" || (stage === "chat" && contact.name) ? contact.name : `(${STAGE_LABEL[stage]})`,
     phone: normalizePhone(contact.phone) ?? contact.phone,
     email: contact.email,
-    source: sourceOf(lead.attribution),
+    source: sourceOf(lead.attribution, stage),
     service_type:
       answers.offer === "e8" || answers.offer === "matura"
         ? `${labelOf("offer", answers.offer)} 2027/2028`
@@ -83,7 +87,7 @@ export function buildLeadPayload(lead: LeadRequest & { stage?: LeadStage }, rece
           : labelOf("offer", answers.offer),
     subject: answers.offer === "science" ? labelOf("subject", answers.subject) : "Matematyka",
     service_category: answers.offer === "science" ? "tutoring_science" : "tutoring_math",
-    quoted_price: offerSummary(answers).price ? `${offerSummary(answers).price} zł / 60 min` : "do ustalenia",
+    quoted_price: offerSummary(answers).price && !(stage === "chat" && !answers.offer) ? `${offerSummary(answers).price} zł / 60 min` : "do ustalenia",
     client_type: answers.who === "self" ? "Uczeń" : answers.who ? "Rodzic / opiekun" : "",
     student_stage: labelOf("stage", answers.stage) || (answers.offer === "e8" ? "Szkoła podstawowa, klasa 8" : answers.offer === "matura" ? "Klasa maturalna" : ""),
     math_level: labelOf("level", answers.level) || (answers.stage === "loext" ? "Rozszerzony" : answers.stage === "lobasic" ? "Podstawowy" : ""),
@@ -107,6 +111,7 @@ export function buildLeadPayload(lead: LeadRequest & { stage?: LeadStage }, rece
       adult_or_guardian: contact.adultOrGuardian,
       consent: { given: true, at: receivedAt.toISOString() },
       marketing_consent: contact.marketing === true,
+      ...(lead.chat ? { chat_summary: lead.chat.summary, chat_transcript: lead.chat.transcript } : {}),
     },
   };
 }
@@ -117,7 +122,7 @@ function formatDate(iso: string): string {
   return new Intl.DateTimeFormat("pl-PL", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(Date.UTC(y, m - 1, d)));
 }
 
-export async function deliverLead(lead: LeadRequest & { stage?: LeadStage }): Promise<void> {
+export async function deliverLead(lead: Lead): Promise<void> {
   const url = process.env.LEAD_WEBHOOK_URL;
   if (!url) {
     console.error("[leads] LEAD_WEBHOOK_URL is not configured – lead was NOT delivered.");
