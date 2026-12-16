@@ -34,7 +34,7 @@ export default function KursMaturalnyPage() {
         <MaturaCourse />
         <MaturaHow />
         <QuizSection />
-        <FinalCta />
+        <FinalCta preset={{ offer: "matura" }} />
       </main>
       <Footer />
       <StickyCall />

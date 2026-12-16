@@ -21,6 +21,7 @@ function sourceOf(attr: LeadRequest["attribution"]): string {
 const STAGE_LABEL: Record<LeadStage, string> = {
   phone: "Sam numer (quiz w toku)",
   quiz: "Quiz ukończony – bez formularza",
+  callback: "Prośba o telefon (krótki formularz)",
   complete: "Pełne zgłoszenie",
 };
 
@@ -83,7 +84,7 @@ export function buildLeadPayload(lead: LeadRequest & { stage?: LeadStage }, rece
     subject: answers.offer === "science" ? labelOf("subject", answers.subject) : "Matematyka",
     service_category: answers.offer === "science" ? "tutoring_science" : "tutoring_math",
     quoted_price: offerSummary(answers).price ? `${offerSummary(answers).price} zł / 60 min` : "do ustalenia",
-    client_type: answers.who === "self" ? "Uczeń" : "Rodzic / opiekun",
+    client_type: answers.who === "self" ? "Uczeń" : answers.who ? "Rodzic / opiekun" : "",
     student_stage: labelOf("stage", answers.stage) || (answers.offer === "e8" ? "Szkoła podstawowa, klasa 8" : answers.offer === "matura" ? "Klasa maturalna" : ""),
     math_level: labelOf("level", answers.level) || (answers.stage === "loext" ? "Rozszerzony" : answers.stage === "lobasic" ? "Podstawowy" : ""),
     goal: labelOf("need", answers.need),

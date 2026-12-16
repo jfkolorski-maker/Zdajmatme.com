@@ -7,7 +7,9 @@ import { presetQuiz } from "@/components/sections/Offer";
 import { Icon } from "@/components/ui/icons";
 import { FeatureList } from "@/components/ui/Premium";
 import { PhoneLink } from "@/components/ui/PhoneLink";
+import { CallbackForm } from "@/components/lead/CallbackForm";
 import { BRAND } from "@/config/brand";
+import type { QuizAnswers } from "@/data/quiz";
 import { track } from "@/lib/ads/track";
 
 /**
@@ -28,6 +30,7 @@ export function LandingHero({
   accent,
   lead,
   points,
+  preset,
 }: {
   slug: string;
   image: string;
@@ -36,6 +39,8 @@ export function LandingHero({
   accent: string;
   lead: string;
   points: string[];
+  /** What the page is about – sent with the callback request. */
+  preset?: QuizAnswers;
 }) {
   return (
     <section id="start" aria-labelledby={`${slug}-title`} className="relative overflow-hidden text-white">
@@ -70,11 +75,12 @@ export function LandingHero({
           </PhoneLink>
         </div>
         <p className="mt-4 text-[0.88rem] text-white/70">
-          Oddzwonimy i ustalimy termin pierwszej lekcji.{" "}
+          Odbieramy w godz. {BRAND.hours}.{" "}
           <a href="#cennik" onClick={() => track({ name: "cta_click", placement: `${slug}_hero`, label: "pricing" })} className="font-semibold text-white underline decoration-accent underline-offset-4 hover:text-accent">
             Zobacz cennik
           </a>
         </p>
+        <CallbackForm placement={`${slug}_hero`} answers={preset} className="mt-6 max-w-[36rem]" />
       </div>
     </section>
   );

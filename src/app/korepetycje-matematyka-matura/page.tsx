@@ -59,6 +59,7 @@ export default function MaturaTutoringPage() {
       <Header />
       <main>
         <LandingHero
+          preset={{ offer: "indiv", stage: "prep" }}
           slug="kmm"
           image="/images/matura-hero.webp"
           kicker="Matura z matematyki · 1-na-1 online"
@@ -80,7 +81,7 @@ export default function MaturaTutoringPage() {
         <KorPricing />
         <Faq items={FAQ} lead="Ceny, poziom rozszerzony, lekcje online i odwoływanie zajęć." />
         <QuizSection preset={{ offer: "indiv", stage: "prep" }} />
-        <FinalCta />
+        <FinalCta preset={{ offer: "indiv", stage: "prep" }} />
       </main>
       <Footer />
       <StickyCall />

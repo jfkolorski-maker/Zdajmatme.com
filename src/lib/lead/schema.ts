@@ -101,7 +101,8 @@ export const leadRequestSchema = z
  * Same submissionId as the final lead, so the CRM updates one row.
  */
 export const partialLeadSchema = z.object({
-  stage: z.enum(["phone", "quiz"]),
+  /** phone / quiz: early capture inside the quiz; callback: the short "oddzwońcie do mnie" form (phone only). */
+  stage: z.enum(["phone", "quiz", "callback"]),
   submissionId: z.uuid(),
   phone: z
     .string()
@@ -111,7 +112,9 @@ export const partialLeadSchema = z.object({
   company: z.string().max(0).optional().default(""),
   pageUrl: z.string().max(500).optional(),
   attribution: z.record(z.string(), z.string().max(300)).optional(),
-});
+  /** Required for the callback form (its own consent checkbox). */
+  consent: z.boolean().optional(),
+}).refine((p) => p.stage !== "callback" || p.consent === true, { path: ["consent"], message: "Zgoda jest wymagana, abyśmy mogli się skontaktować." });
 
 export type PartialLeadRequest = z.infer<typeof partialLeadSchema>;
 export type LeadStage = PartialLeadRequest["stage"] | "complete";
