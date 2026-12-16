@@ -12,7 +12,8 @@ import { QuizSection } from "@/components/sections/QuizSection";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { VideoLesson } from "@/components/sections/VideoLesson";
 import { BRAND } from "@/config/brand";
-import { pageMeta } from "@/lib/seo";
+import { SeeAlso } from "@/components/seo/SeoArticle";
+import { breadcrumbLd, faqLd, jsonLdScript, pageMeta } from "@/lib/seo";
 
 /** Intent landing for "korepetycje matematyka matura" (Google Ads ad group + SEO). 1:1 lessons only – group courses live on /kurs-maturalny. */
 export const metadata: Metadata = pageMeta(
@@ -39,8 +40,7 @@ const FAQ = [
   { q: "Co jeśli muszę odwołać lekcję?", a: "Daj znać najpóźniej 24 godziny wcześniej – przełożymy lekcję indywidualną bezpłatnie na inny termin." },
 ];
 
-const jsonLd = {
-  "@context": "https://schema.org",
+const service = {
   "@type": "Service",
   name: "Korepetycje z matematyki do matury online",
   serviceType: "Korepetycje z matematyki",
@@ -80,11 +80,12 @@ export default function MaturaTutoringPage() {
         <KorPricing />
         <Faq items={FAQ} lead="Ceny, poziom rozszerzony, lekcje online i odwoływanie zajęć." />
         <QuizSection preset={{ offer: "indiv", stage: "prep" }} />
+        <SeeAlso current="/korepetycje-matematyka-matura" />
         <FinalCta />
       </main>
       <Footer />
       <StickyCall />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript([service, breadcrumbLd("/korepetycje-matematyka-matura", "Korepetycje do matury"), faqLd(FAQ)]) }} />
     </Providers>
   );
 }

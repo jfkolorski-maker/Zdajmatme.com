@@ -12,7 +12,8 @@ import { QuizSection } from "@/components/sections/QuizSection";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { VideoLesson } from "@/components/sections/VideoLesson";
 import { BRAND } from "@/config/brand";
-import { pageMeta } from "@/lib/seo";
+import { SeeAlso } from "@/components/seo/SeoArticle";
+import { breadcrumbLd, faqLd, jsonLdScript, pageMeta } from "@/lib/seo";
 
 /** Intent landing for "korepetycje matematyka 8 klasa / egzamin ósmoklasisty" (Google Ads ad group + SEO). 1:1 lessons only. */
 export const metadata: Metadata = pageMeta(
@@ -39,8 +40,7 @@ const FAQ = [
   { q: "Co jeśli musimy odwołać lekcję?", a: "Dajcie znać najpóźniej 24 godziny wcześniej – przełożymy lekcję indywidualną bezpłatnie na inny termin." },
 ];
 
-const jsonLd = {
-  "@context": "https://schema.org",
+const service = {
   "@type": "Service",
   name: "Korepetycje z matematyki do egzaminu ósmoklasisty online",
   serviceType: "Korepetycje z matematyki",
@@ -77,11 +77,12 @@ export default function E8TutoringPage() {
         <KorPricing />
         <Faq items={FAQ} lead="Ceny, lekcje online, postępy dziecka i odwoływanie zajęć." />
         <QuizSection preset={{ offer: "indiv", stage: "e8prep" }} />
+        <SeeAlso current="/korepetycje-matematyka-egzamin-osmoklasisty" />
         <FinalCta />
       </main>
       <Footer />
       <StickyCall />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript([service, breadcrumbLd("/korepetycje-matematyka-egzamin-osmoklasisty", "Korepetycje do egzaminu ósmoklasisty"), faqLd(FAQ)]) }} />
     </Providers>
   );
 }

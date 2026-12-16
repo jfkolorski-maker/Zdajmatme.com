@@ -5,6 +5,8 @@
 
 export const HERO = {
   /** "Matematyka w końcu staje się" + typewriter word (zdajmatme.com script.js). */
+  /** Small line inside the H1 above the slogan: the phrase people search for. */
+  seoLine: "Korepetycje z matematyki online 1-na-1",
   title: "Matematyka w końcu staje się",
   words: ["prosta", "łatwa", "intuicyjna"],
   lead: "Niezależnie od tego, czy przygotowujesz się do egzaminu, czy nadrabiasz zaległości – mamy kurs dla Ciebie.",
