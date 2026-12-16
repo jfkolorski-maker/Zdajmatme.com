@@ -5,12 +5,14 @@ import { FadeUp } from "@/components/motion/Reveal";
 import { SectionHead } from "@/components/motion/SectionHead";
 import { Icon } from "@/components/ui/icons";
 import { PhoneLink } from "@/components/ui/PhoneLink";
+import { CallbackForm } from "@/components/lead/CallbackForm";
 import { BRAND } from "@/config/brand";
+import type { QuizAnswers } from "@/data/quiz";
 import { FINAL_CTA } from "@/data/content";
 import { track } from "@/lib/ads/track";
 
 /** 09 · Gotowy na zmianę? – big phone number (FLIPOR) + the person who answers it. */
-export function FinalCta() {
+export function FinalCta({ preset }: { preset?: QuizAnswers } = {}) {
   return (
     <section id="kontakt" aria-labelledby="final-title" className="section-y relative overflow-hidden bg-night text-white">
       <div className="shell relative text-center">
@@ -31,7 +33,10 @@ export function FinalCta() {
             {BRAND.phone}
           </PhoneLink>
         </FadeUp>
-        <FadeUp delay={0.24} className="mx-auto mt-6 flex max-w-[24rem] flex-col gap-3 sm:max-w-none sm:items-center">
+        <FadeUp delay={0.21} className="mx-auto mt-6 max-w-[36rem]">
+          <CallbackForm placement="final" answers={preset} />
+        </FadeUp>
+        <FadeUp delay={0.24} className="mx-auto mt-5 flex max-w-[24rem] flex-col gap-3 sm:max-w-none sm:items-center">
           <a href="#zapisy" className="btn btn-primary text-[1.02rem]" onClick={() => track({ name: "cta_click", placement: "final", label: "quiz" })}>
             {FINAL_CTA.ctaQuiz}
             <Icon name="arrow" size={18} />

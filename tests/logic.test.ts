@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { SUMMARY_STEP, initialQuizState, quizReducer, type QuizAction, type QuizState } from "../src/components/quiz/quizState.ts";
 import { QUIZ, coursesFor, hoursLabel, isComplete, labelOf, isHidden, isMinorStudent, offerSummary, questionOf, summarize, visibleIds, type QuizAnswers } from "../src/data/quiz.ts";
-import { isPlausibleFirstDate, leadRequestSchema, normalizePhone, validateContact } from "../src/lib/lead/schema.ts";
+import { isPlausibleFirstDate, leadRequestSchema, normalizePhone, partialLeadSchema, validateContact } from "../src/lib/lead/schema.ts";
 
 const run = (actions: QuizAction[], s: QuizState = initialQuizState) => actions.reduce(quizReducer, s);
 const pick = (id: QuizAnswers extends Partial<Record<infer K, string>> ? K : never, value: string): QuizAction[] => [{ type: "answer", id, value } as QuizAction, { type: "next" }];
@@ -172,5 +172,22 @@ describe("form", () => {
 
   it("honeypot must stay empty", () => {
     assert.equal(leadRequestSchema.safeParse({ ...req, company: "bot" }).success, false);
+  });
+});
+
+describe("callback form (phone only)", () => {
+  const base = { stage: "callback", submissionId: "3f1c2b4a-1111-4222-8333-444455556666", phone: "730 170 804", answers: { offer: "indiv", stage: "prep" } };
+  it("accepts a phone with consent", () => {
+    assert.equal(partialLeadSchema.safeParse({ ...base, consent: true }).success, true);
+  });
+  it("requires consent", () => {
+    assert.equal(partialLeadSchema.safeParse(base).success, false);
+    assert.equal(partialLeadSchema.safeParse({ ...base, consent: false }).success, false);
+  });
+  it("rejects a bad phone", () => {
+    assert.equal(partialLeadSchema.safeParse({ ...base, consent: true, phone: "12" }).success, false);
+  });
+  it("quiz early capture still needs no consent flag", () => {
+    assert.equal(partialLeadSchema.safeParse({ ...base, stage: "phone" }).success, true);
   });
 });

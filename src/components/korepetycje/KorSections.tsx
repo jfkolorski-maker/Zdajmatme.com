@@ -8,6 +8,7 @@ import { Icon } from "@/components/ui/icons";
 import { OtherSubjects } from "@/components/ui/OtherSubjects";
 import { FeatureList, PriceCard } from "@/components/ui/Premium";
 import { PhoneLink } from "@/components/ui/PhoneLink";
+import { CallbackForm } from "@/components/lead/CallbackForm";
 import { BRAND } from "@/config/brand";
 import { track } from "@/lib/ads/track";
 
@@ -47,11 +48,12 @@ export function KorHero() {
           </PhoneLink>
         </div>
         <p className="mt-4 text-[0.88rem] text-white/70">
-          Oddzwonimy i ustalimy termin pierwszej lekcji.{" "}
+          Odbieramy w godz. {BRAND.hours}.{" "}
           <a href="#cennik" onClick={() => track({ name: "cta_click", placement: "kor_hero", label: "pricing" })} className="font-semibold text-white underline decoration-accent underline-offset-4 hover:text-accent">
             Zobacz cennik
           </a>
         </p>
+        <CallbackForm placement="kor_hero" answers={{ offer: "indiv" }} className="mt-6 max-w-[36rem]" />
       </div>
     </section>
   );

@@ -39,7 +39,7 @@ export default function Kurs8Page() {
         <E8Schedule />
         <E8Pricing />
         <QuizSection />
-        <FinalCta />
+        <FinalCta preset={{ offer: "e8" }} />
       </main>
       <Footer />
       <StickyCall />

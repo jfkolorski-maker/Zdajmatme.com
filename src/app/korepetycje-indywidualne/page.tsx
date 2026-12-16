@@ -39,7 +39,7 @@ export default function KorepetycjePage() {
         <KorWhy />
         <KorPricing />
         <QuizSection preset={{ offer: "indiv" }} />
-        <FinalCta />
+        <FinalCta preset={{ offer: "indiv" }} />
       </main>
       <Footer />
       <StickyCall />
