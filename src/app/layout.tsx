@@ -7,6 +7,7 @@ import "@fontsource/poppins/700.css";
 import "./globals.css";
 import { AdsScripts } from "@/components/ads/AdsScripts";
 import { ConsentBanner } from "@/components/ads/ConsentBanner";
+import { Assistant } from "@/components/assistant/Assistant";
 import { BRAND } from "@/config/brand";
 
 export const metadata: Metadata = {
@@ -40,6 +41,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </a>
         <AdsScripts />
         {children}
+        <Assistant />
         <ConsentBanner />
       </body>
     </html>

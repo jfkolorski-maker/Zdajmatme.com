@@ -191,3 +191,38 @@ describe("callback form (phone only)", () => {
     assert.equal(partialLeadSchema.safeParse({ ...base, stage: "phone" }).success, true);
   });
 });
+
+describe("assistant greeting", async () => {
+  const { buildGreeting } = await import("../src/lib/assistant/greeting.ts");
+  const base = { attribution: null, hour: 12, returning: false };
+
+  it("fits the matura pages", () => {
+    const g = buildGreeting({ ...base, path: "/korepetycje-matematyka-matura" });
+    assert.match(g.text, /Matura/);
+    assert.match(g.context, /matura/);
+  });
+
+  it("reads the ad phrase on the home page (physics)", () => {
+    const g = buildGreeting({ ...base, path: "/", attribution: { gclid: "x", utm_term: "korepetycje fizyka online" } });
+    assert.match(g.text, /fizyki/);
+    assert.ok(g.chips.includes("Oddzwońcie do mnie"));
+    assert.match(g.context, /z reklamy Google/);
+  });
+
+  it("the page wins over the ad phrase", () => {
+    const g = buildGreeting({ ...base, path: "/kurs-osmoklasisty", attribution: { utm_term: "matura matematyka" } });
+    assert.match(g.text, /ósmoklasisty/);
+  });
+
+  it("greets by time of day and welcomes back", () => {
+    assert.match(buildGreeting({ ...base, path: "/", hour: 8 }).hello, /^Dzień dobry/);
+    assert.match(buildGreeting({ ...base, path: "/", hour: 21 }).hello, /^Dobry wieczór/);
+    assert.match(buildGreeting({ ...base, path: "/", returning: true }).text, /znowu/);
+  });
+
+  it("generic home greeting offers the main paths", () => {
+    const g = buildGreeting({ ...base, path: "/" });
+    assert.ok(g.chips.includes("Matura"));
+    assert.ok(g.context.length <= 700);
+  });
+});

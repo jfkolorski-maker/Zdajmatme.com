@@ -9,7 +9,7 @@ import { WHITE } from "@/components/ui/Premium";
 import { BRAND } from "@/config/brand";
 import { track } from "@/lib/ads/track";
 
-/** Kontakt – from zdajmatme.com/kontakt: phone + e-mail (9:00–18:00), then the form (= the quiz below). */
+/** Kontakt – from zdajmatme.com/kontakt: phone + e-mail (BRAND.hours), then the form (= the quiz below). */
 
 export function KontaktHero() {
   return (
@@ -31,7 +31,7 @@ export function KontaktDirect() {
   return (
     <section aria-labelledby="kontakt-direct" className="section-y bg-surface text-white">
       <div className="shell">
-        <SectionHead kicker="Bezpośrednio" title="Zadzwoń lub napisz" accent={["napisz"]} lead="Wolisz rozmowę lub e-mail? Jesteśmy dostępni w godzinach 9:00–18:00." id="kontakt-direct" />
+        <SectionHead kicker="Bezpośrednio" title="Zadzwoń lub napisz" accent={["napisz"]} lead={`Wolisz rozmowę lub e-mail? Odbieramy w godzinach ${BRAND.hours}.`} id="kontakt-direct" />
         <div className="mx-auto mt-8 grid max-w-3xl gap-4 md:mt-12 md:grid-cols-2">
           <FadeUp className="h-full">
             <div className={`${WHITE} flex h-full flex-col items-center px-6 py-7 text-center`}>
