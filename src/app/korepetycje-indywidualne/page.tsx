@@ -66,7 +66,7 @@ export default function KorepetycjePage() {
         </SeoArticle>
         <QuizSection preset={{ offer: "indiv" }} />
         <SeeAlso current="/korepetycje-indywidualne" />
-        <FinalCta />
+        <FinalCta preset={{ offer: "indiv" }} />
       </main>
       <Footer />
       <StickyCall />

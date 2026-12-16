@@ -56,6 +56,7 @@ export default function E8TutoringPage() {
       <Header />
       <main>
         <LandingHero
+          preset={{ offer: "indiv", stage: "e8prep" }}
           slug="kme8"
           image="/images/e8-hero.webp"
           kicker="Egzamin ósmoklasisty · 1-na-1 online"
@@ -78,7 +79,7 @@ export default function E8TutoringPage() {
         <Faq items={FAQ} lead="Ceny, lekcje online, postępy dziecka i odwoływanie zajęć." />
         <QuizSection preset={{ offer: "indiv", stage: "e8prep" }} />
         <SeeAlso current="/korepetycje-matematyka-egzamin-osmoklasisty" />
-        <FinalCta />
+        <FinalCta preset={{ offer: "indiv", stage: "e8prep" }} />
       </main>
       <Footer />
       <StickyCall />

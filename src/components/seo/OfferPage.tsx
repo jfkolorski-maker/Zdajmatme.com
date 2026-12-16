@@ -46,7 +46,7 @@ export function OfferPage({
       <Tracking />
       <Header />
       <main>
-        <LandingHero {...hero} />
+        <LandingHero {...hero} preset={preset} />
         <LandingHelp {...help} />
         <VideoLesson />
         <Testimonials />
@@ -57,7 +57,7 @@ export function OfferPage({
         <Faq items={faq} lead="Ceny, lekcje online, postępy i odwoływanie zajęć." />
         <QuizSection preset={preset} />
         <SeeAlso current={path} />
-        <FinalCta />
+        <FinalCta preset={preset} />
       </main>
       <Footer />
       <StickyCall />

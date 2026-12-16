@@ -13,6 +13,8 @@ export const BRAND = {
   ).replace(/\/$/, ""),
   phone: process.env.NEXT_PUBLIC_CONTACT_PHONE || "730 170 804",
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "zdajtoznami@gmail.com",
+  /** When the phone is answered (owner, 14.12.2026). */
+  hours: "9:00–20:00",
   privacyUrl: process.env.NEXT_PUBLIC_PRIVACY_URL || "/polityka-prywatnosci",
   owner: { name: "Oliwia Siedlec", first: "Oliwia", genitive: "Oliwii", role: "Założycielka – ZdajMatme.com" },
   /** Reference price for individual 1:1 lessons (owner's brief). Courses: price discussed on the call. */

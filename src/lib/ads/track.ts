@@ -38,7 +38,8 @@ export type TrackEvent =
   | { name: "quiz_step"; step: number; question: string }
   | { name: "lead_form_start" }
   | { name: "quiz_complete" }
-  | { name: "lead_submit"; transactionId: string };
+  /** leadType "callback" = the short phone-only form; counted as a lead (same Ads conversion), told apart in GA4/GTM. */
+  | { name: "lead_submit"; transactionId: string; leadType?: "form" | "callback" };
 
 export function track(e: TrackEvent) {
   if (typeof window === "undefined") return;
