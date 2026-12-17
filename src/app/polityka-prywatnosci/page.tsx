@@ -64,6 +64,11 @@ export default function PrivacyPage() {
           podstawowy pomiar skuteczności reklam (art. 6 ust. 1 lit. f RODO).
         </li>
         <li>
+          <strong>Nagrania sesji i mapy kliknięć (Microsoft Clarity)</strong> – tylko po zgodzie na cookies analityczne (art. 6 ust. 1 lit. a RODO). Widzimy,
+          jak przewijasz i klikasz stronę, żeby poprawiać jej czytelność i formularze. Treść wpisywana w formularze i w czat jest maskowana – nie trafia do
+          Clarity. Szczegóły w punkcie 9.
+        </li>
+        <li>
           <strong>Roszczenia</strong> – w razie sporu możemy przetwarzać dane w celu ustalenia, dochodzenia lub obrony roszczeń (art. 6 ust. 1 lit. f RODO).
         </li>
       </ul>
@@ -89,6 +94,7 @@ export default function PrivacyPage() {
         <li>zajęcia online – Microsoft (Microsoft Teams),</li>
         <li>biuro rachunkowe, które prowadzi naszą księgowość,</li>
         <li>Google Ireland Ltd. (Google Tag Manager, Google Analytics, Google Ads) – bez zgody wyłącznie anonimowe sygnały bez plików cookies, po zgodzie także dane z plików cookies,</li>
+        <li>po wyrażeniu zgody na cookies analityczne – Microsoft Ireland Operations Ltd. (Microsoft Clarity – nagrania sesji i mapy kliknięć),</li>
         <li>po wyrażeniu zgody na cookies marketingowe – Meta Platforms Ireland Ltd. (Facebook, Instagram),</li>
         <li>po kliknięciu „odtwórz” przy filmie „Przykładowa lekcja” – Google (YouTube, tryb youtube-nocookie.com).</li>
       </ul>
@@ -125,6 +131,9 @@ export default function PrivacyPage() {
         wejściu na stronę, ale dopóki nie wyrazisz zgody, narzędzia Google nie zapisują ani nie odczytują żadnych plików cookies – wysyłają jedynie anonimowe
         sygnały bez identyfikatorów (np. że nastąpiła wizyta lub zgłoszenie), z których Google szacuje skuteczność reklam. Pliki cookies analityczne
         i marketingowe zapisujemy dopiero po Twojej zgodzie. Skrypt Meta (Facebook, Instagram) ładujemy wyłącznie po zgodzie na cookies marketingowe.
+        Skrypt Microsoft Clarity ładujemy wyłącznie po zgodzie na cookies analityczne. Clarity rejestruje ruchy myszy, przewijanie i kliknięcia, z których
+        powstają nagrania sesji i mapy kliknięć. Pola formularzy i okno czatu są maskowane, więc wpisane imię, numer telefonu czy treść wiadomości nie są
+        rejestrowane. Nagrania przechowujemy w Clarity maksymalnie 30 dni (oznaczone przez nas – do 13 miesięcy), a zbiorcze dane do 13 miesięcy.
       </p>
       <Table
         head={["Rodzaj", "Do czego służy", "Narzędzie / nazwa", "Jak długo"]}
@@ -132,6 +141,7 @@ export default function PrivacyPage() {
           [<strong key="n">Niezbędne</strong>, "Zapamiętanie Twojego wyboru w banerze cookies", "ZdajMatme – zdajmatme.consent (localStorage)", "do zmiany wyboru lub wyczyszczenia przeglądarki"],
           ["", "Postęp quizu i źródło wejścia (kampania) w bieżącej wizycie", "ZdajMatme – sessionStorage", "do zamknięcia karty"],
           [<strong key="a">Analityczne</strong>, "Statystyki odwiedzin: ile osób odwiedza stronę i które podstrony", "Google Analytics – _ga, _ga_*", "do 2 lat"],
+          ["", "Nagrania sesji i mapy kliknięć (jak korzystasz ze strony)", "Microsoft Clarity – _clck, _clsk; w domenie clarity.ms/bing.com: CLID, MUID, MR, SM, ANONCHK", "_clck do 1 roku, _clsk 1 dzień, pozostałe do 13 miesięcy"],
           [<strong key="m">Marketingowe</strong>, "Pomiar konwersji i dopasowanie reklam Google", "Google Ads – _gcl_au i podobne", "do 90 dni"],
           ["", "Pomiar konwersji i dopasowanie reklam na Facebooku i Instagramie", "Meta Pixel – _fbp, _fbc", "do 90 dni"],
           ["", "Odtworzenie filmu „Przykładowa lekcja” (dopiero po kliknięciu)", "YouTube (youtube-nocookie.com)", "wg zasad Google"],
@@ -139,13 +149,17 @@ export default function PrivacyPage() {
       />
       <p className="mt-4">
         Zgodę możesz w każdej chwili zmienić lub wycofać: <CookieSettingsButton className="cursor-pointer font-semibold text-ink underline decoration-accent decoration-2 underline-offset-2" />{" "}
-        (link jest też w stopce każdej strony). Po wycofaniu zgody usuwamy pliki cookies Google i Meta zapisane w domenie serwisu. Cookies możesz też usunąć
+        (link jest też w stopce każdej strony). Po wycofaniu zgody usuwamy pliki cookies Google, Microsoft Clarity i Meta zapisane w domenie serwisu. Cookies możesz też usunąć
         lub zablokować w ustawieniach przeglądarki – zablokowanie niezbędnych może utrudnić korzystanie ze strony.
       </p>
       <p className="mt-3">
-        Więcej o tym, jak dane przetwarzają Google i Meta:{" "}
+        Więcej o tym, jak dane przetwarzają Google, Microsoft i Meta:{" "}
         <a href="https://policies.google.com/privacy?hl=pl" target="_blank" rel="noopener noreferrer">
           polityka prywatności Google
+        </a>
+        ,{" "}
+        <a href="https://www.microsoft.com/pl-pl/privacy/privacystatement" target="_blank" rel="noopener noreferrer">
+          oświadczenie o ochronie prywatności Microsoft
         </a>
         ,{" "}
         <a href="https://www.facebook.com/privacy/policy" target="_blank" rel="noopener noreferrer">

@@ -270,6 +270,7 @@ export function Assistant() {
               key="panel"
               role="dialog"
               aria-label={`Czat z asystentką AI ${NAME}`}
+              data-clarity-mask="True"
               initial={{ opacity: 0, y: 40 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 40 }}

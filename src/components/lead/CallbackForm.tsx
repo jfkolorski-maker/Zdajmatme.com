@@ -100,6 +100,7 @@ export function CallbackForm({
       onSubmit={submit}
       noValidate
       aria-label="Zostaw numer – oddzwonimy"
+      data-clarity-mask="True"
       onFocus={() => {
         if (!started.current) {
           started.current = true;

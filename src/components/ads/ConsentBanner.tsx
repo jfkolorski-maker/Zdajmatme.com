@@ -7,7 +7,7 @@ import { updateConsent } from "@/lib/ads/track";
 import { OPEN_CONSENT_EVENT, consentOf, readConsent, saveConsent } from "@/lib/consent";
 
 /** First-party cookies the tags leave behind – removed when consent is withdrawn. */
-const ANALYTICS_COOKIES = /^(_ga|_gid|_gat)/;
+const ANALYTICS_COOKIES = /^(_ga|_gid|_gat|_clck|_clsk)/;
 const MARKETING_COOKIES = /^(_gcl|_fbp|_fbc)/;
 
 function dropCookies(match: RegExp) {
@@ -72,7 +72,7 @@ export function ConsentBanner() {
     >
       <div className={open ? "" : "md:flex md:items-center md:gap-4"}>
         <p id={titleId} className="text-[0.75rem] leading-snug text-muted sm:text-[0.8rem] md:flex-1">
-          <span className="font-semibold text-surface">Cookies:</span> niezbędne działają zawsze, analityczne i marketingowe (Google, Meta) tylko za Twoją
+          <span className="font-semibold text-surface">Cookies:</span> niezbędne działają zawsze, analityczne i marketingowe (Google, Microsoft, Meta) tylko za Twoją
           zgodą.{" "}
           <Link href={BRAND.privacyUrl} className="font-semibold text-surface underline underline-offset-2">
             Polityka cookies
@@ -82,7 +82,7 @@ export function ConsentBanner() {
         {open ? (
           <ul className="mt-2 space-y-1.5 text-[0.75rem] leading-snug text-muted sm:text-[0.8rem]">
             <Toggle title="Niezbędne" text="Działanie strony, quiz i zapamiętanie tego wyboru. Zawsze włączone." checked disabled />
-            <Toggle title="Analityczne" text="Anonimowe statystyki odwiedzin (Google Analytics)." checked={analytics} onChange={setAnalytics} />
+            <Toggle title="Analityczne" text="Statystyki odwiedzin (Google Analytics) oraz nagrania i mapy kliknięć bez wpisywanych danych (Microsoft Clarity)." checked={analytics} onChange={setAnalytics} />
             <Toggle title="Marketingowe" text="Pomiar i dopasowanie reklam Google Ads i Meta." checked={marketing} onChange={setMarketing} />
           </ul>
         ) : null}

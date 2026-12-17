@@ -86,6 +86,7 @@ export function LeadForm({ answers, onSent }: { answers: QuizAnswers; onSent: ()
   return (
     <form
       ref={formRef}
+      data-clarity-mask="True"
       onSubmit={submit}
       onFocus={() => {
         if (!started.current) {
