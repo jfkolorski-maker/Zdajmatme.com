@@ -9,7 +9,7 @@ export const SITE_HOST = BRAND.url.replace(/^https?:\/\//, "");
 export function H({ n, children }: { n: number; children: ReactNode }) {
   return (
     <h2>
-      <span style={{ color: "#b85f12", marginRight: 8 }}>{n}.</span>
+      <span style={{ color: "#9c4f0e", marginRight: 8 }}>{n}.</span>
       {children}
     </h2>
   );

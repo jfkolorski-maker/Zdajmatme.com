@@ -178,7 +178,7 @@ textarea {
   letter-spacing: 0.16em;
   text-transform: uppercase;
   font-weight: 750;
-  color: #b85f12;
+  color: #9c4f0e;
 }
 .sec--green .kicker {
   color: #f6b36f;
@@ -672,7 +672,7 @@ textarea {
   height: 46px;
   border-radius: 14px;
   background: var(--orange-soft);
-  color: #b85f12;
+  color: #9c4f0e;
   display: grid;
   place-items: center;
 }
@@ -895,7 +895,7 @@ textarea {
   font-weight: 760;
   letter-spacing: 0.12em;
   font-size: 0.74rem;
-  color: #b85f12;
+  color: #9c4f0e;
 }
 
 /* ───────── pricing & calculator ───────── */
@@ -1771,7 +1771,7 @@ textarea.inp {
 .topics li::before {
   counter-increment: t;
   content: counter(t, decimal-leading-zero);
-  color: #b85f12;
+  color: #9c4f0e;
   font-weight: 750;
   font-size: 0.88rem;
 }
