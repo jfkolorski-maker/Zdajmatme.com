@@ -67,10 +67,10 @@ export default function LiceumPage() {
             </p>
             <h3>Jak wygląda współpraca</h3>
             <ol>
-              <li>Po zgłoszeniu oddzwaniamy i ustalamy termin pierwszej lekcji.</li>
-              <li>Na pierwszej lekcji sprawdzamy, co uczeń umie, i układamy plan na najbliższe tygodnie.</li>
+              <li>Po zgłoszeniu oddzwaniamy na bezpłatną 15-minutową rozmowę z korepetytorem: sprawdzamy, co uczeń umie, i układamy plan na najbliższe tygodnie.</li>
               <li>Spotykamy się regularnie na Microsoft Teams i pracujemy na wirtualnej tablicy.</li>
               <li>Rozliczamy się po każdym miesiącu; pakiet 10 lekcji jest tańszy o 10%.</li>
+              <li>Jeśli korepetytor nie pasuje uczniowi, bezpłatnie zmieniamy go na innego.</li>
             </ol>
             <p>
               Jeśli uczeń jest w klasie maturalnej, zajrzyj na stronę <A href="/korepetycje-matematyka-matura">korepetycji do matury z matematyki</A>.

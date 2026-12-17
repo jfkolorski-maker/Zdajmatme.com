@@ -46,7 +46,7 @@ export default function WarszawaPage() {
         kicker: "Dla uczniów z Warszawy",
         title: "Z czym pomagamy",
         accent: ["pomagamy"],
-        lead: "Na pierwszej lekcji sprawdzamy, co uczeń już umie, i ustalamy plan.",
+        lead: "Na bezpłatnej 15-minutowej rozmowie sprawdzamy, co uczeń już umie, i ustalamy plan.",
         items: [
           { art: "sp48", title: "Szkoła podstawowa", text: "Klasy 4–8: zaległości, sprawdziany, prace domowe." },
           { art: "exam", title: "Egzamin ósmoklasisty", text: "Typowe zadania egzaminacyjne CKE." },

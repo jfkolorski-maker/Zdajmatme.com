@@ -103,12 +103,25 @@ export const ABOUT = {
   ],
 };
 
+/** Questions added to every FAQ (home + landings) – the free call and the guarantee. */
+export const START_FAQ = [
+  {
+    q: "Jak zacząć? Czy muszę od razu kupić lekcje?",
+    a: "Nie. Zaczynamy od bezpłatnej 15-minutowej rozmowy z korepetytorem: sprawdzamy poziom ucznia i układamy plan nauki. To nie jest lekcja i do niczego nie zobowiązuje. Zostaw numer albo zadzwoń.",
+  },
+  {
+    q: "Co jeśli korepetytor nie przypadnie dziecku do gustu?",
+    a: "Zmienimy go na innego – bezpłatnie. Wystarczy, że dasz nam znać telefonicznie lub mailowo.",
+  },
+];
+
 /** FAQ – answers from zdajmatme.com (incl. the parents' questions), shortened. */
 export const FAQ = [
   {
     q: "Ile kosztuje lekcja i jak mogę zapłacić?",
     a: "Lekcja 1-na-1 kosztuje 110 zł za 60 minut, na poziomie rozszerzonym 125 zł. Za lekcje indywidualne rozliczamy się po każdym miesiącu. Kursy grupowe można opłacić jednorazowo (taniej) lub w ratach miesięcznych.",
   },
+  ...START_FAQ,
   {
     q: "Jak wyglądają lekcje online?",
     a: "Na Microsoft Teams, z wirtualną tablicą – rozwiązujemy zadania razem, tak jakbyśmy siedzieli obok siebie.",
@@ -167,3 +180,46 @@ export const chapterOf = (id: ChapterId) => {
   const i = CHAPTERS.findIndex((c) => c.id === id);
   return { n: String(i + 1).padStart(2, "0"), total: String(CHAPTERS.length).padStart(2, "0"), label: CHAPTERS[i].label, short: CHAPTERS[i].short };
 };
+
+/**
+ * Jak zaczynamy – owner 17.12.2026: NO trial lessons. Instead: a free 15-minute call with a
+ * tutor (level check + plan, it is not a lesson) and a free tutor change if the match is wrong.
+ */
+export const START = {
+  kicker: "Bez ryzyka",
+  title: "Zanim zapłacisz – bezpłatna rozmowa",
+  accent: ["bezpłatna", "rozmowa"],
+  lead: "Nie musisz kupować lekcji w ciemno. Najpierw 15 minut rozmowy z korepetytorem, potem decydujesz.",
+  steps: [
+    {
+      icon: "phone",
+      title: "Bezpłatna rozmowa 15 min",
+      text: "Korepetytor sprawdza, na jakim poziomie jest uczeń i co sprawia mu trudność. To nie jest lekcja – nic nie płacisz.",
+    },
+    {
+      icon: "target",
+      title: "Plan nauki dla ucznia",
+      text: "Dostajesz konkretny plan: od czego zaczynamy, ile lekcji w tygodniu ma sens i do jakiego celu idziemy.",
+    },
+    {
+      icon: "shield",
+      title: "Gwarancja zmiany korepetytora",
+      text: "Jeśli korepetytor nie pasuje uczniowi, bezpłatnie zmienimy go na innego. Wystarczy jeden telefon.",
+    },
+  ],
+};
+
+/** Short line used next to prices and in heroes. */
+export const GUARANTEE = "Korepetytor nie pasuje? Zmienimy go bezpłatnie.";
+
+/**
+ * Kto uczy – ONLY real tutors with a real photo and facts confirmed by the owner.
+ * The section stays hidden while this list is empty. Photo: public/team/<file>.webp (portrait 4:5).
+ */
+export const TUTORS: { name: string; photo: string; role: string; text: string }[] = [];
+
+/**
+ * Wyniki uczniów – ONLY real, confirmed results (e.g. "Matura rozszerzona 2026: 86%").
+ * Stays hidden while empty. Never invent numbers.
+ */
+export const RESULTS: { value: string; label: string; note?: string }[] = [];

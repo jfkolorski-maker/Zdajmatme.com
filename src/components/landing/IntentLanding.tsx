@@ -15,7 +15,7 @@ import { track } from "@/lib/ads/track";
 /**
  * Building blocks of the intent landing pages (one search intent = one page = one ad group),
  * e.g. /korepetycje-matematyka-matura. Facts only from the offer already on the site
- * (1:1 lessons, 110 / 125 zł, Teams) – no dates, results or seat counts.
+ * (1:1 lessons, 110 / 125 zł, Teams, free 15-min call, free tutor change) – no dates, results or seat counts.
  */
 function toQuiz(placement: string) {
   presetQuiz("indiv");
@@ -65,6 +65,16 @@ export function LandingHero({
           <span className="text-[1.35rem] font-semibold text-accent">110 zł</span>
           <span className="text-white/70">/ 60 min</span>
         </p>
+        <ul className="mt-3 flex flex-col items-center gap-1 text-[0.9rem] font-medium text-white sm:flex-row sm:gap-4">
+          <li className="inline-flex items-center gap-1.5">
+            <Icon name="phone" size={15} className="text-accent" />
+            Na start bezpłatna rozmowa 15 min
+          </li>
+          <li className="inline-flex items-center gap-1.5">
+            <Icon name="shield" size={16} className="text-accent" />
+            Gwarancja zmiany korepetytora
+          </li>
+        </ul>
         <div className="mt-7 flex w-full max-w-[24rem] flex-col gap-3 sm:max-w-none sm:flex-row sm:justify-center">
           <a href="#zapisy" onClick={() => toQuiz(`${slug}_hero`)} className="btn btn-primary">
             Umów pierwszą lekcję <Icon name="arrow" size={18} />

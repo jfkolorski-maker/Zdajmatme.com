@@ -9,9 +9,11 @@ import { Providers } from "@/components/Providers";
 import { Faq } from "@/components/sections/Faq";
 import { FinalCta } from "@/components/sections/FinalCta";
 import { QuizSection } from "@/components/sections/QuizSection";
+import { Results, StartFree, Tutors } from "@/components/sections/StartFree";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { VideoLesson } from "@/components/sections/VideoLesson";
 import { BRAND } from "@/config/brand";
+import { START_FAQ } from "@/data/content";
 import { SeeAlso } from "@/components/seo/SeoArticle";
 import { breadcrumbLd, faqLd, jsonLdScript, pageMeta } from "@/lib/seo";
 
@@ -34,6 +36,7 @@ const FAQ = [
     q: "Ile kosztuje lekcja?",
     a: "Lekcja 1-na-1 trwa 60 minut i kosztuje 110 zł. Pakiet 10 lekcji jest tańszy o 10% (990 zł). Za lekcje indywidualne rozliczamy się po każdym miesiącu.",
   },
+  ...START_FAQ,
   { q: "Jak wyglądają lekcje online?", a: "Na Microsoft Teams, z wirtualną tablicą – rozwiązujemy zadania razem, tak jakbyśmy siedzieli obok siebie." },
   { q: "Jak będę informowany/a o postępach dziecka?", a: "Po każdej serii zajęć dostajesz podsumowanie: postępy, przerobiony materiał i to, nad czym teraz pracujemy." },
   { q: "Macie też kurs w grupie?", a: "Tak, prowadzimy kurs do egzaminu ósmoklasisty w małej grupie – szczegóły znajdziesz na stronie kursu." },
@@ -65,16 +68,19 @@ export default function E8TutoringPage() {
           lead="Lekcje 1-na-1 dla ucznia 8 klasy. Ćwiczymy zadania egzaminacyjne CKE w tempie dziecka."
           points={["Lekcje 1-na-1", "Zadania jak na egzaminie", "Online na Teams", "Płatność co miesiąc"]}
         />
+        <StartFree placement="kme8" preset={{ offer: "indiv", stage: "e8prep" }} withForm={false} />
+        <Testimonials />
         <LandingHelp
           slug="kme8"
           kicker="Przed egzaminem"
           title="Z czym pomagamy ósmoklasistom"
           accent={["ósmoklasistom"]}
-          lead="Na pierwszej lekcji sprawdzamy, co dziecko już umie, i ustalamy, nad czym pracujemy."
+          lead="Na bezpłatnej rozmowie sprawdzamy, co dziecko już umie, i układamy plan nauki."
           items={HELP}
         />
         <VideoLesson />
-        <Testimonials />
+        <Tutors />
+        <Results />
         <KorPricing />
         <Faq items={FAQ} lead="Ceny, lekcje online, postępy dziecka i odwoływanie zajęć." />
         <QuizSection preset={{ offer: "indiv", stage: "e8prep" }} />
