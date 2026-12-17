@@ -14,7 +14,7 @@ export default function E82027Page() {
   return (
     <GuideShell
       guide={G}
-      preset={{ offer: "indiv", stage: "e8prep" }}
+      level="e8"
       cta={{
         href: "/korepetycje-matematyka-egzamin-osmoklasisty",
         title: "Chcesz, żeby dziecko poszło na egzamin spokojniejsze?",

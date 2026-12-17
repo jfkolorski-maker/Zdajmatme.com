@@ -14,7 +14,7 @@ export default function Matura2027Page() {
   return (
     <GuideShell
       guide={G}
-      preset={{ offer: "indiv", stage: "prep" }}
+      level="mp"
       cta={{
         href: "/korepetycje-matematyka-matura",
         title: "Potrzebujesz pomocy przed maturą?",

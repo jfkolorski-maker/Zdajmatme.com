@@ -32,7 +32,9 @@ const nextConfig: NextConfig = {
     return old.map(([source, destination]) => ({ source, destination, permanent: true }));
   },
   async headers() {
-    return [{ source: "/(.*)", headers: securityHeaders }];
+    // Every non-production deployment (Vercel preview, local build) is a demo: never indexed (FORTUNAT S-01).
+    const demo = process.env.VERCEL_ENV !== "production" ? [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }] : [];
+    return [{ source: "/(.*)", headers: [...securityHeaders, ...demo] }];
   },
 };
 

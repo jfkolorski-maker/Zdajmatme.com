@@ -61,56 +61,37 @@ export function ConsentBanner() {
   if (view === "closed") return null;
 
   const open = view === "settings";
-  // Odrzuć i Akceptuję: ten sam rozmiar i ta sama waga (RODO) – oba pełne przyciski.
-  const btn =
-    "inline-flex min-h-10 flex-1 items-center justify-center rounded-full px-3 text-[0.8rem] font-semibold leading-tight transition active:scale-[0.97] sm:flex-none sm:px-5 sm:text-sm";
+  // Odrzuć i Akceptuję: ten sam rozmiar i ta sama waga (RODO).
   return (
-    <div
-      role="dialog"
-      aria-labelledby={titleId}
-      className="fixed inset-x-2 bottom-[max(0.5rem,env(safe-area-inset-bottom))] z-[70] mx-auto max-h-[calc(100dvh-2rem)] max-w-md overflow-y-auto rounded-2xl border border-line bg-white px-3 py-2.5 text-left shadow-[0_18px_50px_-20px_rgba(10,22,51,0.55)] sm:px-4 sm:py-3 md:bottom-4 md:max-w-4xl"
-    >
-      <div className={open ? "" : "md:flex md:items-center md:gap-4"}>
-        <p id={titleId} className="text-[0.75rem] leading-snug text-muted sm:text-[0.8rem] md:flex-1">
-          <span className="font-semibold text-surface">Cookies:</span> niezbędne działają zawsze, analityczne i marketingowe (Google, Meta) tylko za Twoją
-          zgodą.{" "}
-          <Link href={BRAND.privacyUrl} className="font-semibold text-surface underline underline-offset-2">
-            Polityka cookies
-          </Link>
-        </p>
-
+    <div role="dialog" aria-labelledby={titleId} className="cb">
+      <p id={titleId}>
+        <b>Cookies:</b> niezbędne działają zawsze, analityczne i marketingowe (Google, Meta) tylko za Twoją zgodą.{" "}
+        <Link href={BRAND.privacyUrl} className="link">
+          Polityka cookies
+        </Link>
+      </p>
+      {open ? (
+        <ul role="list" style={{ display: "grid", gap: 8 }}>
+          <Toggle title="Niezbędne" text="Działanie strony, formularz i zapamiętanie tego wyboru. Zawsze włączone." checked disabled />
+          <Toggle title="Analityczne" text="Anonimowe statystyki odwiedzin (Google Analytics)." checked={analytics} onChange={setAnalytics} />
+          <Toggle title="Marketingowe" text="Pomiar i dopasowanie reklam Google Ads i Meta." checked={marketing} onChange={setMarketing} />
+        </ul>
+      ) : null}
+      <div className="cb__btns">
+        <button type="button" aria-expanded={open} onClick={() => setView(open ? "banner" : "settings")} className="btn btn--ghost">
+          {open ? "Ukryj ustawienia" : "Ustawienia"}
+        </button>
         {open ? (
-          <ul className="mt-2 space-y-1.5 text-[0.75rem] leading-snug text-muted sm:text-[0.8rem]">
-            <Toggle title="Niezbędne" text="Działanie strony, quiz i zapamiętanie tego wyboru. Zawsze włączone." checked disabled />
-            <Toggle title="Analityczne" text="Anonimowe statystyki odwiedzin (Google Analytics)." checked={analytics} onChange={setAnalytics} />
-            <Toggle title="Marketingowe" text="Pomiar i dopasowanie reklam Google Ads i Meta." checked={marketing} onChange={setMarketing} />
-          </ul>
+          <button type="button" onClick={() => save(analytics, marketing)} className="btn btn--ghost">
+            Zapisz wybór
+          </button>
         ) : null}
-
-        <div className={`mt-2 flex items-center gap-2 ${open ? "flex-wrap" : "md:mt-0 md:shrink-0"}`}>
-          <button
-            type="button"
-            aria-expanded={open}
-            onClick={() => setView(open ? "banner" : "settings")}
-            className={`inline-flex min-h-10 shrink-0 items-center gap-1 px-1 ${open ? "basis-full sm:basis-auto" : ""} text-[0.75rem] font-semibold text-surface underline underline-offset-2 sm:text-[0.8rem]`}
-          >
-            Ustawienia
-            <svg aria-hidden viewBox="0 0 12 12" className={`h-2.5 w-2.5 transition-transform ${open ? "" : "rotate-180"}`}>
-              <path d="M2 8l4-4 4 4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </button>
-          {open ? (
-            <button type="button" onClick={() => save(analytics, marketing)} className={`${btn} border-[1.5px] border-line bg-white text-surface sm:ml-auto`}>
-              Zapisz
-            </button>
-          ) : null}
-          <button type="button" onClick={() => save(false, false)} className={`${btn} bg-surface text-white hover:bg-night ${open ? "" : "ml-auto"}`}>
-            Odrzuć
-          </button>
-          <button type="button" onClick={() => save(true, true)} className={`${btn} bg-accent text-night hover:bg-accent-bright`}>
-            Akceptuję
-          </button>
-        </div>
+        <button type="button" onClick={() => save(false, false)} className="btn">
+          Odrzuć
+        </button>
+        <button type="button" onClick={() => save(true, true)} className="btn">
+          Akceptuję
+        </button>
       </div>
     </div>
   );
@@ -119,19 +100,12 @@ export function ConsentBanner() {
 function Toggle({ title, text, checked, disabled, onChange }: { title: string; text: string; checked: boolean; disabled?: boolean; onChange?: (v: boolean) => void }) {
   return (
     <li>
-      <label className={`flex items-start justify-between gap-4 rounded-xl border border-line px-2.5 py-1.5 sm:px-3 sm:py-2 ${disabled ? "" : "cursor-pointer"}`}>
+      <label className="check" style={{ gridTemplateColumns: "1fr 24px" }}>
         <span>
-          <span className="block font-semibold text-surface">{title}</span>
+          <b style={{ display: "block", color: "var(--green)" }}>{title}</b>
           {text}
         </span>
-        <input
-          type="checkbox"
-          role="switch"
-          checked={checked}
-          disabled={disabled}
-          onChange={(e) => onChange?.(e.target.checked)}
-          className="mt-0.5 h-5 w-5 shrink-0 accent-[#212121] disabled:opacity-60"
-        />
+        <input type="checkbox" role="switch" checked={checked} disabled={disabled} onChange={(e) => onChange?.(e.target.checked)} />
       </label>
     </li>
   );

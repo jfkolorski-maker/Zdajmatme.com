@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { A } from "@/components/seo/SeoArticle";
 import { OfferPage } from "@/components/seo/OfferPage";
-import { COURSES } from "@/data/quiz";
+import { COURSES } from "@/data/courses";
 import { pageMeta, tutoringServiceLd } from "@/lib/seo";
 
 const PATH = "/cennik";

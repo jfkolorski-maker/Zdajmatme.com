@@ -33,13 +33,14 @@ const fbq: Fn = (...args) => window.fbq?.(...args);
 export type TrackEvent =
   | { name: "phone_click"; placement: string }
   | { name: "cta_click"; placement: string; label: string }
-  | { name: "quiz_start" }
-  | { name: "phone_capture" }
-  | { name: "quiz_step"; step: number; question: string }
-  | { name: "lead_form_start" }
-  | { name: "quiz_complete" }
-  /** leadType "callback" = the short phone-only form; counted as a lead (same Ads conversion), told apart in GA4/GTM. */
-  | { name: "lead_submit"; transactionId: string; leadType?: "form" | "callback" };
+  /** first interaction with the lead form (level chip or phone field) */
+  | { name: "lead_form_start"; placement: string }
+  /** step 2 of the form ("3 pytania") answered and sent – enrichment, NOT a second lead */
+  | { name: "form_step_complete"; step: number; placement: string }
+  /** main lead: fires only after the server confirmed delivery (C-10). transactionId = submissionId → Ads de-duplication. */
+  | { name: "lead_submit"; transactionId: string; leadType: "callback"; level: string; placement: string }
+  | { name: "video_play"; video: string }
+  | { name: "calculator_use"; placement: string };
 
 export function track(e: TrackEvent) {
   if (typeof window === "undefined") return;
@@ -55,12 +56,6 @@ export function track(e: TrackEvent) {
     case "phone_click":
       if (GADS_ID && CALL_LABEL) gtag("event", "conversion", { send_to: `${GADS_ID}/${CALL_LABEL}` });
       fbq("track", "Contact");
-      break;
-    case "quiz_start":
-      fbq("trackCustom", "QuizStart");
-      break;
-    case "quiz_complete":
-      fbq("trackCustom", "QuizComplete");
       break;
     case "lead_submit":
       if (!GTM_ID) gtag("event", "generate_lead", { currency: "PLN" });
