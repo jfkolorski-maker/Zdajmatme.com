@@ -10,6 +10,7 @@ import { FeatureList, PriceCard } from "@/components/ui/Premium";
 import { PhoneLink } from "@/components/ui/PhoneLink";
 import { CallbackForm } from "@/components/lead/CallbackForm";
 import { BRAND } from "@/config/brand";
+import { GUARANTEE } from "@/data/content";
 import { track } from "@/lib/ads/track";
 
 /**
@@ -157,6 +158,14 @@ export function KorPricing() {
             </PriceCard>
           </FadeUp>
         </div>
+        <FadeUp className="mx-auto mt-6 flex max-w-5xl flex-col items-center gap-2 text-[0.95rem] text-white/85 sm:flex-row sm:justify-center sm:gap-6">
+          <span className="inline-flex items-center gap-2">
+            <Icon name="phone" size={16} className="text-accent" /> Na start bezpłatna rozmowa 15 min
+          </span>
+          <span className="inline-flex items-center gap-2">
+            <Icon name="shield" size={17} className="text-accent" /> {GUARANTEE}
+          </span>
+        </FadeUp>
       </div>
     </section>
   );

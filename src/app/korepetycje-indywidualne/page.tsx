@@ -8,6 +8,7 @@ import { StickyCall } from "@/components/layout/StickyCall";
 import { Providers } from "@/components/Providers";
 import { FinalCta } from "@/components/sections/FinalCta";
 import { QuizSection } from "@/components/sections/QuizSection";
+import { StartFree } from "@/components/sections/StartFree";
 import { VideoLesson } from "@/components/sections/VideoLesson";
 import { A, SeeAlso, SeoArticle } from "@/components/seo/SeoArticle";
 import { BRAND } from "@/config/brand";
@@ -35,6 +36,7 @@ export default function KorepetycjePage() {
       <Header />
       <main>
         <KorHero />
+        <StartFree placement="kor" preset={{ offer: "indiv" }} />
         <KorForWhom />
         <VideoLesson />
         <KorWhy />

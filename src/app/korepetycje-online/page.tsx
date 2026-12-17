@@ -41,7 +41,7 @@ export default function KorepetycjeOnlinePage() {
         kicker: "Z czym pomagamy",
         title: "Korepetycje online na każdym etapie",
         accent: ["każdym", "etapie"],
-        lead: "Na pierwszej lekcji sprawdzamy, co uczeń już umie, i ustalamy plan.",
+        lead: "Na bezpłatnej 15-minutowej rozmowie sprawdzamy, co uczeń już umie, i ustalamy plan.",
         items: [
           { art: "math", title: "Matematyka", text: "Szkoła podstawowa, liceum, technikum, matura podstawowa i rozszerzona." },
           { art: "exam", title: "Egzaminy", text: "Egzamin ósmoklasisty i matura – zadania w stylu CKE." },
@@ -69,8 +69,8 @@ export default function KorepetycjeOnlinePage() {
             <h3>Jak zacząć</h3>
             <ol>
               <li>Wypełniasz krótki formularz poniżej albo dzwonisz.</li>
-              <li>Oddzwaniamy, pytamy o klasę, poziom i cel nauki, i ustalamy termin.</li>
-              <li>Na pierwszej lekcji sprawdzamy, co uczeń już umie, i planujemy kolejne zajęcia.</li>
+              <li>Oddzwaniamy na bezpłatną 15-minutową rozmowę z korepetytorem: sprawdzamy, co uczeń już umie, i planujemy zajęcia.</li>
+              <li>Ustalamy termin lekcji. Jeśli korepetytor nie pasuje, bezpłatnie zmieniamy go na innego.</li>
               <li>Po każdej serii zajęć rodzic dostaje krótkie podsumowanie postępów.</li>
             </ol>
             <h3>Ile kosztują korepetycje online</h3>

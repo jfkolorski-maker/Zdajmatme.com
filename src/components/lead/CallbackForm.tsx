@@ -12,7 +12,8 @@ import { normalizePhone } from "@/lib/lead/schema";
 type Status = { kind: "idle" } | { kind: "sending" } | { kind: "sent" } | { kind: "error"; message: string };
 
 /**
- * "Oddzwońcie do mnie" – the shortest way to become a lead: phone + consent, one tap.
+ * "Oddzwońcie do mnie" = request for the free 15-minute call with a tutor (owner 17.12: no trial
+ * lessons; the call checks the level and gives a plan). The shortest way to become a lead: phone + consent, one tap.
  * For Ads visitors who won't call right now and won't go through the quiz.
  * Delivered as stage "callback" (own row in the sheet) and counted as `lead_submit` (leadType "callback").
  * PRIVACY: the phone goes only to /api/leads, never to analytics.
@@ -89,7 +90,7 @@ export function CallbackForm({
         <p className="inline-flex items-center gap-2 text-[1.05rem] font-semibold">
           <Icon name="check" size={20} className="text-accent" /> Dziękujemy, mamy Twój numer
         </p>
-        <p className={`mt-1.5 text-[0.92rem] ${muted}`}>Oddzwonimy i ustalimy termin pierwszej lekcji. Telefony odbieramy w godz. {BRAND.hours}.</p>
+        <p className={`mt-1.5 text-[0.92rem] ${muted}`}>Oddzwonimy na bezpłatną 15-minutową rozmowę: sprawdzimy poziom ucznia i zaproponujemy plan. Telefony odbieramy w godz. {BRAND.hours}.</p>
       </div>
     );
   }
@@ -99,7 +100,7 @@ export function CallbackForm({
     <form
       onSubmit={submit}
       noValidate
-      aria-label="Zostaw numer – oddzwonimy"
+      aria-label="Bezpłatna rozmowa z korepetytorem – zostaw numer, oddzwonimy"
       onFocus={() => {
         if (!started.current) {
           started.current = true;
@@ -109,7 +110,7 @@ export function CallbackForm({
       className={`relative w-full rounded-2xl border p-4 text-left sm:p-5 ${box} ${className}`}
     >
       <label htmlFor={`${uid}-phone`} className="block text-[0.98rem] font-semibold">
-        Wolisz, żebyśmy to my zadzwonili? <span className={`font-normal ${muted}`}>Zostaw numer.</span>
+        Bezpłatna rozmowa z korepetytorem (15 min) <span className={`font-normal ${muted}`}>– zostaw numer, oddzwonimy.</span>
       </label>
       <div className="mt-3 flex flex-col gap-2.5 sm:flex-row">
         <input
@@ -171,7 +172,7 @@ export function CallbackForm({
           {status.message} Możesz też zadzwonić: <span className="font-bold tabular-nums">{BRAND.phone}</span>
         </p>
       )}
-      <p className={`mt-2.5 text-[0.8rem] ${muted}`}>Oddzwaniamy w godz. {BRAND.hours}. Bez zobowiązań.</p>
+      <p className={`mt-2.5 text-[0.8rem] ${muted}`}>Oddzwaniamy w godz. {BRAND.hours}. Rozmowa jest bezpłatna i do niczego nie zobowiązuje.</p>
     </form>
   );
 }

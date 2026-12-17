@@ -326,7 +326,7 @@ export function Assistant() {
                     }}
                     className="rounded-2xl border border-white/10 bg-surface p-3"
                   >
-                    <p className="mb-2 text-sm font-bold text-white">📞 Zostaw numer – oddzwonimy i ustalimy pierwszą lekcję</p>
+                    <p className="mb-2 text-sm font-bold text-white">📞 Zostaw numer – oddzwonimy na bezpłatną rozmowę (15 min)</p>
                     <div className="flex gap-2">
                       <input
                         type="tel"

@@ -27,7 +27,7 @@ const values = (id: string) => (QUIZ.find((s) => s.id === id)!.options as readon
 const SAVE_TOOL: Anthropic.Tool = {
   name: "zapisz_zgloszenie",
   description:
-    "Zapisuje zgłoszenie, żeby zespół oddzwonił i ustalił pierwszą lekcję. Wywołaj od razu, gdy rozmówca poda numer telefonu (imię i szczegóły nie są wymagane). Wywołaj ponownie, gdy poznasz ważne szczegóły – zespół dostanie uzupełnienie. Pola, których nie znasz, pomiń.",
+    "Zapisuje zgłoszenie, żeby zespół oddzwonił na bezpłatną 15-minutową rozmowę z korepetytorem. Wywołaj od razu, gdy rozmówca poda numer telefonu (imię i szczegóły nie są wymagane). Wywołaj ponownie, gdy poznasz ważne szczegóły – zespół dostanie uzupełnienie. Pola, których nie znasz, pomiń.",
   input_schema: {
     type: "object",
     properties: {
@@ -163,7 +163,7 @@ export async function POST(request: NextRequest) {
       }
       messages.push({ role: "user", content: results });
     }
-    return NextResponse.json({ ok: true, reply: leadSaved ? "Dziękuję! Zespół oddzwoni i ustali pierwszą lekcję." : FALLBACK_TEXT, leadSaved });
+    return NextResponse.json({ ok: true, reply: leadSaved ? "Dziękuję! Zespół oddzwoni na bezpłatną 15-minutową rozmowę z korepetytorem." : FALLBACK_TEXT, leadSaved });
   } catch (error) {
     if (error instanceof Anthropic.AuthenticationError) console.error("[assistant] invalid ANTHROPIC_API_KEY");
     else if (error instanceof Anthropic.RateLimitError) console.error("[assistant] rate limited", error.message);
@@ -235,7 +235,7 @@ async function saveLead(input: unknown, req: z.infer<typeof body>): Promise<{ ok
     ok: true,
     message:
       done.length === 0
-        ? `Zapisano numer. Podziękuj, powiedz, że zespół oddzwoni w godzinach ${PHONE_HOURS} i ustali pierwszą lekcję, i dopytaj o jedną brakującą rzecz.`
+        ? `Zapisano numer. Podziękuj, powiedz, że zespół oddzwoni w godzinach ${PHONE_HOURS} na bezpłatną 15-minutową rozmowę z korepetytorem, i dopytaj o jedną brakującą rzecz.`
         : "Uzupełnienie zapisane.",
   };
 }

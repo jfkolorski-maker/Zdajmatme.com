@@ -9,9 +9,11 @@ import { Providers } from "@/components/Providers";
 import { Faq } from "@/components/sections/Faq";
 import { FinalCta } from "@/components/sections/FinalCta";
 import { QuizSection } from "@/components/sections/QuizSection";
+import { Results, StartFree, Tutors } from "@/components/sections/StartFree";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { VideoLesson } from "@/components/sections/VideoLesson";
 import { BRAND } from "@/config/brand";
+import { START_FAQ } from "@/data/content";
 import { SeeAlso } from "@/components/seo/SeoArticle";
 import { breadcrumbLd, faqLd, jsonLdScript, pageMeta } from "@/lib/seo";
 
@@ -34,6 +36,7 @@ const FAQ = [
     q: "Ile kosztuje lekcja przed maturą?",
     a: "Lekcja 1-na-1 trwa 60 minut i kosztuje 110 zł na poziomie podstawowym, 125 zł na rozszerzonym. Pakiet 10 lekcji jest tańszy o 10% (990 zł lub 1125 zł). Za lekcje indywidualne rozliczamy się po każdym miesiącu.",
   },
+  ...START_FAQ,
   { q: "Czy pomagacie z maturą rozszerzoną?", a: "Tak. Uczymy na obu poziomach – podstawowym i rozszerzonym. Poziom wybierasz w krótkim formularzu poniżej." },
   { q: "Jak wyglądają lekcje online?", a: "Na Microsoft Teams, z wirtualną tablicą – rozwiązujemy zadania razem, tak jakbyśmy siedzieli obok siebie." },
   { q: "Wolę zajęcia w grupie. Macie kurs?", a: "Tak, prowadzimy też kurs maturalny w małej grupie – szczegóły znajdziesz na stronie kursu maturalnego." },
@@ -68,16 +71,19 @@ export default function MaturaTutoringPage() {
           lead="Poziom podstawowy i rozszerzony. Uczymy na zadaniach maturalnych CKE, w tempie ucznia."
           points={["Lekcje 1-na-1", "Podstawa i rozszerzenie", "Online na Teams", "Płatność co miesiąc"]}
         />
+        <StartFree placement="kmm" preset={{ offer: "indiv", stage: "prep" }} withForm={false} />
+        <Testimonials />
         <LandingHelp
           slug="kmm"
           kicker="Przed maturą"
           title="Z czym pomagamy maturzystom"
           accent={["maturzystom"]}
-          lead="Na pierwszej lekcji sprawdzamy, co już umiesz, i ustalamy, nad czym pracujemy."
+          lead="Na bezpłatnej rozmowie sprawdzamy, co już umiesz, i układamy plan nauki."
           items={HELP}
         />
         <VideoLesson />
-        <Testimonials />
+        <Tutors />
+        <Results />
         <KorPricing />
         <Faq items={FAQ} lead="Ceny, poziom rozszerzony, lekcje online i odwoływanie zajęć." />
         <QuizSection preset={{ offer: "indiv", stage: "prep" }} />

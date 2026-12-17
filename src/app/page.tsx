@@ -10,6 +10,7 @@ import { Hero } from "@/components/sections/Hero";
 import { Offer } from "@/components/sections/Offer";
 import { Process } from "@/components/sections/Process";
 import { QuizSection } from "@/components/sections/QuizSection";
+import { Results, StartFree, Tutors } from "@/components/sections/StartFree";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { VideoLesson } from "@/components/sections/VideoLesson";
 import { BRAND, LEGAL } from "@/config/brand";
@@ -51,7 +52,7 @@ const jsonLd = {
   ],
 };
 
-/** Google Ads order: hero → oferta → przykładowa lekcja → proces → opinie → zapisy → o nas → FAQ → kontakt. */
+/** Google Ads order: hero → bez ryzyka (free call + guarantee) → oferta → przykładowa lekcja → proces → opinie → zapisy → o nas → FAQ → kontakt. */
 export default function LandingPage() {
   return (
     <Providers>
@@ -59,10 +60,13 @@ export default function LandingPage() {
       <Header />
       <main>
         <Hero />
+        <StartFree placement="home" />
         <Offer />
         <VideoLesson />
         <Process />
         <Testimonials />
+        <Tutors />
+        <Results />
         <QuizSection />
         <About />
         <Faq />
