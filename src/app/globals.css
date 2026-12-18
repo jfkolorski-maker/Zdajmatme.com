@@ -548,23 +548,48 @@ textarea {
 .hero .lead {
   margin-top: 2px;
 }
+/* Ceny w hero jako kafelki obok siebie (uwaga Juliusza 18.12) – styl jak .fact: ramka, cień, pomarańczowy pasek. */
 .price-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 26px;
-  padding: 14px 0;
-  border-block: 1px solid var(--line);
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 10px;
+  margin: 4px 0;
 }
 .price-row div {
+  background: #fff;
+  border: 1.5px solid var(--tile-line);
+  border-top: 4px solid var(--orange);
+  border-radius: 16px;
+  box-shadow: var(--tile-shadow);
+  padding: 12px 14px 14px;
   font-size: 0.86rem;
   color: var(--muted);
   line-height: 1.35;
 }
 .price-row b {
   display: block;
-  font-size: 1.4rem;
+  font-size: 1.45rem;
+  line-height: 1.15;
   letter-spacing: -0.03em;
   color: var(--green);
+  margin-bottom: 4px;
+  white-space: nowrap;
+}
+@media (max-width: 420px) {
+  .price-row {
+    gap: 6px;
+  }
+  .price-row div {
+    padding: 10px 8px 11px;
+    border-radius: 12px;
+    font-size: 0.74rem;
+    text-align: center;
+  }
+  .price-row b {
+    font-size: 1.18rem;
+    margin-bottom: 3px;
+  }
 }
 .hero__ctas {
   display: grid;
