@@ -3,7 +3,7 @@ import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { PageShell } from "@/components/layout/PageShell";
 import { Approach, ExamDates, FaqSection, Facts, Founder, Hero, LeadSection, LessonProof, Opinions, Pricing, Problems, Rules, StartSteps } from "@/components/sections/Sections";
 import { LANDINGS } from "@/data/landings";
-import { FAQ_COMMON } from "@/data/site";
+import { mergeFaq } from "@/data/site";
 import { breadcrumbLd, faqLd, pageMeta, tutoringServiceLd } from "@/lib/seo";
 
 export type LandingId = keyof typeof LANDINGS;
@@ -21,7 +21,7 @@ export const landingMeta = (id: LandingId): Metadata => {
 export function LandingPage({ id }: { id: LandingId }) {
   const l = LANDINGS[id];
   const board = l.level === "e8" || l.level === "sp" ? "e8" : l.level === "mr" ? "mr" : "lo";
-  const ld = [breadcrumbLd(l.path, l.crumb), tutoringServiceLd(l.serviceName), faqLd([...l.faq, ...FAQ_COMMON])];
+  const ld = [breadcrumbLd(l.path, l.crumb), tutoringServiceLd(l.serviceName), faqLd(mergeFaq(l.faq))];
   return (
     <PageShell ld={ld}>
       <Breadcrumbs items={[{ name: l.crumb }]} />

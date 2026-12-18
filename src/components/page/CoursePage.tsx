@@ -1,3 +1,4 @@
+import { mergeFaq } from "@/data/site";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { PageShell } from "@/components/layout/PageShell";
 import { YouTube } from "@/components/content/YouTube";
@@ -41,7 +42,7 @@ export function CoursePage({
       description: `${COURSES[id].length}, online na Microsoft Teams, grupa do 10 osób.`,
       provider: { "@type": "EducationalOrganization", name: BRAND.name, url: BRAND.url },
     })),
-    faqLd(faq),
+    faqLd(mergeFaq(faq)),
   ];
   return (
     <PageShell ld={ld}>

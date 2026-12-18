@@ -6,7 +6,7 @@ import { PhoneLink } from "@/components/ui/PhoneLink";
 import { BRAND, LEGAL } from "@/config/brand";
 import { breadcrumbLd, pageMeta } from "@/lib/seo";
 
-export const metadata = pageMeta("/kontakt", "Kontakt – umów bezpłatną rozmowę | ZdajMatme.com", `Zadzwoń (${BRAND.phone}), napisz e-mail lub zostaw numer: oddzwonimy i porozmawiamy o pierwszej lekcji matematyki online.`);
+export const metadata = pageMeta("/kontakt", "Kontakt – umów bezpłatną rozmowę | ZdajMatme", `Zadzwoń (${BRAND.phone}), napisz e-mail lub zostaw numer: oddzwonimy i porozmawiamy o pierwszej lekcji matematyki online.`);
 
 export default function KontaktPage() {
   return (

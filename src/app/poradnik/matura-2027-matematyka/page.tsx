@@ -7,7 +7,7 @@ import { pageMeta } from "@/lib/seo";
 const G = guideBySlug("matura-2027-matematyka");
 const CKE = "https://bip.cke.gov.pl/attachments/download/10422";
 
-export const metadata: Metadata = { ...pageMeta(`/poradnik/${G.slug}`, `${G.title} | ZdajMatme.com`, G.description), openGraph: { ...pageMeta(`/poradnik/${G.slug}`, G.title, G.description).openGraph, type: "article" } };
+export const metadata: Metadata = { ...pageMeta(`/poradnik/${G.slug}`, `${G.title} | ZdajMatme`, G.description), openGraph: { ...pageMeta(`/poradnik/${G.slug}`, G.title, G.description).openGraph, type: "article" } };
 
 /** Facts checked 16.12.2026 against the CKE schedule for 2027 (bip.cke.gov.pl) and the CKE description of the 2023 formula. */
 export default function Matura2027Page() {

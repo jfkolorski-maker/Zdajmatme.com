@@ -12,8 +12,8 @@ const PATH = "/korepetycje-matematyka-warszawa";
  */
 export const metadata: Metadata = pageMeta(
   PATH,
-  "Korepetycje z matematyki Warszawa – lekcje online 1-na-1 | ZdajMatme.com",
-  "Korepetycje z matematyki dla uczniów z Warszawy – lekcje online 1-na-1, bez dojazdów. Szkoła podstawowa, egzamin ósmoklasisty, liceum i matura. Od 110 zł za 60 minut.",
+  "Korepetycje z matematyki Warszawa – lekcje online 1-na-1 | ZdajMatme",
+  "Korepetycje z matematyki dla uczniów z Warszawy: lekcje online 1:1, bez dojazdów. Klasy 4–8, egzamin ósmoklasisty, liceum i matura. Od 110 zł za 60 min.",
 );
 
 const FAQ = [

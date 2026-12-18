@@ -23,13 +23,13 @@ export function MobileBar() {
     return () => io.disconnect();
   }, []);
   return (
-    <div className={`mbar${hidden ? " is-hidden" : ""}`} aria-hidden={hidden || undefined}>
+    <nav className={`mbar${hidden ? " is-hidden" : ""}`} aria-label="Szybki kontakt" aria-hidden={hidden || undefined} inert={hidden}>
       <PhoneLink placement="mobile_bar" className="btn btn--ghost">
         <Icon name="phone" /> Zadzwoń
       </PhoneLink>
       <CtaLink href="#zapis" placement="mobile_bar" label="umow_rozmowe" className="btn">
         Umów rozmowę 15 min
       </CtaLink>
-    </div>
+    </nav>
   );
 }

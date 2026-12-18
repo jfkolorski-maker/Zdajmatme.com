@@ -3,7 +3,7 @@ import { CookieSettingsButton } from "@/components/ads/CookieSettingsButton";
 import { BRAND, LEGAL, REFERRAL_CONFIRMED } from "@/config/brand";
 import { LEVELS } from "@/data/site";
 import { PhoneLink } from "@/components/ui/PhoneLink";
-import { LogoMark } from "@/components/ui/Icon";
+import { Logo } from "./Header";
 
 /** Footer: contact, levels, pages, full company data (KSH art. 206). data-hide-bar hides the mobile bar here. */
 export function Footer() {
@@ -12,12 +12,7 @@ export function Footer() {
       <div className="shell">
         <div className="ftr__grid">
           <div>
-            <Link href="/" className="logo" aria-label={`${BRAND.name} – strona główna`}>
-              <LogoMark className="logo__mark" />
-              <span>
-                ZdajMat<b>me</b>
-              </span>
-            </Link>
+            <Logo />
             <p style={{ marginTop: 14, maxWidth: 320 }}>Korepetycje z matematyki online 1:1 na Microsoft Teams. Od klasy 4 do matury rozszerzonej.</p>
             <p style={{ marginTop: 14 }}>
               <PhoneLink placement="footer" /> · {BRAND.hours}

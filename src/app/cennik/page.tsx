@@ -9,8 +9,8 @@ const PATH = "/cennik";
 /** SEO page for "korepetycje matematyka cena / ile kosztują korepetycje". Prices only from the site (owner's price list). */
 export const metadata: Metadata = pageMeta(
   PATH,
-  "Cennik – ile kosztują korepetycje z matematyki online | ZdajMatme.com",
-  "Korepetycje z matematyki online 1-na-1: 110 zł za 60 minut, poziom rozszerzony 125 zł, pakiet 10 lekcji 10% taniej. Ceny kursów do egzaminu ósmoklasisty i matury.",
+  "Cennik – ile kosztują korepetycje z matematyki online | ZdajMatme",
+  "Korepetycje z matematyki online 1:1: 110 zł za 60 minut, rozszerzenie 125 zł, pakiet 10 lekcji 10% taniej. Ceny kursów do egzaminu ósmoklasisty i matury.",
 );
 
 const FAQ = [

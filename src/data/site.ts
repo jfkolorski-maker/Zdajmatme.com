@@ -106,6 +106,16 @@ export const FAQ_COMMON = [
   },
 ];
 
+/**
+ * Page FAQ + the common FAQ without repeating a topic the page already answers
+ * (e.g. "Co jeśli muszę odwołać lekcję?" and "Co jeśli musimy odwołać lekcję?").
+ */
+const FAQ_TOPICS: RegExp[] = [/odwoła/i, /ile koszt|jak się płaci|kiedy się płaci/i, /czego potrzeb/i, /nie przypadnie|zmian\w* korepetytora/i, /jak idzie|postęp/i, /od razu kupić/i];
+export function mergeFaq(extra: readonly { q: string; a: string }[] = []) {
+  const covered = (q: string) => FAQ_TOPICS.some((t) => t.test(q) && extra.some((e) => t.test(e.q)));
+  return [...extra, ...FAQ_COMMON.filter((f) => !covered(f.q))];
+}
+
 export const FAQ_ONLINE = {
   q: "Czy korepetycje online działają tak samo dobrze jak na żywo?",
   a: "Uczeń i korepetytor piszą na jednej tablicy jednocześnie, więc korepetytor widzi każdy krok rozwiązania. Odpada dojazd, więc łatwiej utrzymać regularne lekcje. Jak to wygląda, pokazujemy na nagraniach z prawdziwych lekcji.",

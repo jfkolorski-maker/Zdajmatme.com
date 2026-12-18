@@ -1,3 +1,4 @@
+import { mergeFaq } from "@/data/site";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { PageShell } from "@/components/layout/PageShell";
 import { FaqSection, Hero, LeadSection, LessonProof, Opinions, Rules, StartSteps } from "@/components/sections/Sections";
@@ -9,7 +10,7 @@ import { breadcrumbLd, faqLd, pageMeta } from "@/lib/seo";
 const PATH = "/jak-wyglada-lekcja";
 export const metadata = pageMeta(
   PATH,
-  "Jak wygląda lekcja matematyki online 1:1 | ZdajMatme.com",
+  "Jak wygląda lekcja matematyki online 1:1 | ZdajMatme",
   "Zobacz prawdziwą tablicę z lekcji: Microsoft Teams, wspólna tablica, 60 minut 1:1. Co jest potrzebne, jak przebiega lekcja i co dostaje rodzic.",
 );
 
@@ -33,7 +34,7 @@ const FAQ = [
 
 export default function LessonPage() {
   return (
-    <PageShell ld={[breadcrumbLd(PATH, "Jak wygląda lekcja"), faqLd(FAQ)]}>
+    <PageShell ld={[breadcrumbLd(PATH, "Jak wygląda lekcja"), faqLd(mergeFaq(FAQ))]}>
       <Breadcrumbs items={[{ name: "Jak wygląda lekcja" }]} />
       <Hero
         kicker="Lekcja online 1:1 · 60 minut"

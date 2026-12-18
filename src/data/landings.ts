@@ -34,8 +34,8 @@ export const LANDINGS: Record<string, Landing> = {
   indywidualne: {
     path: "/korepetycje-indywidualne",
     crumb: "Korepetycje z matematyki online",
-    metaTitle: "Korepetycje z matematyki online 1:1 – od 110 zł za 60 min | ZdajMatme.com",
-    metaDescription: `Korepetycje z matematyki online 1:1 na Microsoft Teams: klasy 4–8, liceum, technikum, egzamin ósmoklasisty i matura. ${P.basic} zł za 60 minut, rozszerzenie ${P.extended} zł. Bezpłatna rozmowa 15 min.`,
+    metaTitle: "Korepetycje z matematyki online 1:1 – od 110 zł za 60 min | ZdajMatme",
+    metaDescription: `Korepetycje z matematyki online 1:1 na Teams: klasy 4–8, liceum, E8 i matura. ${P.basic} zł za 60 min, rozszerzenie ${P.extended} zł. Bezpłatna rozmowa 15 min.`,
     kicker: "Korepetycje z matematyki online · 1:1",
     h1: ["Korepetycje z matematyki ", "online, 1:1", " na Microsoft Teams"],
     lead: "Od klasy 4 do matury rozszerzonej. Najpierw 15 minut bezpłatnej rozmowy, potem korepetytor dobrany do ucznia i stały rytm lekcji.",
@@ -60,8 +60,8 @@ export const LANDINGS: Record<string, Landing> = {
   sp: {
     path: "/korepetycje-matematyka-szkola-podstawowa",
     crumb: "Szkoła podstawowa, klasy 4–8",
-    metaTitle: "Korepetycje z matematyki dla klas 4–8 online 1:1 | ZdajMatme.com",
-    metaDescription: `Korepetycje z matematyki dla szkoły podstawowej (klasy 4–8) online 1:1: ułamki, procenty, równania, geometria. ${P.basic} zł za 60 minut, bez dojazdów. Bezpłatna rozmowa 15 min.`,
+    metaTitle: "Korepetycje z matematyki dla klas 4–8 online 1:1 | ZdajMatme",
+    metaDescription: `Korepetycje z matematyki, klasy 4–8, online 1:1: ułamki, procenty, równania, geometria. ${P.basic} zł za 60 minut, bez dojazdów. Bezpłatna rozmowa 15 min.`,
     kicker: "Szkoła podstawowa · klasy 4–8",
     h1: ["Korepetycje z matematyki dla ", "klas 4–8", ", online i 1:1"],
     lead: "Spokojne tłumaczenie krok po kroku, na bieżącym materiale ze szkoły. Bez dojazdów, z dowolnego miejsca w Polsce.",
@@ -89,8 +89,8 @@ export const LANDINGS: Record<string, Landing> = {
   e8: {
     path: "/korepetycje-matematyka-egzamin-osmoklasisty",
     crumb: "Egzamin ósmoklasisty 2027",
-    metaTitle: "Egzamin ósmoklasisty 2027 z matematyki – korepetycje online 1:1 | ZdajMatme.com",
-    metaDescription: `Przygotowanie do egzaminu ósmoklasisty z matematyki (11 maja 2027) online 1:1: plan powtórek, zadania w stylu CKE, analiza próbnego egzaminu. ${P.basic} zł za 60 minut.`,
+    metaTitle: "Egzamin ósmoklasisty 2027 z matematyki – korepetycje online 1:1 | ZdajMatme",
+    metaDescription: `Egzamin ósmoklasisty z matematyki (11 maja 2027): korepetycje online 1:1, plan powtórek, zadania w stylu CKE, analiza próbnego. ${P.basic} zł za 60 min.`,
     kicker: "Egzamin ósmoklasisty · 11 maja 2027",
     h1: ["Matematyka na ", "egzamin ósmoklasisty 2027", ": lekcje 1:1 online"],
     lead: "Plan powtórek od dziś do 11 maja, praca na zadaniach w stylu CKE i spokojne uzupełnianie luk z wcześniejszych klas.",
@@ -119,7 +119,7 @@ export const LANDINGS: Record<string, Landing> = {
   lo: {
     path: "/korepetycje-matematyka-liceum",
     crumb: "Liceum i technikum",
-    metaTitle: "Korepetycje z matematyki dla liceum i technikum online 1:1 | ZdajMatme.com",
+    metaTitle: "Korepetycje z matematyki dla liceum i technikum online 1:1 | ZdajMatme",
     metaDescription: `Korepetycje z matematyki dla liceum i technikum online 1:1: funkcje, trygonometria, ciągi, poziom podstawowy i rozszerzony. ${P.basic} zł / ${P.extended} zł za 60 minut.`,
     kicker: "Liceum i technikum · poziom podstawowy i rozszerzony",
     h1: ["Korepetycje z matematyki dla ", "liceum i technikum", ", online 1:1"],
@@ -145,8 +145,8 @@ export const LANDINGS: Record<string, Landing> = {
   mp: {
     path: "/korepetycje-matematyka-matura",
     crumb: "Matura 2027, poziom podstawowy",
-    metaTitle: "Matura z matematyki 2027 – korepetycje online 1:1, poziom podstawowy | ZdajMatme.com",
-    metaDescription: `Przygotowanie do matury z matematyki 2027 (poziom podstawowy, 5 maja) online 1:1: plan do maja, arkusze CKE, uzupełnianie luk. ${P.basic} zł za 60 minut. Bezpłatna rozmowa 15 min.`,
+    metaTitle: "Matura z matematyki 2027 – korepetycje online 1:1, poziom podstawowy | ZdajMatme",
+    metaDescription: `Matura podstawowa z matematyki (5 maja 2027): korepetycje online 1:1, plan do maja, arkusze CKE, uzupełnianie luk. ${P.basic} zł za 60 min.`,
     kicker: "Matura podstawowa · 5 maja 2027",
     h1: ["Przygotowanie do ", "matury z matematyki", " 2027, online 1:1"],
     lead: "Plan od dziś do 5 maja, zbudowany pod błędy ucznia, a nie pod grupę. Arkusze CKE, typowe zadania i luki z wcześniejszych klas.",
@@ -175,8 +175,8 @@ export const LANDINGS: Record<string, Landing> = {
   mr: {
     path: "/korepetycje-matematyka-matura-rozszerzona",
     crumb: "Matura 2027, poziom rozszerzony",
-    metaTitle: "Matura rozszerzona z matematyki 2027 – korepetycje online 1:1 | ZdajMatme.com",
-    metaDescription: `Indywidualne przygotowanie do matury rozszerzonej z matematyki (11 maja 2027) online: dowody, optymalizacja, rachunek różniczkowy, arkusze CKE. ${P.extended} zł za 60 minut.`,
+    metaTitle: "Matura rozszerzona z matematyki 2027 – korepetycje online 1:1 | ZdajMatme",
+    metaDescription: `Matura rozszerzona z matematyki (11 maja 2027): korepetycje online 1:1, dowody, optymalizacja, pochodne, arkusze CKE. ${P.extended} zł za 60 min.`,
     kicker: "Matura rozszerzona · 11 maja 2027",
     h1: ["", "Matura rozszerzona", " z matematyki 2027: przygotowanie 1:1 online"],
     lead: "Dla uczniów, którym zależy na punktach na studia. Dowody, parametry, optymalizacja i pełne arkusze, w tempie ucznia.",
@@ -205,7 +205,7 @@ export const LANDINGS: Record<string, Landing> = {
   zaleglosci: {
     path: "/zaleglosci-z-matematyki",
     crumb: "Zaległości i poprawa ocen",
-    metaTitle: "Zaległości z matematyki? Nadrabianie 1:1 online | ZdajMatme.com",
+    metaTitle: "Zaległości z matematyki? Nadrabianie 1:1 online | ZdajMatme",
     metaDescription: `Nadrabianie zaległości z matematyki online 1:1: najpierw diagnoza luk, potem plan. Szkoła podstawowa i średnia. ${P.basic} zł za 60 minut. Bezpłatna rozmowa 15 min.`,
     kicker: "Zaległości · poprawa ocen",
     h1: ["Zaległości z matematyki? ", "Nadrobimy je krok po kroku", ", 1:1 online"],

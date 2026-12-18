@@ -4,8 +4,8 @@ import { IS_PRODUCTION } from "@/config/brand";
 export function DemoBanner() {
   if (IS_PRODUCTION) return null;
   return (
-    <div className="demo" role="note">
+    <aside className="demo" aria-label="Informacja o wersji demonstracyjnej">
       Wersja demonstracyjna nowej strony ZdajMatme 2027. Formularz nic nie wysyła, strona nie jest indeksowana i nie mierzy ruchu.
-    </div>
+    </aside>
   );
 }

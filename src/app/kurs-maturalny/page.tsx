@@ -3,7 +3,7 @@ import { MATURA_TOPICS } from "@/data/courses";
 import { pageMeta } from "@/lib/seo";
 
 const PATH = "/kurs-maturalny";
-export const metadata = pageMeta(PATH, "Kurs maturalny z matematyki online – podstawa i rozszerzenie | ZdajMatme.com", "Kurs maturalny z matematyki online, poziom podstawowy lub rozszerzony: 22 spotkania po 2 godziny w grupie do 10 osób, nagrania i prace domowe zgodne z wymaganiami CKE.");
+export const metadata = pageMeta(PATH, "Kurs maturalny z matematyki online – podstawa i rozszerzenie | ZdajMatme", "Kurs maturalny z matematyki online, podstawa lub rozszerzenie: 22 spotkania po 2 godziny w grupie do 10 osób, nagrania i prace domowe zgodne z CKE.");
 
 const FAQ = [
   { q: "Czym różni się kurs podstawowy od rozszerzonego?", a: "Kurs podstawowy odbywa się w poniedziałki o 18:00, rozszerzony w środy o 18:00. Oba mają 22 spotkania po 2 godziny i program zgodny z wymaganiami CKE dla danego poziomu." },

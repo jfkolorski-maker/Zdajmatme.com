@@ -21,7 +21,8 @@ export function BoardShowcase({ first = "lo" }: { first?: (typeof BOARDS)[number
           </button>
         ))}
       </div>
-      <figure className="board" id="board-panel" role="tabpanel">
+      <div id="board-panel" role="tabpanel" aria-label={`${b.tab}: ${b.topic}`}>
+      <figure className="board">
         <YouTube key={b.id} id={b.youtubeId} poster={b.img} title={`${b.tab}: ${b.topic}`} />
         <figcaption>
           <b>Fragment nagrania lekcji ZdajMatme</b>
@@ -30,6 +31,7 @@ export function BoardShowcase({ first = "lo" }: { first?: (typeof BOARDS)[number
           </span>
         </figcaption>
       </figure>
+      </div>
     </div>
   );
 }

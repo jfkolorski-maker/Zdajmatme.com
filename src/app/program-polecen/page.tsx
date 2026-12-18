@@ -7,7 +7,7 @@ import { pageMeta } from "@/lib/seo";
 
 /** DRAFT (brief §40): rules designed earlier with the owner, not confirmed as active. Not indexed or linked while REFERRAL_CONFIRMED is false. */
 export const metadata: Metadata = {
-  ...pageMeta("/program-polecen", "Program poleceń | ZdajMatme.com", "Poleć ZdajMatme znajomym: za każdego poleconego ucznia, który odbędzie 4 opłacone lekcje, dostajesz 1 lekcję gratis."),
+  ...pageMeta("/program-polecen", "Program poleceń | ZdajMatme", "Poleć ZdajMatme znajomym: za każdego poleconego ucznia, który odbędzie 4 opłacone lekcje, dostajesz 1 lekcję gratis."),
   robots: REFERRAL_CONFIRMED ? undefined : { index: false, follow: false },
 };
 

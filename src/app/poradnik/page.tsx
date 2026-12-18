@@ -7,7 +7,7 @@ import { breadcrumbLd, pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta(
   "/poradnik",
-  "Poradnik – matura i egzamin ósmoklasisty z matematyki | ZdajMatme.com",
+  "Poradnik – matura i egzamin ósmoklasisty z matematyki | ZdajMatme",
   "Terminy, zasady i plany nauki do matury i egzaminu ósmoklasisty z matematyki. Praktyczne porady dla uczniów i rodziców.",
 );
 

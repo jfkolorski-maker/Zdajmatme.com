@@ -4,7 +4,7 @@ import { CookieSettingsButton } from "@/components/ads/CookieSettingsButton";
 import { CompanyCard, H, LegalShell, SITE_HOST, Table } from "@/components/legal/LegalShell";
 import { BRAND, LEGAL } from "@/config/brand";
 
-export const metadata: Metadata = pageMeta("/polityka-prywatnosci", "Polityka prywatności i cookies | ZdajMatme.com", "Kto administruje danymi w serwisie ZdajMatme.com, w jakim celu je przetwarzamy, jakie masz prawa i jak działają pliki cookies.");
+export const metadata: Metadata = pageMeta("/polityka-prywatnosci", "Polityka prywatności i cookies | ZdajMatme", "Kto administruje danymi w serwisie ZdajMatme.com, w jakim celu je przetwarzamy, jakie masz prawa i jak działają pliki cookies.");
 
 const mail = <a href={`mailto:${BRAND.email}`}>{BRAND.email}</a>;
 

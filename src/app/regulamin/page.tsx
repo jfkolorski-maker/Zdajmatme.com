@@ -4,7 +4,7 @@ import Link from "next/link";
 import { CompanyCard, H, LegalShell, SITE_HOST } from "@/components/legal/LegalShell";
 import { BRAND, LEGAL, PRICES } from "@/config/brand";
 
-export const metadata: Metadata = pageMeta("/regulamin", "Regulamin serwisu | ZdajMatme.com", "Zasady korzystania z serwisu ZdajMatme.com, formularza zgłoszeniowego i informacje o zawieraniu umowy o zajęcia.");
+export const metadata: Metadata = pageMeta("/regulamin", "Regulamin serwisu | ZdajMatme", "Zasady korzystania z serwisu ZdajMatme.com, formularza zgłoszeniowego i informacje o zawieraniu umowy o zajęcia.");
 
 const mail = <a href={`mailto:${BRAND.email}`}>{BRAND.email}</a>;
 

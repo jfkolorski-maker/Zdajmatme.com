@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { BRAND, EXAMS, PRICES, type ExamId } from "@/config/brand";
-import { FACTS, FAQ_COMMON, LEVELS, LESSON_FLOW, RULES, START_STEPS, type LevelId } from "@/data/site";
+import { FACTS, LEVELS, mergeFaq, LESSON_FLOW, RULES, START_STEPS, type LevelId } from "@/data/site";
 import { BoardShowcase } from "@/components/content/BoardShowcase";
 import { DaysTo, ExamCountdown } from "@/components/content/Countdown";
 import { FounderVideo } from "@/components/content/FounderVideo";
@@ -42,7 +42,7 @@ export function Hero({
     <section className="hero" aria-labelledby="h1">
       <div className="shell hero__grid">
         <div className="hero__photo">
-          <Image src={img.src} alt={img.alt} fill priority sizes="(min-width: 900px) 520px, 100vw" style={{ objectPosition: img.pos }} />
+          <Image src={img.src} alt={img.alt} fill priority fetchPriority="high" sizes="(min-width: 900px) 520px, calc(100vw - 40px)" style={{ objectPosition: img.pos }} />
           <div className="hero__badge">
             {exam ? (
               <>
@@ -405,7 +405,7 @@ export function FaqSection({ extra = [], tone = "paper" }: { extra?: readonly { 
     <section className={`sec sec--${tone}`} aria-labelledby="faq-title">
       <div className="shell">
         <SectionHead kicker="Pytania" title={<span id="faq-title">Pytania, które słyszymy najczęściej</span>} />
-        <Faq items={[...extra, ...FAQ_COMMON]} />
+        <Faq items={mergeFaq(extra)} />
       </div>
     </section>
   );

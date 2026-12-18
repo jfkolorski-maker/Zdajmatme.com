@@ -6,7 +6,7 @@ import { SeeAlso, SeoArticle } from "@/components/seo/SeoArticle";
 import { Icon } from "@/components/ui/Icon";
 import { SectionHead } from "@/components/ui/SectionHead";
 import type { ExamId } from "@/config/brand";
-import type { LevelId } from "@/data/site";
+import { mergeFaq, type LevelId } from "@/data/site";
 import { breadcrumbLd, faqLd } from "@/lib/seo";
 
 type HelpItem = { art?: string; icon?: string; title: string; text: string };
@@ -42,7 +42,7 @@ export function OfferPage({
   preset?: unknown;
 }) {
   return (
-    <PageShell ld={[breadcrumbLd(path, crumb), service, faqLd(faq)]}>
+    <PageShell ld={[breadcrumbLd(path, crumb), service, faqLd(mergeFaq(faq))]}>
       <Breadcrumbs items={[{ name: crumb }]} />
       <Hero kicker={hero.kicker} h1={[`${hero.title} `, hero.accent, ""]} lead={hero.lead} exam={exam} placement={hero.slug} />
       <Facts />

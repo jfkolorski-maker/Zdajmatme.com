@@ -6,15 +6,15 @@ import { useEffect, useRef, useState } from "react";
 import { BRAND } from "@/config/brand";
 import { LEVELS, NAV } from "@/data/site";
 import { CtaLink } from "@/components/ui/CtaLink";
-import { Icon, LogoMark } from "@/components/ui/Icon";
+import { Icon } from "@/components/ui/Icon";
 import { PhoneLink } from "@/components/ui/PhoneLink";
 
 export function Logo() {
   return (
     <Link href="/" className="logo" aria-label={`${BRAND.name} – strona główna`}>
-      <LogoMark className="logo__mark" />
+      {/* Wordmark as on zdajmatme.com since 2026: "Zdaj" + "Matme.com" in the brand orange. */}
       <span>
-        ZdajMat<b>me</b>
+        Zdaj<b>Matme.com</b>
       </span>
     </Link>
   );

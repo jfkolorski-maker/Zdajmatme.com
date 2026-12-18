@@ -492,7 +492,7 @@ textarea {
   border-radius: 28px;
   overflow: hidden;
   background: var(--sand);
-  aspect-ratio: 5 / 4;
+  aspect-ratio: 3 / 2; /* phone: headline and price reach the first screen */
 }
 .hero__photo img {
   width: 100%;

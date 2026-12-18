@@ -34,7 +34,7 @@ export function CompanyCard() {
 /** Table for the cookie list; scrolls sideways on phones (styles from .prose table). */
 export function Table({ head, rows }: { head: string[]; rows: ReactNode[][] }) {
   return (
-    <table>
+    <table tabIndex={0} aria-label={head.join(", ")}>
       <thead>
         <tr>
           {head.map((h) => (
