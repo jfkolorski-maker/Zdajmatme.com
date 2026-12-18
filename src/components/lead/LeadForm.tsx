@@ -142,7 +142,7 @@ export function LeadForm({ defaultLevel, placement }: { defaultLevel?: LevelId; 
 
   if (phase === "details")
     return (
-      <form className="form" onSubmit={submitDetails} noValidate aria-live="polite" data-form={uid}>
+      <form className="form" onSubmit={submitDetails} noValidate aria-live="polite" data-form={uid} data-clarity-mask="True">
         <div className="form__progress" aria-hidden="true">
           <i className="on" />
           <i className="on" />
@@ -188,7 +188,7 @@ export function LeadForm({ defaultLevel, placement }: { defaultLevel?: LevelId; 
     );
 
   return (
-    <form className="form" onSubmit={submitCallback} noValidate onFocusCapture={begin}>
+    <form className="form" onSubmit={submitCallback} noValidate onFocusCapture={begin} data-clarity-mask="True">
       <div className="form__progress" aria-hidden="true">
         <i className="on" />
         <i />
