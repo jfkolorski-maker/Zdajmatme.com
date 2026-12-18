@@ -6,6 +6,8 @@ import { daysUntil } from "@/data/site";
 import { track } from "@/lib/ads/track";
 
 type Goal = "current" | ExamId;
+/** Polish plural: 4 lekcje, 8 lekcji. */
+const lessonWord = (n: number) => (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? "lekcje" : n === 1 ? "lekcja" : "lekcji");
 const GOALS: { id: Goal; label: string }[] = [
   { id: "current", label: "Bieżąca nauka" },
   { id: "e8", label: "Egzamin 8-klasisty" },
@@ -34,7 +36,9 @@ export function PlanCalculator({ initialGoal = "current", placement }: { initial
     setTouched(true);
   };
   const price = goal === "maturaExtended" || ext ? PRICES.extended : PRICES.basic;
-  const monthly = price * 4 * perWeek;
+  const n = 4 * perWeek;
+  const monthly = price * n;
+  const pack = price === PRICES.extended ? PRICES.pack10.extended : PRICES.pack10.basic;
   const weeks = days === null ? null : Math.floor(days / 7);
   const lessons = weeks === null ? null : weeks * perWeek;
 
@@ -83,19 +87,36 @@ export function PlanCalculator({ initialGoal = "current", placement }: { initial
           </div>
         </div>
       ) : null}
-      <div className="calc__res" aria-live="polite">
-        <div>
-          <b>{monthly} zł</b>
-          <small>miesięcznie ({4 * perWeek} lekcje po {price} zł)</small>
-        </div>
-        <div>
-          <b>{weeks === null ? "—" : weeks}</b>
-          <small>{goal === "current" ? "bez daty egzaminu" : `pełnych tygodni do ${EXAMS[goal].human}`}</small>
-        </div>
-        <div>
-          <b>{lessons === null ? "—" : `ok. ${lessons}`}</b>
-          <small>{goal === "current" ? "lekcji: tyle, ile potrzeba" : "lekcji do egzaminu w tym rytmie"}</small>
-        </div>
+      <div className="calc__sum" aria-live="polite">
+        <p className="calc__eq">
+          {n} {lessonWord(n)} × {price} zł = <b>{monthly.toLocaleString("pl-PL")} zł</b>
+        </p>
+        <small>miesięcznie przy {perWeek} {perWeek === 1 ? "lekcji" : "lekcjach"} w tygodniu (4 tygodnie)</small>
+      </div>
+      <div className="calc__res">
+        {goal === "current" ? (
+          <>
+            <div>
+              <b>{pack} zł</b>
+              <small>pakiet 10 lekcji ({(pack / 10).toLocaleString("pl-PL", { maximumFractionDigits: 2, minimumFractionDigits: pack % 10 ? 2 : 0 })} zł za lekcję)</small>
+            </div>
+            <div>
+              <b>0 zł</b>
+              <small>bez wpisowego, rozmowa 15 min gratis</small>
+            </div>
+          </>
+        ) : (
+          <>
+            <div>
+              <b>{weeks === null ? EXAMS[goal].human : `${weeks} tyg.`}</b>
+              <small>do egzaminu ({EXAMS[goal].human})</small>
+            </div>
+            <div>
+              <b>{lessons === null ? "…" : `ok. ${lessons}`}</b>
+              <small>lekcji do egzaminu w tym rytmie</small>
+            </div>
+          </>
+        )}
       </div>
       <p className="calc__fine">
         To ilustracja kosztu, nie osobny cennik: liczba lekcji × aktualna cena za 60 minut. Lekcje indywidualne rozliczamy po każdym miesiącu za odbyte zajęcia. Rytm lekcji ustalamy razem na bezpłatnej rozmowie.
