@@ -62,7 +62,7 @@ export const LEGAL = {
   nip: "9512629088",
   regon: "542640501",
   capital: process.env.NEXT_PUBLIC_LEGAL_CAPITAL || "5 000,00 zł",
-  effectiveFrom: "2 grudnia 2026 r.",
+  effectiveFrom: "18 grudnia 2026 r.", // treść zmieniona z nową stroną (formularz 2-krokowy, bez czatu AI)
 } as const;
 
 /** tel: link – Polish numbers get +48. */

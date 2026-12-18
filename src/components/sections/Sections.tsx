@@ -37,7 +37,7 @@ export function Hero({
   const img =
     photo === "home"
       ? { src: "/team/oliwia-o-nas.webp", w: 899, h: 1350, pos: "50% 18%", alt: "Oliwia Siedlec, założycielka ZdajMatme, przy biurku" }
-      : { src: "/team/oliwia-siedlec.webp", w: 864, h: 1536, pos: "50% 26%", alt: "Oliwia Siedlec przy biurku, za nią tablica z zadaniem z funkcji kwadratowej" };
+      : { src: "/team/oliwia-siedlec.webp", w: 864, h: 1536, pos: "50% 24%", alt: "Oliwia Siedlec przy biurku, za nią tablica z zadaniem z funkcji kwadratowej" };
   return (
     <section className="hero" aria-labelledby="h1">
       <div className="shell hero__grid">

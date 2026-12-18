@@ -53,7 +53,8 @@ export function buildLeadPayload(lead: Lead, receivedAt = new Date()) {
   return {
     lead_stage: lead.stage,
     lead_stage_label: STAGE_LABEL[lead.stage],
-    status: isDetails ? "" : "1. Nowy lead",
+    // "Nowy" = the sheet's existing status value (README contract); CRM statuses 2–12: docs/2027/SALES_OPERATIONS.md
+    status: "Nowy",
     full_name: isDetails && lead.name ? lead.name : `(${STAGE_LABEL[lead.stage]})`,
     first_name: isDetails ? lead.name : "",
     phone: normalizePhone(lead.phone) ?? lead.phone,
@@ -69,6 +70,9 @@ export function buildLeadPayload(lead: Lead, receivedAt = new Date()) {
     goal: isDetails && lead.goal ? GOAL_LABEL[lead.goal] : "",
     preferred_frequency: isDetails && lead.frequency ? FREQ_LABEL[lead.frequency] : "",
     preferred_hours: isDetails ? lead.times.map((t) => TIME_LABEL[t]).join(", ") : "",
+    // kept from the 2026 contract so existing sheet columns stay filled (empty = not asked any more)
+    preferred_start: "",
+    preferred_first_date: "",
     description: lines.join("\n"),
     website: {
       submission_id: isDetails ? `${lead.submissionId}-details` : lead.submissionId,
@@ -81,6 +85,8 @@ export function buildLeadPayload(lead: Lead, receivedAt = new Date()) {
       // Legal basis: answering the visitor's own request (art. 6(1)(b) RODO) – no marketing consent is collected.
       legal_basis: "art. 6 ust. 1 lit. b RODO – kontakt na prośbę osoby",
       adult_or_guardian: lead.stage === "callback" ? lead.adultOrGuardian : null,
+      message: isDetails ? lead.message : "",
+      marketing_consent: false,
     },
   };
 }
