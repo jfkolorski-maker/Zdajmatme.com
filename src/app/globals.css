@@ -312,12 +312,28 @@ textarea {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: var(--cream);
+  background: var(--green);
+  color: #fff;
   border-bottom: 1px solid transparent;
-  transition: border-color 0.2s;
+  transition: box-shadow 0.2s;
 }
 .hdr.is-scrolled {
-  border-bottom-color: var(--line);
+  box-shadow: 0 6px 20px -10px rgba(15, 36, 32, 0.55);
+}
+/* Zielony header (uwaga Juliusza 18.12): logo, menu i telefon na biało, CTA pomarańczowe. */
+.hdr__in .logo,
+.hdr__in .nav a,
+.hdr__in .hdr__tel {
+  color: #fff;
+}
+.hdr__in .hdr__cta {
+  --bg: var(--orange);
+  --fg: var(--green);
+}
+.hdr__in .burger {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.35);
+  color: #fff;
 }
 .hdr__in {
   height: var(--header-h);
@@ -1957,4 +1973,35 @@ textarea.inp {
     margin-bottom: -76px;
     padding-bottom: calc(28px + 76px);
   }
+}
+
+/* ───────── wyraźniejsze kafelki (uwaga Juliusza 18.12) ─────────
+ * Białe karty na kremowym tle zlewały się. Zielonkawa ramka 1.5 px + miękki cień + pomarańczowy pasek u góry kart. */
+:root {
+  --tile-line: #c6d6ce;
+  --tile-shadow: 0 1px 0 rgba(23, 53, 47, 0.04), 0 10px 28px -16px rgba(23, 53, 47, 0.28);
+}
+.fact,
+.card,
+.op,
+.cd__item,
+.faq details,
+.box,
+.rules,
+.seealso a {
+  border: 1.5px solid var(--tile-line);
+  box-shadow: var(--tile-shadow);
+}
+.sec--green .card {
+  border: 1px solid var(--line-dark);
+  box-shadow: none;
+}
+.card:not(.sec--green .card),
+.fact {
+  border-top: 4px solid var(--orange);
+}
+a.card:hover,
+.seealso a:hover {
+  border-color: var(--green-3);
+  border-top-color: var(--orange);
 }
