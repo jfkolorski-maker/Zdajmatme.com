@@ -1,31 +1,21 @@
 import type { ReactNode } from "react";
-import { Tracking } from "@/components/ads/Tracking";
-import { KorPricing } from "@/components/korepetycje/KorSections";
-import { LandingHelp, LandingHero } from "@/components/landing/IntentLanding";
-import { Footer } from "@/components/layout/Footer";
-import { Header } from "@/components/layout/Header";
-import { StickyCall } from "@/components/layout/StickyCall";
-import { Providers } from "@/components/Providers";
-import { Faq } from "@/components/sections/Faq";
-import { FinalCta } from "@/components/sections/FinalCta";
-import { QuizSection } from "@/components/sections/QuizSection";
-import { Results, StartFree, Tutors } from "@/components/sections/StartFree";
-import { Testimonials } from "@/components/sections/Testimonials";
-import { VideoLesson } from "@/components/sections/VideoLesson";
+import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
+import { PageShell } from "@/components/layout/PageShell";
+import { FaqSection, Facts, Hero, LeadSection, LessonProof, Opinions, Pricing, StartSteps } from "@/components/sections/Sections";
 import { SeeAlso, SeoArticle } from "@/components/seo/SeoArticle";
-import { START_FAQ } from "@/data/content";
-import type { QuizAnswers } from "@/data/quiz";
-import { breadcrumbLd, faqLd, jsonLdScript } from "@/lib/seo";
+import { Icon } from "@/components/ui/Icon";
+import { SectionHead } from "@/components/ui/SectionHead";
+import type { ExamId } from "@/config/brand";
+import { mergeFaq, type LevelId } from "@/data/site";
+import { breadcrumbLd, faqLd } from "@/lib/seo";
 
-type Hero = Parameters<typeof LandingHero>[0];
-type Help = Parameters<typeof LandingHelp>[0];
-
-/** The page's price question first, then the free call + guarantee, then the rest. */
-const withStart = (faq: { q: string; a: string }[]) => [...faq.slice(0, 1), ...START_FAQ, ...faq.slice(1)];
+type HelpItem = { art?: string; icon?: string; title: string; text: string };
+/** 2026 illustration keys → line icons (no AI illustrations in 2027). */
+const ART_ICON: Record<string, string> = { indiv: "user", "kor-homework": "board", grades: "trend", regular: "calendar", math: "book", exam: "target", science: "book", sp48: "book", lobasic: "cap", prep: "target" };
 
 /**
- * One search intent = one page: hero → free call + guarantee → reviews → what we help with → sample lesson → tutors/results (when filled) → prices
- * → text for Google and careful readers → FAQ → quiz → see also. Used by the SEO offer pages.
+ * SEO page (price, online, city…): hero → facts → what's included → real lesson → how it starts → prices → long text → reviews → FAQ → form.
+ * Keeps the props of the 2026 OfferPage, so the checked article text moved over unchanged.
  */
 export function OfferPage({
   path,
@@ -34,42 +24,54 @@ export function OfferPage({
   help,
   article,
   faq,
-  preset,
   service,
+  level,
+  exam,
+  pricing = true,
 }: {
   path: string;
   crumb: string;
-  hero: Hero;
-  help: Help;
+  hero: { slug: string; kicker: string; title: string; accent: string; lead: string; image?: string; points?: string[] };
+  help: { kicker: string; title: string; lead?: string; items: HelpItem[]; accent?: string[]; slug?: string };
   article: { title: string; body: ReactNode };
   faq: { q: string; a: string }[];
-  preset?: QuizAnswers;
   service: object;
+  level?: LevelId;
+  exam?: ExamId;
+  pricing?: boolean;
+  preset?: unknown;
 }) {
   return (
-    <Providers>
-      <Tracking />
-      <Header />
-      <main>
-        <LandingHero {...hero} preset={preset} />
-        <StartFree placement={hero.slug} preset={preset} withForm={false} />
-        <Testimonials />
-        <LandingHelp {...help} />
-        <VideoLesson />
-        <Tutors />
-        <Results />
-        <KorPricing />
-        <SeoArticle id={`${hero.slug}-article`} title={article.title}>
-          {article.body}
-        </SeoArticle>
-        <Faq items={withStart(faq)} lead="Ceny, lekcje online, postępy i odwoływanie zajęć." />
-        <QuizSection preset={preset} />
-        <SeeAlso current={path} />
-        <FinalCta preset={preset} />
-      </main>
-      <Footer />
-      <StickyCall />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript([service, breadcrumbLd(path, crumb), faqLd(withStart(faq))]) }} />
-    </Providers>
+    <PageShell ld={[breadcrumbLd(path, crumb), service, faqLd(mergeFaq(faq))]}>
+      <Breadcrumbs items={[{ name: crumb }]} />
+      <Hero kicker={hero.kicker} h1={[`${hero.title} `, hero.accent, ""]} lead={hero.lead} exam={exam} placement={hero.slug} />
+      <Facts />
+      <section className="sec sec--paper" aria-labelledby="help-title">
+        <div className="shell">
+          <SectionHead kicker={help.kicker} title={<span id="help-title">{help.title}</span>} lead={help.lead} />
+          <ul role="list" className="grid-4">
+            {help.items.map((i) => (
+              <li key={i.title} className="card rv">
+                <span className="ico">
+                  <Icon name={i.icon ?? ART_ICON[i.art ?? ""] ?? "checkCircle"} />
+                </span>
+                <h3 className="h3">{i.title}</h3>
+                <p className="muted">{i.text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+      <LessonProof first={level === "mr" ? "mr" : level === "e8" || level === "sp" ? "e8" : "lo"} />
+      <StartSteps />
+      {pricing ? <Pricing exam={exam} placement={`${hero.slug}_pricing`} tone="paper" /> : null}
+      <SeoArticle id="art-title" title={article.title} tone={pricing ? "cream" : "paper"}>
+        {article.body}
+      </SeoArticle>
+      <Opinions tone="sand" />
+      <FaqSection extra={faq} tone="paper" />
+      <SeeAlso current={path} tone="cream" />
+      <LeadSection level={level} placement={hero.slug} />
+    </PageShell>
   );
 }

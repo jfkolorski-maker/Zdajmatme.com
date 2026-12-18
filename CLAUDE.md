@@ -14,6 +14,7 @@ Strona korepetycji i kursów z matematyki online (ZDAJ TO sp. z o.o., założyci
 - Leady: `src/app/api/leads/route.ts` → `src/lib/lead/deliver.ts` → `LEAD_WEBHOOK_URL` (Google Apps Script → arkusz + e-mail).
 - Analityka i zgody: `src/components/ads/AdsScripts.tsx` (GTM + Consent Mode v2, tryb zaawansowany), `src/lib/ads/track.ts` (zdarzenia `dataLayer`).
 - Plan rozwoju i audyt: `docs/growth/`.
+- Redesign 2027 (gałąź `redesign-2027`): `docs/2027/` – stan, zweryfikowane dane, decyzje. Podglądy (VERCEL_ENV≠production) są demo: noindex, bez tagów, formularz nic nie wysyła (`LEAD_DELIVERY=live` tylko do testu).
 
 ## Zasady pracy
 - Przed pushem lub PR: pokaż zrzuty desktop + mobile i poczekaj na wyraźną zgodę Juliusza. Merge tylko po jego zgodzie.

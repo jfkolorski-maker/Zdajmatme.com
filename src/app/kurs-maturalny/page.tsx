@@ -1,44 +1,28 @@
-import type { Metadata } from "next";
+import { CoursePage } from "@/components/page/CoursePage";
+import { MATURA_TOPICS } from "@/data/courses";
 import { pageMeta } from "@/lib/seo";
-import { Tracking } from "@/components/ads/Tracking";
-import { Footer } from "@/components/layout/Footer";
-import { Header } from "@/components/layout/Header";
-import { StickyCall } from "@/components/layout/StickyCall";
-import { MaturaCourse, MaturaHow } from "@/components/matura/MaturaSections";
-import { Providers } from "@/components/Providers";
-import { FinalCta } from "@/components/sections/FinalCta";
-import { QuizSection } from "@/components/sections/QuizSection";
-import { BRAND } from "@/config/brand";
 
-export const metadata: Metadata = pageMeta("/kurs-maturalny", "Kurs maturalny z matematyki online – podstawa i rozszerzenie | ZdajMatme.com", "Kurs maturalny z matematyki online – poziom podstawowy lub rozszerzony. 22 spotkania po 2 godziny w małej grupie, nagrania i prace domowe zgodne z wymaganiami CKE.");
+const PATH = "/kurs-maturalny";
+export const metadata = pageMeta(PATH, "Kurs maturalny z matematyki online – podstawa i rozszerzenie | ZdajMatme", "Kurs maturalny z matematyki online, podstawa lub rozszerzenie: 22 spotkania po 2 godziny w grupie do 10 osób, nagrania i prace domowe zgodne z CKE.");
 
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Course",
-  name: "Kurs maturalny z matematyki – poziom podstawowy i rozszerzony",
-  description: "Kurs online przygotowujący do matury z matematyki, zgodny z wymaganiami CKE.",
-  provider: { "@type": "EducationalOrganization", name: BRAND.name, url: BRAND.url },
-  offers: [
-    { "@type": "Offer", name: "Pojedyncza lekcja", price: 45, priceCurrency: "PLN" },
-    { "@type": "Offer", name: "Cały kurs – jednorazowa opłata", price: 1780, priceCurrency: "PLN" },
-  ],
-};
+const FAQ = [
+  { q: "Czym różni się kurs podstawowy od rozszerzonego?", a: "Kurs podstawowy odbywa się w poniedziałki o 18:00, rozszerzony w środy o 18:00. Oba mają 22 spotkania po 2 godziny i program zgodny z wymaganiami CKE dla danego poziomu." },
+  { q: "Co jeśli nie mogę być na zajęciach na żywo?", a: "Każde spotkanie jest nagrywane. Dostajesz nagranie, notatki i zadanie domowe." },
+];
 
-/** Sub-page transferred from zdajmatme.com/kurs-maturalny.php; ends with the quiz (preset to the course) + contact. */
-export default function KursMaturalnyPage() {
+export default function Page() {
   return (
-    <Providers>
-      <Tracking />
-      <Header />
-      <main>
-        <MaturaCourse />
-        <MaturaHow />
-        <QuizSection />
-        <FinalCta preset={{ offer: "matura" }} />
-      </main>
-      <Footer />
-      <StickyCall />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
-    </Providers>
+    <CoursePage
+      path={PATH}
+      crumb="Kurs maturalny"
+      kicker="Kurs w małej grupie · online"
+      h1={["Kurs maturalny ", "z matematyki", ": podstawa i rozszerzenie"]}
+      lead="22 spotkania po 2 godziny na Microsoft Teams, grupa do 10 osób. Nagrania, notatki i praca domowa po każdym spotkaniu."
+      courses={["matura-basic", "matura-extended"]}
+      topics={MATURA_TOPICS}
+      exam="maturaBasic"
+      level="mp"
+      faq={FAQ}
+    />
   );
 }

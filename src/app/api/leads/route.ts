@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { deliverLead, LeadDeliveryError, toLeadShape } from "@/lib/lead/deliver";
-import { leadRequestSchema, partialLeadSchema, type LeadRequest, type LeadStage } from "@/lib/lead/schema";
+import { LEAD_DEMO, deliverLead, LeadDeliveryError } from "@/lib/lead/deliver";
+import { leadSchema } from "@/lib/lead/schema";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -15,7 +15,7 @@ const inFlight = new Map<string, Promise<void>>();
 const hits = new Map<string, number[]>();
 const DEDUPE_TTL = 24 * 60 * 60 * 1000;
 const RATE_WINDOW = 10 * 60 * 1000;
-/** Each visitor sends up to three requests (phone, finished quiz, full form). */
+/** Each visitor sends up to two requests (callback + details); retries included. */
 const RATE_MAX = 12;
 
 function prune(now: number) {
@@ -38,23 +38,20 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ ok: false, error: "Nieprawidłowe dane." }, { status: 400 });
   }
 
-  // early capture (phone before the quiz, finished quiz) or the full lead
-  const isPartial = typeof body === "object" && body !== null && "stage" in body;
-  const parsed = isPartial ? partialLeadSchema.safeParse(body) : leadRequestSchema.safeParse(body);
+  const parsed = leadSchema.safeParse(body);
   if (!parsed.success) {
     // Honeypot hit: answer like a success so bots learn nothing, but deliver nothing.
-    if (parsed.error.issues.some((i) => i.path[0] === "company")) {
-      return NextResponse.json({ ok: true });
-    }
+    if (parsed.error.issues.some((i) => i.path[0] === "hp_x7q")) return NextResponse.json({ ok: true });
     return NextResponse.json(
       { ok: false, error: "Sprawdź poprawność danych w formularzu.", issues: parsed.error.issues.map((i) => i.path.join(".")) },
       { status: 422 },
     );
   }
-
-  const lead: LeadRequest & { stage?: LeadStage } = "stage" in parsed.data ? toLeadShape(parsed.data) : parsed.data;
-  // one key per lead and stage: the phone, the quiz and the full form are separate deliveries
-  const key = `${lead.submissionId}:${lead.stage ?? "complete"}`;
+  const lead = parsed.data;
+  // Demo (preview / local): validated, never delivered.
+  if (LEAD_DEMO) return NextResponse.json({ ok: true, demo: true });
+  // one key per lead and stage: callback and details are separate deliveries
+  const key = `${lead.submissionId}:${lead.stage}`;
 
   if (delivered.has(key)) return NextResponse.json({ ok: true, duplicate: true });
   const pending = inFlight.get(key);

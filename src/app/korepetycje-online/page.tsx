@@ -8,8 +8,8 @@ const PATH = "/korepetycje-online";
 /** SEO page for "korepetycje online" (all subjects we teach: maths first, physics, chemistry, biology). */
 export const metadata: Metadata = pageMeta(
   PATH,
-  "Korepetycje online 1-na-1 – matematyka, fizyka, chemia, biologia | ZdajMatme.com",
-  "Korepetycje online 1-na-1 na Microsoft Teams: matematyka, fizyka, chemia i biologia – szkoła podstawowa, liceum, egzamin ósmoklasisty i matura. 110 zł za 60 minut.",
+  "Korepetycje online 1-na-1 – matematyka, fizyka, chemia, biologia | ZdajMatme",
+  "Korepetycje online 1:1 na Teams: matematyka, fizyka, chemia i biologia – szkoła podstawowa, liceum, egzamin ósmoklasisty i matura. 110 zł za 60 minut.",
 );
 
 const FAQ = [

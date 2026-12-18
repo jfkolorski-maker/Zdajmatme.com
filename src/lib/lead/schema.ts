@@ -1,10 +1,13 @@
 import { z } from "zod";
-import { HOUR_MAX, HOUR_MIN, QUIZ, isComplete, isHidden, isMinorStudent, type QuizAnswers } from "../../data/quiz.ts";
 
 /**
- * Normalises a phone number. Returns "+48XXXXXXXXX" for Polish numbers,
- * "+<digits>" for international ones, or null when invalid. (FLIPOR)
+ * Lead contract of the 2027 site (two steps, one submissionId):
+ *  1. "callback" – level + phone (the lead; minimum effort, C-08),
+ *  2. "details"  – optional answers that shorten the call and help match a tutor (brief §34).
+ * Shared by the browser (instant validation) and /api/leads (authoritative validation).
  */
+
+/** "+48XXXXXXXXX" for Polish numbers, "+<digits>" for international ones, null when invalid. */
 export function normalizePhone(input: string): string | null {
   const trimmed = input.trim();
   if (!/^[+\d\s()\-./]+$/.test(trimmed)) return null;
@@ -18,130 +21,72 @@ export function normalizePhone(input: string): string | null {
   return null;
 }
 
-const enumOf = (id: (typeof QUIZ)[number]["id"]) => {
-  const values = QUIZ.find((s) => s.id === id)!.options.map((o) => o.value) as [string, ...string[]];
-  return z.enum(values);
+export const LEVEL_IDS = ["sp", "e8", "lo", "mp", "mr", "other"] as const;
+export const GOAL_IDS = ["grades", "gaps", "exam", "confidence", "higher"] as const;
+export const FREQ_IDS = ["1", "2", "more"] as const;
+export const TIME_IDS = ["afternoon", "evening", "weekend"] as const;
+
+export const GOAL_LABEL: Record<(typeof GOAL_IDS)[number], string> = {
+  grades: "Bieżące oceny i sprawdziany",
+  gaps: "Nadrobienie zaległości",
+  exam: "Przygotowanie do egzaminu",
+  confidence: "Pewność siebie, mniej stresu",
+  higher: "Wyższy wynik (np. rozszerzenie)",
+};
+export const FREQ_LABEL: Record<(typeof FREQ_IDS)[number], string> = { "1": "1 lekcja w tygodniu", "2": "2 lekcje w tygodniu", more: "Więcej przed egzaminem" };
+export const TIME_LABEL: Record<(typeof TIME_IDS)[number], string> = { afternoon: "Popołudnia (pn–pt)", evening: "Wieczory po 18:00", weekend: "Weekend" };
+
+const phone = z
+  .string()
+  .trim()
+  .min(1, "Podaj numer telefonu.")
+  .refine((v) => normalizePhone(v) !== null, "Podaj poprawny numer, np. 730 170 804.");
+
+const common = {
+  submissionId: z.uuid(),
+  /** Honeypot – named unlike any real field so browsers never autofill it (B-20). */
+  hp_x7q: z.string().max(0).optional().default(""),
+  pageUrl: z.string().max(500).optional(),
+  placement: z.string().max(40).optional(),
+  attribution: z.record(z.string(), z.string().max(300)).optional(),
 };
 
-/** Every answer must be a real option and every question that applies must be answered. */
-export const answersSchema = z
+export const callbackSchema = z
   .object({
-    offer: enumOf("offer"),
-    subject: z
-      .string()
-      .optional()
-      .refine((v) => v === undefined || /^(physics|chemistry|biology|math)(,(physics|chemistry|biology|math)){0,3}$/.test(v) && new Set(v.split(",")).size === v.split(",").length, "Nieprawidłowy przedmiot."),
-    who: enumOf("who"),
-    stage: enumOf("stage").optional(),
-    level: enumOf("level").optional(),
-    need: enumOf("need").optional(),
+    stage: z.literal("callback"),
+    ...common,
+    level: z.enum(LEVEL_IDS, { error: "Wybierz, kogo dotyczy zgłoszenie." }),
+    phone,
+    role: z.enum(["parent", "student"]).default("parent"),
+    /** Student filling in: adult, or the number belongs to a parent/guardian. */
+    adultOrGuardian: z.boolean().optional().default(false),
   })
-  .refine((a) => isComplete(a as QuizAnswers) && Object.keys(a).every((k) => !isHidden(k as never, a as QuizAnswers)), "Niepełne odpowiedzi w quizie.");
+  .refine((v) => v.role !== "student" || v.adultOrGuardian, { path: ["adultOrGuardian"], message: "Potwierdź, aby kontynuować." });
 
-/** "YYYY-MM-DD" → true when it is a real date from yesterday (time zones) up to a year ahead. */
-export function isPlausibleFirstDate(v: string, now = new Date()): boolean {
-  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v);
-  if (!m) return false;
-  const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
-  if (d.getUTCDate() !== +m[3]) return false;
-  const day = 86_400_000;
-  const today = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
-  return d.getTime() >= today - day && d.getTime() <= today + 366 * day;
-}
+export const detailsSchema = z.object({
+  stage: z.literal("details"),
+  ...common,
+  phone,
+  level: z.enum(LEVEL_IDS),
+  goal: z.enum(GOAL_IDS).optional(),
+  frequency: z.enum(FREQ_IDS).optional(),
+  times: z.array(z.enum(TIME_IDS)).max(3).optional().default([]),
+  name: z.string().trim().max(60, "Imię jest za długie.").optional().default(""),
+  message: z.string().trim().max(1000, "Wiadomość może mieć maks. 1000 znaków.").optional().default(""),
+});
 
-const hour = z.number().int().min(HOUR_MIN).max(HOUR_MAX);
+export const leadSchema = z.discriminatedUnion("stage", [callbackSchema, detailsSchema]);
+export type CallbackLead = z.infer<typeof callbackSchema>;
+export type DetailsLead = z.infer<typeof detailsSchema>;
+export type Lead = z.infer<typeof leadSchema>;
+export type LeadStage = Lead["stage"];
 
-export const contactSchema = z.object({
-  name: z.string().trim().min(2, "Podaj imię (min. 2 znaki).").max(60, "Imię jest za długie."),
-  phone: z
-    .string()
-    .trim()
-    .min(1, "Podaj numer telefonu.")
-    .refine((v) => normalizePhone(v) !== null, "Podaj poprawny numer, np. 730 170 804."),
-  email: z
-    .string()
-    .trim()
-    .max(160)
-    .optional()
-    .default("")
-    .refine((v) => v === "" || z.email().safeParse(v).success, "Podaj poprawny adres e-mail lub zostaw puste."),
-  /** 1:1 lessons only: preferred date of the first lesson (YYYY-MM-DD) and an hour range. */
-  firstDate: z
-    .string()
-    .optional()
-    .default("")
-    .refine((v) => v === "" || isPlausibleFirstDate(v), "Wybierz datę od dziś do roku naprzód."),
-  hoursFrom: hour.optional(),
-  hoursTo: hour.optional(),
-  message: z.string().trim().max(1500, "Wiadomość może mieć maks. 1500 znaków.").optional().default(""),
-  /** Student filling in for themselves: adult, or the contact data belongs to a parent/guardian. */
-  adultOrGuardian: z.boolean().optional().default(false),
-  consent: z.literal(true, { error: "Zgoda jest wymagana, abyśmy mogli się skontaktować." }),
-  marketing: z.boolean().optional().default(false),
-}).refine((c) => c.hoursFrom === undefined || c.hoursTo === undefined || c.hoursFrom < c.hoursTo, { path: ["hoursTo"], message: "Godzina „do” musi być późniejsza niż „od”." });
-
-export const leadRequestSchema = z
-  .object({
-    submissionId: z.uuid(),
-    contact: contactSchema,
-    answers: answersSchema,
-    /** Honeypot – real users never fill this. */
-    company: z.string().max(0).optional().default(""),
-    pageUrl: z.string().max(500).optional(),
-    /** Ad click ids and UTM tags captured on landing. */
-    attribution: z.record(z.string(), z.string().max(300)).optional(),
-  })
-  .refine((l) => l.answers.who !== "self" || l.contact.adultOrGuardian === true, {
-    path: ["contact", "adultOrGuardian"],
-    message: "Potwierdź, że masz 18 lat albo dane podaje rodzic lub opiekun.",
-  });
-
-/**
- * Early capture (FLIPOR): the finished quiz with a phone, before the full form.
- * Same submissionId as the final lead, so the CRM updates one row.
- */
-export const partialLeadSchema = z.object({
-  /** phone / quiz: early capture inside the quiz; callback: the short "oddzwońcie do mnie" form (phone only). */
-  stage: z.enum(["phone", "quiz", "callback"]),
-  submissionId: z.uuid(),
-  phone: z
-    .string()
-    .trim()
-    .refine((v) => normalizePhone(v) !== null, "Podaj poprawny numer, np. 730 170 804."),
-  answers: z.record(z.string(), z.string().max(40)).optional().default({}),
-  company: z.string().max(0).optional().default(""),
-  pageUrl: z.string().max(500).optional(),
-  attribution: z.record(z.string(), z.string().max(300)).optional(),
-  /** Required for the callback form (its own consent checkbox). */
-  consent: z.boolean().optional(),
-}).refine((p) => p.stage !== "callback" || p.consent === true, { path: ["consent"], message: "Zgoda jest wymagana, abyśmy mogli się skontaktować." });
-
-export type PartialLeadRequest = z.infer<typeof partialLeadSchema>;
-/** "chat" = a lead collected by the AI assistant Aleksandra (src/app/api/assistant). */
-export type LeadStage = PartialLeadRequest["stage"] | "complete" | "chat";
-
-/** Extra context sent with a chat lead (stage "chat"). */
-export interface ChatLeadExtra {
-  summary: string;
-  transcript: string;
-}
-
-export type ContactInput = z.input<typeof contactSchema>;
-export type LeadRequest = z.infer<typeof leadRequestSchema>;
-export type FieldErrors = Partial<Record<keyof ContactInput, string>>;
-
-/** Client-side check; `answers` decide whether the adult/guardian statement is required. */
-export function validateContact(values: ContactInput, answers: QuizAnswers = {}): FieldErrors {
-  const result = contactSchema.safeParse(values);
-  const errors: FieldErrors = {};
-  if (!result.success) {
-    for (const issue of result.error.issues) {
-      const key = issue.path[0] as keyof ContactInput;
-      if (!errors[key]) errors[key] = issue.message;
-    }
-  }
-  if (answers.who === "self" && !values.adultOrGuardian) errors.adultOrGuardian = "Potwierdź, aby kontynuować.";
+/** Browser-side check of step 1 – the same rules as the server. */
+export function validateCallback(v: { level?: string; phone: string; role: string; adultOrGuardian: boolean }) {
+  const errors: Partial<Record<"level" | "phone" | "adultOrGuardian", string>> = {};
+  if (!v.level || !(LEVEL_IDS as readonly string[]).includes(v.level)) errors.level = "Wybierz, kogo dotyczy zgłoszenie.";
+  if (!v.phone.trim()) errors.phone = "Podaj numer telefonu.";
+  else if (!normalizePhone(v.phone)) errors.phone = "Podaj poprawny numer, np. 730 170 804.";
+  if (v.role === "student" && !v.adultOrGuardian) errors.adultOrGuardian = "Potwierdź, aby kontynuować.";
   return errors;
 }
-
-export { isMinorStudent };

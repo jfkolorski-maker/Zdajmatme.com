@@ -1,49 +1,42 @@
-import type { Metadata } from "next";
 import Link from "next/link";
-import { Tracking } from "@/components/ads/Tracking";
-import { Footer } from "@/components/layout/Footer";
-import { Header } from "@/components/layout/Header";
-import { StickyCall } from "@/components/layout/StickyCall";
-import { Providers } from "@/components/Providers";
-import { FinalCta } from "@/components/sections/FinalCta";
+import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
+import { PageShell } from "@/components/layout/PageShell";
+import { ExamDates, LeadSection } from "@/components/sections/Sections";
 import { GUIDES } from "@/data/poradnik";
-import { breadcrumbLd, jsonLdScript, pageMeta } from "@/lib/seo";
+import { breadcrumbLd, pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = pageMeta(
+export const metadata = pageMeta(
   "/poradnik",
-  "Poradnik – matura i egzamin ósmoklasisty z matematyki | ZdajMatme.com",
+  "Poradnik – matura i egzamin ósmoklasisty z matematyki | ZdajMatme",
   "Terminy, zasady i plany nauki do matury i egzaminu ósmoklasisty z matematyki. Praktyczne porady dla uczniów i rodziców.",
 );
 
 export default function PoradnikPage() {
   return (
-    <Providers>
-      <Tracking />
-      <Header />
-      <main className="bg-night text-white">
-        <section className="shell pb-14 pt-[100px] md:pt-[150px]">
-          <div className="mx-auto max-w-3xl">
-            <p className="text-[0.72rem] font-semibold uppercase tracking-[0.3em] text-accent">Poradnik</p>
-            <h1 className="t-h2 mt-3">Matematyka przed egzaminem – poradnik</h1>
-            <p className="t-lead mt-4 text-white/80">Terminy, zasady i plany nauki do matury i egzaminu ósmoklasisty z matematyki.</p>
-            <ul className="mt-8 grid gap-3">
-              {GUIDES.map((g) => (
-                <li key={g.slug}>
-                  <Link href={`/poradnik/${g.slug}`} className="block rounded-[22px] border border-white/10 bg-surface p-5 transition-colors hover:border-accent">
-                    <span className="text-[0.72rem] font-semibold uppercase tracking-[0.2em] text-accent">{g.kicker}</span>
-                    <span className="mt-1 block text-[1.15rem] font-bold leading-snug">{g.title}</span>
-                    <span className="mt-2 block text-white/70">{g.description}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-        <FinalCta />
-      </main>
-      <Footer />
-      <StickyCall />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript([breadcrumbLd("/poradnik", "Poradnik")]) }} />
-    </Providers>
+    <PageShell ld={[breadcrumbLd("/poradnik", "Poradnik")]}>
+      <Breadcrumbs items={[{ name: "Poradnik" }]} />
+      <section className="sec sec--cream" style={{ paddingTop: 24 }}>
+        <div className="shell" style={{ display: "grid", gap: 18, maxWidth: 860 }}>
+          <span className="kicker">Poradnik 2027</span>
+          <h1 className="h1">
+            Matematyka <span className="mark">przed egzaminem</span>
+          </h1>
+          <p className="lead">Terminy, zasady i plany nauki do matury i egzaminu ósmoklasisty z matematyki.</p>
+          <ul role="list" style={{ display: "grid", gap: 14, marginTop: 8 }}>
+            {GUIDES.map((g) => (
+              <li key={g.slug}>
+                <Link href={`/poradnik/${g.slug}`} className="card guide-card">
+                  <span className="kicker">{g.kicker}</span>
+                  <b className="h3">{g.title}</b>
+                  <span className="muted">{g.description}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+      <ExamDates />
+      <LeadSection placement="poradnik" />
+    </PageShell>
   );
 }

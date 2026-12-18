@@ -4,7 +4,7 @@ import { CookieSettingsButton } from "@/components/ads/CookieSettingsButton";
 import { CompanyCard, H, LegalShell, SITE_HOST, Table } from "@/components/legal/LegalShell";
 import { BRAND, LEGAL } from "@/config/brand";
 
-export const metadata: Metadata = pageMeta("/polityka-prywatnosci", "Polityka prywatności i cookies | ZdajMatme.com", "Kto administruje danymi w serwisie ZdajMatme.com, w jakim celu je przetwarzamy, jakie masz prawa i jak działają pliki cookies.");
+export const metadata: Metadata = pageMeta("/polityka-prywatnosci", "Polityka prywatności i cookies | ZdajMatme", "Kto administruje danymi w serwisie ZdajMatme.com, w jakim celu je przetwarzamy, jakie masz prawa i jak działają pliki cookies.");
 
 const mail = <a href={`mailto:${BRAND.email}`}>{BRAND.email}</a>;
 
@@ -28,17 +28,10 @@ export default function PrivacyPage() {
       <H n={2}>Jakie dane przetwarzamy, w jakim celu i na jakiej podstawie</H>
       <ul>
         <li>
-          <strong>Zgłoszenie na pierwszą lekcję lub kurs (quiz i formularz)</strong> – imię, numer telefonu, opcjonalnie e-mail, preferowany termin i godziny
-          kontaktu, treść wiadomości oraz odpowiedzi z quizu (rodzaj zajęć, klasa lub etap nauki, poziom, cel). Cel: kontakt zwrotny, dobór zajęć i
-          przygotowanie oferty. Podstawa: działania na Twoje żądanie przed zawarciem umowy (art. 6 ust. 1 lit. b RODO).
-        </li>
-        <li id="asystent">
-          <strong>Czat z asystentką AI Aleksandrą</strong> – treść rozmowy i dane, które w niej podasz (np. imię, numer telefonu, klasa ucznia). Odpowiedzi
-          generuje automatycznie model sztucznej inteligencji – rozmawiasz z programem, nie z człowiekiem. Gdy podasz numer, zapisujemy go razem z
-          podsumowaniem i zapisem rozmowy jako zgłoszenie, żeby oddzwonić. Cel: odpowiedzi na pytania o zajęcia i kontakt zwrotny. Podstawa: działania na
-          Twoje żądanie przed zawarciem umowy (art. 6 ust. 1 lit. b RODO), a w zakresie samej rozmowy – nasz prawnie uzasadniony interes, czyli obsługa
-          zapytań (art. 6 ust. 1 lit. f RODO). Asystentka nie podejmuje decyzji wywołujących skutki prawne. Uczniów poniżej 16 lat prosimy, by numer podał rodzic
-          lub opiekun. Rozmowa jest przechowywana tylko w Twojej przeglądarce do zamknięcia karty, a zapisane zgłoszenie – tak jak inne zgłoszenia (punkt 7).
+          <strong>Prośba o kontakt (formularz „Oddzwońcie do mnie”)</strong> – numer telefonu, etap nauki ucznia, informacja, czy wypełnia rodzic
+          czy uczeń (uczeń potwierdza, że jest pełnoletni lub ma zgodę rodzica), a opcjonalnie: imię, cel nauki, liczba lekcji w tygodniu, dogodne pory i
+          treść wiadomości. Cel: kontakt zwrotny, dobór korepetytora i terminu oraz przygotowanie oferty. Podstawa: działania na Twoje żądanie przed zawarciem
+          umowy (art. 6 ust. 1 lit. b RODO).
         </li>
         <li>
           <strong>Kontakt telefoniczny i e-mailowy</strong> – dane, które podasz, dzwoniąc lub pisząc do nas. Cel: odpowiedź na wiadomość. Podstawa: nasz
@@ -71,7 +64,7 @@ export default function PrivacyPage() {
       <H n={3}>Dane uczniów niepełnoletnich</H>
       <p>
         Jeżeli uczeń jest niepełnoletni, zgłoszenie wysyła i umowę zawiera rodzic lub opiekun prawny. Prosimy, aby osoby poniżej 16 lat nie wysyłały
-        formularza samodzielnie. Odpowiedzi z quizu nie są przekazywane do narzędzi analitycznych ani reklamowych.
+        formularza samodzielnie. Odpowiedzi z formularza nie są przekazywane do narzędzi analitycznych ani reklamowych.
       </p>
 
       <H n={4}>Czy musisz podać dane</H>
@@ -85,7 +78,6 @@ export default function PrivacyPage() {
       <ul>
         <li>hosting serwisu – Vercel Inc.,</li>
         <li>poczta e-mail i ewidencja zgłoszeń – Google (Gmail, Arkusze Google),</li>
-        <li>czat z asystentką AI – Anthropic (dostawca modelu językowego Claude), który przetwarza treść rozmowy, by wygenerować odpowiedź,</li>
         <li>zajęcia online – Microsoft (Microsoft Teams),</li>
         <li>biuro rachunkowe, które prowadzi naszą księgowość,</li>
         <li>Google Ireland Ltd. (Google Tag Manager, Google Analytics, Google Ads) – bez zgody wyłącznie anonimowe sygnały bez plików cookies, po zgodzie także dane z plików cookies,</li>
@@ -130,7 +122,7 @@ export default function PrivacyPage() {
         head={["Rodzaj", "Do czego służy", "Narzędzie / nazwa", "Jak długo"]}
         rows={[
           [<strong key="n">Niezbędne</strong>, "Zapamiętanie Twojego wyboru w banerze cookies", "ZdajMatme – zdajmatme.consent (localStorage)", "do zmiany wyboru lub wyczyszczenia przeglądarki"],
-          ["", "Postęp quizu i źródło wejścia (kampania) w bieżącej wizycie", "ZdajMatme – sessionStorage", "do zamknięcia karty"],
+          ["", "Źródło wejścia (kampania) w bieżącej wizycie", "ZdajMatme – sessionStorage", "do zamknięcia karty"],
           [<strong key="a">Analityczne</strong>, "Statystyki odwiedzin: ile osób odwiedza stronę i które podstrony", "Google Analytics – _ga, _ga_*", "do 2 lat"],
           [<strong key="m">Marketingowe</strong>, "Pomiar konwersji i dopasowanie reklam Google", "Google Ads – _gcl_au i podobne", "do 90 dni"],
           ["", "Pomiar konwersji i dopasowanie reklam na Facebooku i Instagramie", "Meta Pixel – _fbp, _fbc", "do 90 dni"],
@@ -138,7 +130,7 @@ export default function PrivacyPage() {
         ]}
       />
       <p className="mt-4">
-        Zgodę możesz w każdej chwili zmienić lub wycofać: <CookieSettingsButton className="cursor-pointer font-semibold text-ink underline decoration-accent decoration-2 underline-offset-2" />{" "}
+        Zgodę możesz w każdej chwili zmienić lub wycofać: <CookieSettingsButton className="link-btn link" />{" "}
         (link jest też w stopce każdej strony). Po wycofaniu zgody usuwamy pliki cookies Google i Meta zapisane w domenie serwisu. Cookies możesz też usunąć
         lub zablokować w ustawieniach przeglądarki – zablokowanie niezbędnych może utrudnić korzystanie ze strony.
       </p>
