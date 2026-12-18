@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { BRAND } from "@/config/brand";
+import { BRAND, PRICES } from "@/config/brand";
 import { LEVELS, NAV } from "@/data/site";
 import { CtaLink } from "@/components/ui/CtaLink";
 import { Icon } from "@/components/ui/Icon";
@@ -23,6 +23,8 @@ export function Logo() {
 /** Sticky header: logo, menu, phone, one CTA. Mobile: full-screen sheet (Escape, closes on choice, locks scroll – M-08). */
 export function Header() {
   const [open, setOpen] = useState(false);
+  const [dd, setDd] = useState(false);
+  const ddRef = useRef<HTMLDivElement>(null);
   const [scrolled, setScrolled] = useState(false);
   const path = usePathname();
   const burger = useRef<HTMLButtonElement>(null);
@@ -47,6 +49,21 @@ export function Header() {
     return () => window.removeEventListener("keydown", esc);
   }, [open]);
 
+  // Desktop „Dla kogo”: closes on a choice, Escape and a click outside.
+  useEffect(() => {
+    if (!dd) return;
+    const out = (e: MouseEvent) => {
+      if (!ddRef.current?.contains(e.target as Node)) setDd(false);
+    };
+    const esc = (e: KeyboardEvent) => e.key === "Escape" && setDd(false);
+    document.addEventListener("mousedown", out);
+    window.addEventListener("keydown", esc);
+    return () => {
+      document.removeEventListener("mousedown", out);
+      window.removeEventListener("keydown", esc);
+    };
+  }, [dd]);
+
   const close = () => setOpen(false);
 
   return (
@@ -54,6 +71,19 @@ export function Header() {
       <div className="shell hdr__in">
         <Logo />
         <nav className="nav" aria-label="Główne">
+          <div className="nav__dd" ref={ddRef}>
+            <button type="button" className="nav__ddbtn" aria-expanded={dd} aria-controls="nav-levels" onClick={() => setDd((v) => !v)}>
+              Dla kogo <Icon name="chev" />
+            </button>
+            <div id="nav-levels" className="nav__ddlist" hidden={!dd}>
+              {LEVELS.filter((l) => l.id !== "other").map((l) => (
+                <Link key={l.id} href={l.href} aria-current={path === l.href ? "page" : undefined} onClick={() => setDd(false)}>
+                  {l.short}
+                  <small>{l.id === "lo" ? `${PRICES.basic} / ${PRICES.extended} zł` : `${l.price} zł`}</small>
+                </Link>
+              ))}
+            </div>
+          </div>
           {NAV.map((n) => (
             <Link key={n.href} href={n.href} aria-current={path === n.href ? "page" : undefined}>
               {n.label}
@@ -89,7 +119,7 @@ export function Header() {
           {LEVELS.filter((l) => l.id !== "other").map((l) => (
             <Link key={l.id} href={l.href} onClick={close}>
               {l.short}
-              <small>{l.price} zł / 60 min</small>
+              <small>{l.id === "lo" ? `${PRICES.basic} / ${PRICES.extended} zł` : `${l.price} zł`} / 60 min</small>
             </Link>
           ))}
         </div>

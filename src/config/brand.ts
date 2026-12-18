@@ -19,7 +19,7 @@ export const BRAND = {
   seo: {
     title: "Korepetycje z matematyki online 1:1 – od klasy 4 do matury | ZdajMatme",
     description:
-      "Korepetycje z matematyki online 1:1: klasy 4–8, egzamin ósmoklasisty, liceum i matura. 110 zł za 60 min, rozszerzenie 125 zł. Start: bezpłatna rozmowa 15 min.",
+      "Korepetycje z matematyki online 1:1: klasy 4–8, egzamin ósmoklasisty, liceum, technikum i matura. 110 zł za 60 min, rozszerzenie 125 zł. Start: bezpłatna rozmowa 15 min.",
   },
 } as const;
 

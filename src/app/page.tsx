@@ -33,7 +33,7 @@ export default function HomePage() {
       <Hero
         kicker="Korepetycje z matematyki online · 1:1"
         h1={["Matematyka 1:1 online, ", "w tempie Twojego dziecka", ""]}
-        lead={`Lekcje 1:1 na Microsoft Teams, od klasy 4 do matury rozszerzonej. Zaczynamy od bezpłatnej, 15-minutowej rozmowy. Potem ${PRICES.basic} zł za 60 minut, rozszerzenie ${PRICES.extended} zł.`}
+        lead={`Lekcje 1:1 na Microsoft Teams: szkoła podstawowa, liceum i technikum na bieżąco w ciągu roku, egzamin ósmoklasisty i matura. Zaczynamy od bezpłatnej, 15-minutowej rozmowy. Potem ${PRICES.basic} zł za 60 minut, rozszerzenie ${PRICES.extended} zł.`}
         placement="home"
       />
       <Facts />

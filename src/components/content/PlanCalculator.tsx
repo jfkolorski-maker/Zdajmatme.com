@@ -9,7 +9,7 @@ type Goal = "current" | ExamId;
 /** Polish plural: 4 lekcje, 8 lekcji. */
 const lessonWord = (n: number) => (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? "lekcje" : n === 1 ? "lekcja" : "lekcji");
 const GOALS: { id: Goal; label: string }[] = [
-  { id: "current", label: "Bieżąca nauka" },
+  { id: "current", label: "Szkoła, liceum, technikum" },
   { id: "e8", label: "Egzamin 8-klasisty" },
   { id: "maturaBasic", label: "Matura podstawowa" },
   { id: "maturaExtended", label: "Matura rozszerzona" },
@@ -85,6 +85,7 @@ export function PlanCalculator({ initialGoal = "current", placement }: { initial
               Rozszerzony · {PRICES.extended} zł
             </button>
           </div>
+          <p className="calc__hint">Nauka na bieżąco w ciągu roku. Rozszerzony = liceum lub technikum z rozszerzoną matematyką.</p>
         </div>
       ) : null}
       <div className="calc__sum" aria-live="polite">

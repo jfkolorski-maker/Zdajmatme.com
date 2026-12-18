@@ -35,7 +35,7 @@ export const LANDINGS: Record<string, Landing> = {
     path: "/korepetycje-indywidualne",
     crumb: "Korepetycje z matematyki online",
     metaTitle: "Korepetycje z matematyki online 1:1 – od 110 zł za 60 min | ZdajMatme",
-    metaDescription: `Korepetycje z matematyki online 1:1 na Teams: klasy 4–8, liceum, E8 i matura. ${P.basic} zł za 60 min, rozszerzenie ${P.extended} zł. Bezpłatna rozmowa 15 min.`,
+    metaDescription: `Korepetycje z matematyki online 1:1 na Teams: klasy 4–8, liceum, technikum, E8 i matura. ${P.basic} zł za 60 min, rozszerzenie ${P.extended} zł. Bezpłatna rozmowa 15 min.`,
     kicker: "Korepetycje z matematyki online · 1:1",
     h1: ["Korepetycje z matematyki ", "online, 1:1", " na Microsoft Teams"],
     lead: "Od klasy 4 do matury rozszerzonej. Najpierw 15 minut bezpłatnej rozmowy, potem korepetytor dobrany do ucznia i stały rytm lekcji.",
