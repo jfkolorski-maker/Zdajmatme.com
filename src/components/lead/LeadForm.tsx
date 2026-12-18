@@ -6,6 +6,7 @@ import { BRAND } from "@/config/brand";
 import { LEVELS, type LevelId } from "@/data/site";
 import { readAttribution } from "@/lib/ads/attribution";
 import { track } from "@/lib/ads/track";
+import { readConsent } from "@/lib/consent";
 import { FREQ_IDS, FREQ_LABEL, GOAL_IDS, GOAL_LABEL, TIME_IDS, TIME_LABEL, validateCallback } from "@/lib/lead/schema";
 import { Icon } from "@/components/ui/Icon";
 import { PhoneLink } from "@/components/ui/PhoneLink";
@@ -76,7 +77,7 @@ export function LeadForm({ defaultLevel, placement }: { defaultLevel?: LevelId; 
     hp_x7q: hp,
     pageUrl: window.location.pathname + window.location.search,
     placement,
-    attribution: readAttribution() as Record<string, string> | undefined,
+    attribution: withConsent(readAttribution() as Record<string, string> | null),
   });
 
   async function submitCallback(e: React.FormEvent) {
@@ -293,4 +294,13 @@ function Chips({ legend, name, options, value, onChange }: { legend: string; nam
       </div>
     </fieldset>
   );
+}
+
+/**
+ * The cookie choice travels with the lead: Google requires consent for ad user data before a click id may be
+ * uploaded as an offline conversion, so the sheet must know which leads may be imported (ad_consent = granted).
+ */
+function withConsent(attr: Record<string, string> | null): Record<string, string> {
+  const c = readConsent();
+  return { ...(attr ?? {}), ad_consent: c?.marketing ? "granted" : "denied" };
 }

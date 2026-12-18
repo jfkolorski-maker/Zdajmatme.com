@@ -1,0 +1,61 @@
+Keyword,Match type,Kategoria,Uzasadnienie (intencja),Poziom (lista konta / kampanie)
+praca,Phrase,Praca / rekrutacja,"szukający pracy korepetytora, nie klienci",konto
+oferty pracy,Phrase,Praca / rekrutacja,jw.,konto
+zatrudnię,Phrase,Praca / rekrutacja,jw.,konto
+rekrutacja,Phrase,Praca / rekrutacja,jw.,konto
+zostać korepetytorem,Phrase,Praca / rekrutacja,jw.,konto
+dam korepetycje,Phrase,Praca / rekrutacja,ogłoszenia korepetytorów,konto
+udzielę korepetycji,Phrase,Praca / rekrutacja,jw.,konto
+szukam uczniów,Phrase,Praca / rekrutacja,jw.,konto
+ile zarabia,Phrase,Praca / rekrutacja,wynagrodzenia,konto
+zarobki,Phrase,Praca / rekrutacja,wynagrodzenia,konto
+wynagrodzenie nauczyciela,Phrase,Praca / rekrutacja,wynagrodzenia nauczycieli,konto
+stawka korepetytora,Phrase,Praca / rekrutacja,pytanie korepetytora o stawki (UWAGA: „ile kosztują korepetycje” NIE wykluczać – to rodzice),konto
+za darmo,Phrase,Darmowe,"szuka bezpłatnej pomocy, oferta płatna",konto
+darmowe,Broad,Darmowe,jw.,konto
+darmowa,Broad,Darmowe,jw.,konto
+free,Broad,Darmowe,jw.,konto
+pdf,Broad,Materiały,pliki do pobrania,konto
+chomikuj,Broad,Materiały,pliki,konto
+odpowiedzi,Broad,Materiały,klucze odpowiedzi do arkuszy,konto
+rozwiązania,Broad,Materiały,rozwiązania zadań (UWAGA: sprawdzić czy nie blokuje „rozwiązywanie zadań z korepetytorem”),konto
+klucz odpowiedzi,Phrase,Materiały,jw.,konto
+zasady oceniania,Phrase,Materiały,dokumenty CKE,konto
+arkusz,Broad,Materiały,tylko w kampaniach korepetycji; w SEO pożądane,kampanie non-brand
+arkusze,Broad,Materiały,jw.,kampanie non-brand
+zadania,Broad,Materiały,"„zadania” = szukanie zadań, nie korepetytora (sprawdzać w raporcie haseł)",kampanie non-brand
+ściąga,Broad,Materiały,jw.,konto
+podręcznik,Broad,Materiały,jw.,konto
+zeszyt ćwiczeń,Phrase,Materiały,jw.,konto
+karta wzorów,Phrase,Materiały,jw.,konto
+photomath,Broad,Aplikacje / AI,narzędzie do rozwiązywania,konto
+chatgpt,Broad,Aplikacje / AI,jw.,konto
+kalkulator,Broad,Aplikacje / AI,jw.,konto
+youtube,Broad,Wideo,darmowe nagrania,konto
+kiedy,Broad,Informacyjne o egzaminie,"termin egzaminu – w SEO pożądane, w Ads nie",kampanie non-brand
+termin,Broad,Informacyjne o egzaminie,jw.,kampanie non-brand
+wyniki,Broad,Informacyjne o egzaminie,jw. (UWAGA: w styczniu NIE wykluczać „po próbnej”; zostaje tylko jako ścisłe hasło testowe),kampanie non-brand
+ile trwa,Phrase,Informacyjne o egzaminie,jw.,kampanie non-brand
+progi,Broad,Informacyjne o egzaminie,jw.,kampanie non-brand
+przedszkole,Broad,Poza ofertą,oferta od klasy 4,konto
+klasa 1,Phrase,Poza ofertą,klasy 1–3 SP (UWAGA: dodać razem z wyjątkiem: „1 klasa liceum” nie wykluczać – lepiej ścisłe [korepetycje matematyka klasa 1]),kampanie SP
+klasa 2,Phrase,Poza ofertą,jw.,kampanie SP
+klasa 3,Phrase,Poza ofertą,jw.,kampanie SP
+analiza matematyczna,Phrase,Poza ofertą,matematyka akademicka (do decyzji: strona wspomina „studia” w „Inna sytuacja”),konto
+algebra liniowa,Phrase,Poza ofertą,jw.,konto
+angielski,Broad,Poza ofertą,"inny przedmiot (fizyki, chemii i biologii NIE wykluczamy – decyzja Juliusza 16.12)",konto
+informatyka,Broad,Poza ofertą,jw.,konto
+programowanie,Broad,Poza ofertą,konkurent giganciprogramowania.edu.pl w aukcjach – inna usługa,konto
+olx,Broad,Kanały,szuka ogłoszeń,konto
+ogłoszenia,Broad,Kanały,jw.,konto
+w domu ucznia,Phrase,Lokalność,oferta tylko online,konto
+z dojazdem,Phrase,Lokalność,jw.,konto
+pirazydrzwi,Exact,Z raportu haseł konta,"niepowiązane (konto 15–17.12, 1 klik.)",konto
+math by pan fran,Exact,Z raportu haseł konta,"marka obca/kanał YouTube (konto 15–17.12, 1 klik.)",konto
+sigma i pi,Phrase,Z raportu haseł konta,nazwa konkurencyjnego centrum (konto 15–17.12),konto
+matemaks,Broad,Darmowe serwisy,darmowy serwis z zadaniami,konto
+pistacja,Broad,Darmowe serwisy,jw.,konto
+librus,Broad,Darmowe serwisy,dziennik elektroniczny,konto
+dla studentów,—,DO DECYZJI – nie dodawać automatycznie,"strona ma „Inna sytuacja (np. studia, poprawka)” – wykluczyć tylko jeśli studia nie są w ofercie",—
+"nazwy miast (np. nowy sącz, zduńska wola, słupsk)",—,DO DECYZJI – nie dodawać automatycznie,"w raporcie haseł ~15 miejscowości; oferta online pasuje, ale rodzic z miejscowości może szukać dojazdu. Nie wykluczać; obserwować konwersję segmentu „miasto” po 2 tygodniach",—
+"fizyka, chemia, biologia",—,DO DECYZJI – nie dodawać automatycznie,NIE wykluczać (decyzja 16.12). Oddzielna grupa po potwierdzeniu dostępności korepetytorów,—

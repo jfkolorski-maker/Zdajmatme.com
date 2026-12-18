@@ -3,7 +3,8 @@ import { PageShell } from "@/components/layout/PageShell";
 import { PhoneLink } from "@/components/ui/PhoneLink";
 import { LEVELS } from "@/data/site";
 
-export const metadata = { title: "Nie ma takiej strony | ZdajMatme", robots: { index: false } };
+// No canonical: a 404 must not point Google at the home page (the layout's default canonical is "/").
+export const metadata = { title: "Nie ma takiej strony | ZdajMatme", robots: { index: false }, alternates: { canonical: null } };
 
 /** 404: never a dead end – levels, home, phone. Old addresses from ads or bookmarks land here. */
 export default function NotFound() {
