@@ -130,7 +130,7 @@ export function Facts() {
 const LEVEL_TEXT: Record<LevelId, string> = {
   sp: "Ułamki, procenty, równania. Bieżący materiał i luki.",
   e8: "Plan powtórek do 11 maja i zadania w stylu CKE.",
-  lo: "Funkcje, trygonometria, ciągi. Podstawa i rozszerzenie.",
+  lo: "Na bieżąco w ciągu roku: sprawdziany, kartkówki, funkcje, trygonometria. Podstawa i rozszerzenie.",
   mp: "Plan do 5 maja, arkusze CKE i luki z kilku lat.",
   mr: "Dowody, parametry, optymalizacja. Punkty na studia.",
   other: "Studia, poprawka, powrót do matematyki po przerwie.",
@@ -146,7 +146,7 @@ export function LevelGrid() {
             <Link key={l.id} href={l.href} className="card lvl rv">
               <span className="lvl__top">
                 <span className="h3">{l.short}</span>
-                <span className="lvl__price">{l.price} zł</span>
+                <span className="lvl__price">{l.id === "lo" ? `${PRICES.basic} / ${PRICES.extended} zł` : `${l.price} zł`}</span>
               </span>
               <p>{LEVEL_TEXT[l.id]}</p>
               <span className="lvl__go">

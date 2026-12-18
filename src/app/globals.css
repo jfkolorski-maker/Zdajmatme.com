@@ -421,6 +421,8 @@ textarea {
   inset: 0;
   z-index: 60;
   background: var(--cream);
+  /* Menu leży w zielonym .hdr (color: #fff) – bez tego linki były białe na kremowym tle. */
+  color: var(--green);
   display: flex;
   flex-direction: column;
   padding: 0 20px 24px;
@@ -485,6 +487,70 @@ textarea {
     padding: 0 18px;
     font-size: 0.95rem;
   }
+}
+
+/* Menu „Dla kogo” na desktopie (uwaga Juliusza 18.12: liceum i technikum mają być widoczne). */
+.nav__dd {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.nav__ddbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: 0;
+  color: #fff;
+  font: inherit;
+  font-weight: 620;
+  font-size: 0.96rem;
+  padding: 8px 4px;
+  cursor: pointer;
+}
+.nav__ddbtn svg {
+  width: 14px;
+  height: 14px;
+  transition: transform 0.15s;
+}
+.nav__ddbtn[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+.nav__ddlist {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: -14px;
+  min-width: 300px;
+  background: #fff;
+  border: 1.5px solid var(--tile-line);
+  border-top: 4px solid var(--orange);
+  border-radius: 16px;
+  box-shadow: 0 18px 40px -18px rgba(15, 36, 32, 0.45);
+  padding: 8px;
+  display: grid;
+}
+.nav__ddlist[hidden] {
+  display: none;
+}
+.hdr__in .nav .nav__ddlist a {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  color: var(--green);
+  padding: 10px 12px;
+  border-radius: 10px;
+  text-decoration: none;
+}
+.hdr__in .nav .nav__ddlist a:hover,
+.hdr__in .nav .nav__ddlist a[aria-current="page"] {
+  background: var(--cream, #fbf7f1);
+  text-decoration: none;
+}
+.nav__ddlist small {
+  color: var(--muted);
+  font-weight: 600;
+  white-space: nowrap;
 }
 
 /* ───────── demo banner ───────── */
@@ -1080,6 +1146,12 @@ textarea {
   line-height: 1.35;
   display: block;
   margin-top: 4px;
+}
+.calc__hint {
+  margin-top: 8px;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.84rem;
+  line-height: 1.45;
 }
 .calc__fine {
   color: rgba(255, 255, 255, 0.66);

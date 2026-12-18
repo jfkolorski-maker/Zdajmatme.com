@@ -10,7 +10,7 @@ export type LevelId = "sp" | "e8" | "lo" | "mp" | "mr" | "other";
 export const LEVELS: { id: LevelId; label: string; short: string; price: number; href: string; exam?: ExamId }[] = [
   { id: "sp", label: "Szkoła podstawowa, klasy 4–8", short: "Klasy 4–8", price: PRICES.basic, href: "/korepetycje-matematyka-szkola-podstawowa" },
   { id: "e8", label: "Egzamin ósmoklasisty 2027", short: "Egzamin 8-klasisty", price: PRICES.basic, href: "/korepetycje-matematyka-egzamin-osmoklasisty", exam: "e8" },
-  { id: "lo", label: "Liceum lub technikum, bieżący materiał", short: "Liceum / technikum", price: PRICES.basic, href: "/korepetycje-matematyka-liceum" },
+  { id: "lo", label: "Liceum lub technikum, bieżący materiał", short: "Liceum i technikum", price: PRICES.basic, href: "/korepetycje-matematyka-liceum" },
   { id: "mp", label: "Matura podstawowa 2027", short: "Matura podstawowa", price: PRICES.basic, href: "/korepetycje-matematyka-matura", exam: "maturaBasic" },
   { id: "mr", label: "Matura rozszerzona 2027", short: "Matura rozszerzona", price: PRICES.extended, href: "/korepetycje-matematyka-matura-rozszerzona", exam: "maturaExtended" },
   { id: "other", label: "Inna sytuacja (np. studia, poprawka)", short: "Inna sytuacja", price: PRICES.basic, href: "/korepetycje-indywidualne" },
