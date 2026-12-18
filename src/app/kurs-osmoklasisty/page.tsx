@@ -1,49 +1,28 @@
-import type { Metadata } from "next";
+import { CoursePage } from "@/components/page/CoursePage";
+import { E8_TOPICS } from "@/data/courses";
 import { pageMeta } from "@/lib/seo";
-import { Tracking } from "@/components/ads/Tracking";
-import { E8Enrol, E8Hero, E8Info, E8Pricing, E8Schedule } from "@/components/kurs8/E8Sections";
-import { Footer } from "@/components/layout/Footer";
-import { Header } from "@/components/layout/Header";
-import { StickyCall } from "@/components/layout/StickyCall";
-import { Providers } from "@/components/Providers";
-import { FinalCta } from "@/components/sections/FinalCta";
-import { QuizSection } from "@/components/sections/QuizSection";
-import { VideoLesson } from "@/components/sections/VideoLesson";
-import { BRAND } from "@/config/brand";
 
-export const metadata: Metadata = pageMeta("/kurs-osmoklasisty", "Kurs do egzaminu ósmoklasisty z matematyki online | ZdajMatme.com", "Kurs online do egzaminu ósmoklasisty z matematyki: zajęcia w poniedziałki o 18:00, nagrania, notatki i zadania domowe zgodne z wymaganiami CKE. 45 zł za lekcję.");
+const PATH = "/kurs-osmoklasisty";
+export const metadata = pageMeta(PATH, "Kurs do egzaminu ósmoklasisty z matematyki online | ZdajMatme", "Kurs online do egzaminu ósmoklasisty z matematyki: 22 spotkania po 60 min w grupie do 10 osób, nagrania, zadania domowe. 45 zł za lekcję lub 890 zł za kurs.");
 
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Course",
-  name: "Kurs do egzaminu ósmoklasisty z matematyki",
-  description: "Kurs online przygotowujący do egzaminu ósmoklasisty z matematyki, oparty na wymaganiach CKE.",
-  provider: { "@type": "EducationalOrganization", name: BRAND.name, url: BRAND.url },
-  offers: [
-    { "@type": "Offer", name: "Pojedyncza lekcja", price: 45, priceCurrency: "PLN" },
-    { "@type": "Offer", name: "Cały kurs – jednorazowa opłata", price: 890, priceCurrency: "PLN" },
-  ],
-};
+const FAQ = [
+  { q: "Co jeśli dziecko nie może być na zajęciach na żywo?", a: "Każde spotkanie jest nagrywane. Uczeń obejrzy nagranie i dostanie notatki oraz zadanie domowe." },
+  { q: "Kurs czy korepetycje 1:1?", a: "Kurs prowadzi przez cały materiał egzaminu w stałym rytmie i jest tańszy za godzinę. Korepetycje 1:1 są lepsze, gdy uczeń ma konkretne zaległości albo potrzebuje własnego tempa." },
+];
 
-/** Sub-page transferred from zdajmatme.com/kurs-osmoklasisty.php; ends with the quiz (preset to the course) + contact. */
-export default function Kurs8Page() {
+export default function Page() {
   return (
-    <Providers>
-      <Tracking />
-      <Header />
-      <main>
-        <E8Hero />
-        <E8Enrol />
-        <E8Info />
-        <VideoLesson title="Przykładowy fragment lekcji" accent={["fragment", "lekcji"]} youtubeId="mLvQZZW3XYI" poster="/video/e8-fragment-poster.webp" />
-        <E8Schedule />
-        <E8Pricing />
-        <QuizSection />
-        <FinalCta preset={{ offer: "e8" }} />
-      </main>
-      <Footer />
-      <StickyCall />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
-    </Providers>
+    <CoursePage
+      path={PATH}
+      crumb="Kurs ósmoklasisty"
+      kicker="Kurs w małej grupie · online"
+      h1={["Kurs do ", "egzaminu ósmoklasisty", " z matematyki"]}
+      lead="22 spotkania po 60 minut na Microsoft Teams, grupa do 10 osób. Nagrania, notatki i zadanie domowe po każdej lekcji."
+      courses={["e8"]}
+      topics={E8_TOPICS}
+      exam="e8"
+      level="e8"
+      faq={FAQ}
+    />
   );
 }

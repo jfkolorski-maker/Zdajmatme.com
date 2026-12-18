@@ -1,11 +1,10 @@
 /**
- * Company data – the single source of truth for name, contact and figures.
- * Source: zdajmatme.com (footer, contact) + the owner's brief (price, Oliwia).
+ * Company data – the single source of truth for name, contact, prices and dates.
+ * Every value has a source. Status of each fact: docs/2027/VERIFIED_BUSINESS_DATA.md.
  */
 export const BRAND = {
   name: "ZdajMatme.com",
   shortName: "ZdajMatme",
-  tagline: "Matematyka, która buduje pewność siebie",
   /** Canonical address: NEXT_PUBLIC_SITE_URL, else Vercel's production URL, else zdajmatme.com. */
   url: (
     process.env.NEXT_PUBLIC_SITE_URL ||
@@ -13,18 +12,41 @@ export const BRAND = {
   ).replace(/\/$/, ""),
   phone: process.env.NEXT_PUBLIC_CONTACT_PHONE || "730 170 804",
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "zdajtoznami@gmail.com",
-  /** When the phone is answered (owner, 14.12.2026). */
+  /** When the phone is answered (owner, 14.12.2026; zdajmatme.com). */
   hours: "9:00–20:00",
   privacyUrl: process.env.NEXT_PUBLIC_PRIVACY_URL || "/polityka-prywatnosci",
-  owner: { name: "Oliwia Siedlec", first: "Oliwia", genitive: "Oliwii", role: "Założycielka – ZdajMatme.com" },
-  /** Reference price for individual 1:1 lessons (owner's brief). Courses: price discussed on the call. */
-  price: { amount: 110, minutes: 60, label: "110 zł / 60 min" },
+  owner: { name: "Oliwia Siedlec", first: "Oliwia", genitive: "Oliwii", instrumental: "Oliwią", role: "założycielka ZdajMatme" },
   seo: {
-    title: "Korepetycje z matematyki online 1-na-1 – podstawówka, liceum, matura | ZdajMatme.com",
+    title: "Korepetycje z matematyki online 1:1 – od klasy 4 do matury | ZdajMatme",
     description:
-      "Korepetycje z matematyki online 1-na-1: szkoła podstawowa, egzamin ósmoklasisty, liceum i matura (podstawa i rozszerzenie). 110 zł za 60 minut, zajęcia na Teams. Umów pierwszą lekcję.",
+      "Korepetycje z matematyki online 1:1: klasy 4–8, egzamin ósmoklasisty, liceum i matura. 110 zł za 60 min, rozszerzenie 125 zł. Start: bezpłatna rozmowa 15 min.",
   },
 } as const;
+
+/**
+ * Prices of individual 1:1 lessons (zdajmatme.com + owner's brief, 17.12.2026). Do NOT change without the owner.
+ * Monthly figures on the site are an ILLUSTRATION (lessons × price), not a separate price list.
+ */
+export const PRICES = {
+  basic: 110,
+  extended: 125,
+  minutes: 60,
+  pack10: { basic: 990, extended: 1125 },
+} as const;
+
+/** Official CKE dates 2027 (BIP CKE, komunikat 20.08.2026 – docs research/EXAM_FACTS_2027.md). */
+export const EXAMS = {
+  maturaBasic: { label: "Matura z matematyki – poziom podstawowy", short: "Matura podstawowa", date: "2027-05-05", human: "5 maja 2027" },
+  maturaExtended: { label: "Matura z matematyki – poziom rozszerzony", short: "Matura rozszerzona", date: "2027-05-11", human: "11 maja 2027" },
+  e8: { label: "Egzamin ósmoklasisty z matematyki", short: "Egzamin ósmoklasisty", date: "2027-05-11", human: "11 maja 2027" },
+} as const;
+export type ExamId = keyof typeof EXAMS;
+
+/**
+ * Referral programme (designed earlier with the owner). NOT confirmed as currently active (brief §40):
+ * while false the page is noindex, carries a "draft" note and is not linked from the menu or landing pages.
+ */
+export const REFERRAL_CONFIRMED = false;
 
 /**
  * Operator of the site (KRS 0001192386, data given by the owner on 2026-12-02).
@@ -33,7 +55,6 @@ export const BRAND = {
 export const LEGAL = {
   name: "ZDAJ TO spółka z ograniczoną odpowiedzialnością",
   shortName: "ZDAJ TO sp. z o.o.",
-  /** Locative, used as "z siedzibą w …". */
   seat: "Warszawie",
   address: process.env.NEXT_PUBLIC_LEGAL_ADDRESS || "ul. Prymasa Augusta Hlonda 10B/10, 02-972 Warszawa",
   court: process.env.NEXT_PUBLIC_LEGAL_COURT || "Sąd Rejonowy dla m.st. Warszawy w Warszawie, XIII Wydział Gospodarczy Krajowego Rejestru Sądowego",
@@ -41,8 +62,7 @@ export const LEGAL = {
   nip: "9512629088",
   regon: "542640501",
   capital: process.env.NEXT_PUBLIC_LEGAL_CAPITAL || "5 000,00 zł",
-  /** Date the current versions of the policy and terms take effect. */
-  effectiveFrom: "2 grudnia 2026 r.",
+  effectiveFrom: "18 grudnia 2026 r.", // treść zmieniona z nową stroną (formularz 2-krokowy, bez czatu AI)
 } as const;
 
 /** tel: link – Polish numbers get +48. */
@@ -50,3 +70,9 @@ export const telHref = (phone: string = BRAND.phone) => {
   const d = phone.replace(/[^\d+]/g, "");
   return `tel:${d.startsWith("+") ? d : `+48${d}`}`;
 };
+
+/**
+ * Deployment mode. Only the production deployment (main → zdajmatme.com) is indexed, loads tags and delivers leads.
+ * Previews and local builds are a DEMO: noindex, no analytics, the form validates but sends nothing (FORTUNAT S-01, W-07).
+ */
+export const IS_PRODUCTION = process.env.VERCEL_ENV === "production";

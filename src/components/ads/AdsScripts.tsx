@@ -19,7 +19,7 @@ const CLARITY_ID = process.env.NEXT_PUBLIC_CLARITY_ID || "";
  * The Meta Pixel stays fully blocked until consent to marketing.
  * Microsoft Clarity (session recordings + heatmaps, NEXT_PUBLIC_CLARITY_ID) stays fully blocked until
  * consent to analytics; it then gets the Clarity Consent API v2 signal, and on withdrawal
- * clarity('consent', false) erases its cookies and stops recording. Form fields and the chat are
+ * clarity('consent', false) erases its cookies and stops recording. Form fields are
  * masked in the markup (data-clarity-mask), so typed names, phone numbers and messages never reach Clarity.
  */
 export function AdsScripts() {

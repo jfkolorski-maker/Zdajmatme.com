@@ -1,20 +1,16 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { Tracking } from "@/components/ads/Tracking";
-import { Footer } from "@/components/layout/Footer";
-import { Header } from "@/components/layout/Header";
-import { StickyCall } from "@/components/layout/StickyCall";
-import { Providers } from "@/components/Providers";
-import { FinalCta } from "@/components/sections/FinalCta";
+import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
+import { PageShell } from "@/components/layout/PageShell";
+import { LeadSection } from "@/components/sections/Sections";
 import { BRAND } from "@/config/brand";
 import type { Guide } from "@/data/poradnik";
-import type { QuizAnswers } from "@/data/quiz";
-import { jsonLdScript } from "@/lib/seo";
+import type { LevelId } from "@/data/site";
 
 const fmt = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString("pl-PL", { day: "numeric", month: "long", year: "numeric" });
 
-/** One guide: title, date, text, a box leading to the matching offer page, the call-back block. Server-rendered text. */
-export function GuideShell({ guide, cta, preset, children }: { guide: Guide; cta: { href: string; title: string; text: string; label: string }; preset?: QuizAnswers; children: ReactNode }) {
+/** One guide: title, dates, text, a box leading to the matching offer page, then the call-back form. */
+export function GuideShell({ guide, cta, level, children }: { guide: Guide; cta: { href: string; title: string; text: string; label: string }; level?: LevelId; children: ReactNode }) {
   const url = `${BRAND.url}/poradnik/${guide.slug}`;
   const ld = [
     {
@@ -39,34 +35,35 @@ export function GuideShell({ guide, cta, preset, children }: { guide: Guide; cta
     },
   ];
   return (
-    <Providers>
-      <Tracking />
-      <Header />
-      <main className="bg-night text-white">
-        <div className="shell pb-12 pt-[100px] md:pt-[150px]">
-          <article className="seo-prose mx-auto max-w-3xl">
-            <nav aria-label="Ścieżka" className="text-[0.85rem] text-white/55">
-              <Link href="/" className="hover:text-white">Strona główna</Link> › <Link href="/poradnik" className="hover:text-white">Poradnik</Link>
-            </nav>
-            <p className="!mt-6 text-[0.72rem] font-semibold uppercase tracking-[0.3em] !text-accent">{guide.kicker}</p>
-            <h1 className="t-h2 !mt-3">{guide.title}</h1>
-            <p className="!text-[0.9rem] !text-white/55">
+    <PageShell ld={ld}>
+      <Breadcrumbs items={[{ href: "/poradnik", name: "Poradnik" }, { name: guide.kicker }]} />
+      <section className="sec sec--paper" style={{ paddingTop: 24 }}>
+        <div className="shell">
+          <article className="prose" style={{ marginInline: "auto" }}>
+            <span className="kicker">{guide.kicker}</span>
+            <h1 className="h1" style={{ marginTop: 10 }}>{guide.title}</h1>
+            <p className="muted" style={{ fontSize: "0.92rem" }}>
               {BRAND.name} · opublikowano <time dateTime={guide.published}>{fmt(guide.published)}</time>
-              {guide.updated ? <> · zaktualizowano <time dateTime={guide.updated}>{fmt(guide.updated)}</time></> : null}
+              {guide.updated ? (
+                <>
+                  {" "}· zaktualizowano <time dateTime={guide.updated}>{fmt(guide.updated)}</time>
+                </>
+              ) : null}
             </p>
             {children}
-            <aside className="!mt-10 rounded-[22px] border-2 border-accent bg-surface p-6">
-              <p className="!text-[1.2rem] font-bold !text-white">{cta.title}</p>
-              <p className="!mt-2">{cta.text}</p>
-              <Link href={cta.href} className="btn btn-primary !mt-4 max-w-full !whitespace-normal text-center !no-underline">{cta.label}</Link>
+            <aside className="box box--green" style={{ marginTop: 40 }}>
+              <p style={{ fontSize: "1.2rem", fontWeight: 750, color: "#fff" }}>{cta.title}</p>
+              <p style={{ marginTop: 8 }}>{cta.text}</p>
+              <p style={{ marginTop: 16 }}>
+                <Link href={cta.href} className="btn btn--light">
+                  {cta.label}
+                </Link>
+              </p>
             </aside>
           </article>
         </div>
-        <FinalCta preset={preset} />
-      </main>
-      <Footer />
-      <StickyCall />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(ld) }} />
-    </Providers>
+      </section>
+      <LeadSection level={level} placement={`guide_${guide.slug}`} />
+    </PageShell>
   );
 }

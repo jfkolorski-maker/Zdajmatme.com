@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { CompanyCard, H, LegalShell, SITE_HOST } from "@/components/legal/LegalShell";
-import { BRAND, LEGAL } from "@/config/brand";
+import { BRAND, LEGAL, PRICES } from "@/config/brand";
 
-export const metadata: Metadata = pageMeta("/regulamin", "Regulamin serwisu | ZdajMatme.com", "Zasady korzystania z serwisu ZdajMatme.com, formularza zgłoszeniowego i informacje o zawieraniu umowy o zajęcia.");
+export const metadata: Metadata = pageMeta("/regulamin", "Regulamin serwisu | ZdajMatme", "Zasady korzystania z serwisu ZdajMatme.com, formularza zgłoszeniowego i informacje o zawieraniu umowy o zajęcia.");
 
 const mail = <a href={`mailto:${BRAND.email}`}>{BRAND.email}</a>;
 
@@ -30,7 +30,7 @@ export default function TermsPage() {
       <p>Usługodawca świadczy w Serwisie drogą elektroniczną następujące usługi:</p>
       <ul>
         <li>udostępnianie informacji o ofercie: korepetycjach indywidualnych online, kursie do egzaminu ósmoklasisty i kursie maturalnym,</li>
-        <li>quiz i formularz zgłoszeniowy, przez które można poprosić o kontakt w sprawie pierwszej lekcji lub zapisu na kurs,</li>
+        <li>formularz „Oddzwońcie do mnie”, przez który można poprosić o kontakt w sprawie pierwszej lekcji lub zapisu na kurs,</li>
         <li>odtwarzanie przykładowej lekcji wideo.</li>
       </ul>
       <p className="mt-3">
@@ -61,9 +61,9 @@ export default function TermsPage() {
       <H n={5}>Zgłoszenie i umowa o zajęcia</H>
       <ol>
         <li>Wysłanie zgłoszenia jest bezpłatne i nie oznacza zawarcia umowy o zajęcia. Po zgłoszeniu oddzwaniamy, aby omówić potrzeby i termin.</li>
-        <li>Odpowiedzi z quizu służą do przygotowania rozmowy i doboru zajęć. Nie są diagnozą edukacyjną.</li>
+        <li>Odpowiedzi z formularza służą do przygotowania rozmowy i doboru zajęć. Nie są diagnozą edukacyjną.</li>
         <li>
-          Ceny podane w Serwisie są cenami brutto (cena referencyjna lekcji indywidualnej online: {BRAND.price.label}, poziom rozszerzony 125 zł / 60
+          Ceny podane w Serwisie są cenami brutto (cena referencyjna lekcji indywidualnej online: {PRICES.basic} zł / {PRICES.minutes} min, poziom rozszerzony {PRICES.extended} zł / {PRICES.minutes}
           min) i mają charakter informacyjny. Nie stanowią oferty w rozumieniu Kodeksu cywilnego. Ostateczne warunki (zakres, terminy, cena, sposób płatności)
           ustalamy indywidualnie i potwierdzamy e-mailem lub SMS-em.
         </li>

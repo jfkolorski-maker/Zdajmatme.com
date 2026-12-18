@@ -1,76 +1,51 @@
-import { Tracking } from "@/components/ads/Tracking";
-import { Footer } from "@/components/layout/Footer";
-import { Header } from "@/components/layout/Header";
-import { StickyCall } from "@/components/layout/StickyCall";
-import { Providers } from "@/components/Providers";
-import { About } from "@/components/sections/About";
-import { Faq } from "@/components/sections/Faq";
-import { FinalCta } from "@/components/sections/FinalCta";
-import { Hero } from "@/components/sections/Hero";
-import { Offer } from "@/components/sections/Offer";
-import { Process } from "@/components/sections/Process";
-import { QuizSection } from "@/components/sections/QuizSection";
-import { Testimonials } from "@/components/sections/Testimonials";
-import { VideoLesson } from "@/components/sections/VideoLesson";
-import { BRAND, LEGAL } from "@/config/brand";
-import { FAQ, OFFER } from "@/data/content";
+import { PageShell } from "@/components/layout/PageShell";
+import { FaqSection, Facts, Founder, Hero, LeadSection, LessonProof, LevelGrid, Opinions, Pricing, Rules, StartSteps } from "@/components/sections/Sections";
+import { BRAND, LEGAL, PRICES } from "@/config/brand";
+import { FAQ_COMMON } from "@/data/site";
+import { faqLd, pageMeta, tutoringServiceLd } from "@/lib/seo";
 
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "EducationalOrganization",
-      "@id": `${BRAND.url}/#org`,
-      name: BRAND.name,
-      slogan: BRAND.tagline,
-      url: BRAND.url,
-      telephone: `+48${BRAND.phone.replace(/\D/g, "")}`,
-      email: BRAND.email,
-      image: `${BRAND.url}/opengraph-image.jpg`,
-      description: BRAND.seo.description,
-      founder: { "@type": "Person", name: BRAND.owner.name },
-      knowsAbout: ["Matematyka", "Egzamin ósmoklasisty", "Matura z matematyki", "Korepetycje online", "Fizyka", "Chemia", "Biologia"],
-      address: { "@type": "PostalAddress", streetAddress: "ul. Prymasa Augusta Hlonda 10B/10", postalCode: "02-972", addressLocality: "Warszawa", addressCountry: "PL" },
-      areaServed: { "@type": "Country", name: "Polska" },
-      legalName: LEGAL.name,
-      taxID: LEGAL.nip,
-    },
-    {
-      "@type": "Service",
-      name: "Korepetycje indywidualne z matematyki online",
-      provider: { "@id": `${BRAND.url}/#org` },
-      offers: { "@type": "Offer", price: BRAND.price.amount, priceCurrency: "PLN", description: BRAND.price.label },
-    },
-    ...OFFER.items
-      .filter((o) => o.id !== "indiv")
-      .map((o) => ({ "@type": "Course", name: o.title, description: o.text, provider: { "@id": `${BRAND.url}/#org` } })),
-    {
-      "@type": "FAQPage",
-      mainEntity: FAQ.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
-    },
-  ],
+export const metadata = pageMeta("/", BRAND.seo.title, BRAND.seo.description);
+
+const org = {
+  "@type": "EducationalOrganization",
+  "@id": `${BRAND.url}/#org`,
+  name: BRAND.name,
+  url: BRAND.url,
+  telephone: `+48${BRAND.phone.replace(/\D/g, "")}`,
+  email: BRAND.email,
+  image: `${BRAND.url}/opengraph-image.jpg`,
+  description: BRAND.seo.description,
+  founder: { "@type": "Person", name: BRAND.owner.name },
+  knowsAbout: ["Matematyka", "Egzamin ósmoklasisty", "Matura z matematyki", "Korepetycje online"],
+  address: { "@type": "PostalAddress", streetAddress: "ul. Prymasa Augusta Hlonda 10B/10", postalCode: "02-972", addressLocality: "Warszawa", addressCountry: "PL" },
+  areaServed: { "@type": "Country", name: "Polska" },
+  legalName: LEGAL.name,
+  taxID: LEGAL.nip,
 };
 
-/** Google Ads order: hero → oferta → przykładowa lekcja → proces → opinie → zapisy → o nas → FAQ → kontakt. */
-export default function LandingPage() {
+/**
+ * Home: parent-first. Order answers the parent's questions in sequence (CUSTOMER_RESEARCH.md §objections):
+ * who is this for → what is a lesson really like → how do we start → how much → who is behind it → what others say → rules → FAQ → call me.
+ */
+export default function HomePage() {
   return (
-    <Providers>
-      <Tracking />
-      <Header />
-      <main>
-        <Hero />
-        <Offer />
-        <VideoLesson />
-        <Process />
-        <Testimonials />
-        <QuizSection />
-        <About />
-        <Faq />
-        <FinalCta />
-      </main>
-      <Footer />
-      <StickyCall />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
-    </Providers>
+    <PageShell ld={[org, tutoringServiceLd("Korepetycje z matematyki online 1:1"), faqLd(FAQ_COMMON)]}>
+      <Hero
+        kicker="Korepetycje z matematyki online · 1:1"
+        h1={["Matematyka 1:1 online, ", "w tempie Twojego dziecka", ""]}
+        lead={`Lekcje 1:1 na Microsoft Teams, od klasy 4 do matury rozszerzonej. Zaczynamy od bezpłatnej, 15-minutowej rozmowy. Potem ${PRICES.basic} zł za 60 minut, rozszerzenie ${PRICES.extended} zł.`}
+        placement="home"
+      />
+      <Facts />
+      <LevelGrid />
+      <LessonProof />
+      <StartSteps />
+      <Pricing placement="home_pricing" tone="paper" />
+      <Founder tone="cream" />
+      <Opinions tone="sand" />
+      <Rules tone="cream" />
+      <FaqSection tone="paper" />
+      <LeadSection placement="home" />
+    </PageShell>
   );
 }

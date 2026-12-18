@@ -1,11 +1,14 @@
 import type { MetadataRoute } from "next";
-import { BRAND } from "@/config/brand";
+import { BRAND, IS_PRODUCTION, REFERRAL_CONFIRMED } from "@/config/brand";
 
 /** lastModified = the date a page's content last changed; update it by hand when you edit that page. */
 const PAGES: [path: string, lastModified: string, changeFrequency: "monthly" | "yearly", priority: number][] = [
   ["", "2026-12-16", "monthly", 1],
   ["/korepetycje-indywidualne", "2026-12-16", "monthly", 0.8],
-  ["/korepetycje-matematyka-matura", "2026-12-14", "monthly", 0.8],
+  ["/korepetycje-matematyka-matura", "2026-12-17", "monthly", 0.8],
+  ["/korepetycje-matematyka-matura-rozszerzona", "2026-12-17", "monthly", 0.8],
+  ["/zaleglosci-z-matematyki", "2026-12-17", "monthly", 0.8],
+  ["/jak-wyglada-lekcja", "2026-12-17", "monthly", 0.7],
   ["/korepetycje-matematyka-egzamin-osmoklasisty", "2026-12-14", "monthly", 0.8],
   ["/korepetycje-online", "2026-12-16", "monthly", 0.8],
   ["/korepetycje-matematyka-szkola-podstawowa", "2026-12-16", "monthly", 0.8],
@@ -24,5 +27,8 @@ const PAGES: [path: string, lastModified: string, changeFrequency: "monthly" | "
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return PAGES.map(([path, lastModified, changeFrequency, priority]) => ({ url: `${BRAND.url}${path}`, lastModified, changeFrequency, priority }));
+  // Previews are not indexed, so they publish an empty sitemap.
+  if (!IS_PRODUCTION) return [];
+  const pages = REFERRAL_CONFIRMED ? [...PAGES, ["/program-polecen", "2026-12-17", "monthly", 0.4] as (typeof PAGES)[number]] : PAGES;
+  return pages.map(([path, lastModified, changeFrequency, priority]) => ({ url: `${BRAND.url}${path}`, lastModified, changeFrequency, priority }));
 }
