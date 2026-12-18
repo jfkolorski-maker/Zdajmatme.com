@@ -15,7 +15,9 @@ export const META_PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID || "";
 const LEAD_LABEL = process.env.NEXT_PUBLIC_GADS_LEAD_LABEL || "";
 const CALL_LABEL = process.env.NEXT_PUBLIC_GADS_CALL_LABEL || "";
 export const GA4_ID = GTM_ID ? "" : process.env.NEXT_PUBLIC_GA4_ID || "";
-export const TRACKING_ENABLED = Boolean(GTM_ID || GADS_ID || GA4_ID || META_PIXEL_ID);
+/** Microsoft Clarity project (session recordings + heatmaps) – loaded only after consent to analytics. */
+export const CLARITY_ID = process.env.NEXT_PUBLIC_CLARITY_ID || "";
+export const TRACKING_ENABLED = Boolean(GTM_ID || GADS_ID || GA4_ID || META_PIXEL_ID || CLARITY_ID);
 
 type Fn = (...args: unknown[]) => void;
 declare global {
