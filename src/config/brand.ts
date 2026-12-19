@@ -14,6 +14,8 @@ export const BRAND = {
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "zdajtoznami@gmail.com",
   /** When the phone is answered (owner, 14.12.2026; zdajmatme.com). */
   hours: "9:00–20:00",
+  /** Same hours as numbers (Europe/Warsaw) – outside them the site points to the callback form (19.12.2026). */
+  open: { from: 9, to: 20 },
   privacyUrl: process.env.NEXT_PUBLIC_PRIVACY_URL || "/polityka-prywatnosci",
   owner: { name: "Oliwia Siedlec", first: "Oliwia", genitive: "Oliwii", instrumental: "Oliwią", role: "założycielka ZdajMatme" },
   seo: {

@@ -35,7 +35,7 @@ async function send(body: Record<string, unknown>): Promise<{ ok: boolean; demo?
  *  step 2 – three optional questions that shorten the call and help match a tutor.
  * It never pretends to pick a tutor automatically. Success only after the server confirms (C-10).
  */
-export function LeadForm({ defaultLevel, placement }: { defaultLevel?: LevelId; placement: string }) {
+export function LeadForm({ defaultLevel, placement, compact = false }: { defaultLevel?: LevelId; placement: string; compact?: boolean }) {
   const uid = useId();
   const submissionId = useRef<string>("");
   const started = useRef(false);
@@ -44,6 +44,8 @@ export function LeadForm({ defaultLevel, placement }: { defaultLevel?: LevelId; 
   const [demo, setDemo] = useState(false);
 
   const [level, setLevel] = useState<string | undefined>(defaultLevel);
+  // Compact form (landing pages, right under the hero): the page already names the level, so its chips stay folded.
+  const [showLevels, setShowLevels] = useState(!(compact && defaultLevel));
   const [phone, setPhone] = useState("");
   const [role, setRole] = useState<"parent" | "student">("parent");
   const [adult, setAdult] = useState(false);
@@ -195,7 +197,8 @@ export function LeadForm({ defaultLevel, placement }: { defaultLevel?: LevelId; 
         <i />
         <span>Krok 1 z 2 · 20 sekund</span>
       </div>
-      <fieldset className="fld" aria-describedby={errors.level ? `${uid}-lerr` : undefined}>
+      {showLevels ? (
+        <fieldset className="fld" aria-describedby={errors.level ? `${uid}-lerr` : undefined}>
         <legend>Kogo dotyczy?</legend>
         <div className="chips">
           {LEVELS.map((l) => (
@@ -210,7 +213,15 @@ export function LeadForm({ defaultLevel, placement }: { defaultLevel?: LevelId; 
             {errors.level}
           </p>
         ) : null}
-      </fieldset>
+        </fieldset>
+      ) : (
+        <p className="form__level">
+          Dotyczy: <b>{LEVELS.find((l) => l.id === level)?.short}</b>{" "}
+          <button type="button" className="link" onClick={() => setShowLevels(true)}>
+            zmień
+          </button>
+        </p>
+      )}
 
       <div className="fld">
         <label htmlFor={`${uid}-phone`}>Numer telefonu</label>
