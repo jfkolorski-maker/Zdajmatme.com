@@ -2006,6 +2006,35 @@ textarea.inp {
   font-size: 0.9rem;
   padding: 0 16px;
 }
+/*
+ * Phone (19.12, Juliusz): compact cookie bar so it covers less of the first screen
+ * (hero buttons stay visible). Same text, same buttons, Odrzuć and Akceptuję still equal.
+ */
+@media (max-width: 899px) {
+  .cb {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 16px 16px 0 0;
+    border-width: 1px 0 0;
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+    font-size: 0.76rem;
+    line-height: 1.4;
+    gap: 8px;
+    max-height: 85vh;
+    overflow-y: auto;
+  }
+  .cb__btns {
+    gap: 6px;
+  }
+  .cb .btn {
+    flex: 1 1 0;
+    min-width: max-content;
+    min-height: 42px;
+    font-size: 0.84rem;
+    padding: 0 10px;
+  }
+}
 .sheet__arrow {
   width: 20px;
   height: 20px;
