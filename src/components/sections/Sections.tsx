@@ -5,6 +5,7 @@ import { FACTS, LEVELS, mergeFaq, LESSON_FLOW, RULES, START_STEPS, type LevelId 
 import { BoardShowcase } from "@/components/content/BoardShowcase";
 import { DaysTo, ExamCountdown } from "@/components/content/Countdown";
 import { FounderVideo } from "@/components/content/FounderVideo";
+import { CallbackWhen, HeroPhoneLine } from "@/components/content/HoursNote";
 import { OpinionRail } from "@/components/content/OpinionRail";
 import { PlanCalculator } from "@/components/content/PlanCalculator";
 import { LeadForm } from "@/components/lead/LeadForm";
@@ -108,10 +109,7 @@ export function Hero({
                 <Icon name="arrow" className="hero__arrow" />
               </CtaLink>
             </div>
-            <p className="hero__sub">
-              <span className="hero__wide">albo zadzwoń: </span>
-              <PhoneLink placement={`${placement}_hero`} /> · {BRAND.hours}
-            </p>
+            <HeroPhoneLine placement={placement} />
           </div>
         </div>
       </div>
@@ -421,10 +419,32 @@ export function FaqSection({ extra = [], tone = "paper" }: { extra?: readonly { 
   );
 }
 
-/* ───────────────────────── LEAD (always the last section before the footer) ───────────────────────── */
-export function LeadSection({ level, placement, title = "Zacznij od 15 minut rozmowy" }: { level?: LevelId; placement: string; title?: string }) {
+/* ───────────────────────── QUICK CALLBACK (landing pages, right under the hero) ─────────────────────────
+ * 19.12.2026: Ads visitors (98% phone) scroll ~11% of the page; the only form was on screen 14 of 15.
+ * Same form and events as the bottom one, level taken from the page, chips folded ("zmień"). */
+export function QuickCallback({ level, placement, fold = false }: { level?: LevelId; placement: string; fold?: boolean }) {
   return (
-    <section className="sec sec--green" id="zapis" aria-labelledby="zapis-title" data-hide-bar>
+    <section className="sec sec--green quick" id="zapis" aria-labelledby="quick-title" data-hide-bar>
+      <div className="shell quick__wrap">
+        <div>
+          <span className="kicker">Bezpłatnie, bez zobowiązań</span>
+          <h2 className="h2" id="quick-title">
+            Oddzwonimy i umówimy 15 minut rozmowy
+          </h2>
+          <p className="lead">
+            <CallbackWhen />
+          </p>
+        </div>
+        <LeadForm defaultLevel={level} placement={`${placement}_quick`} compact={fold} />
+      </div>
+    </section>
+  );
+}
+
+/* ───────────────────────── LEAD (always the last section before the footer) ───────────────────────── */
+export function LeadSection({ level, placement, title = "Zacznij od 15 minut rozmowy", id = "zapis" }: { level?: LevelId; placement: string; title?: string; id?: string }) {
+  return (
+    <section className="sec sec--green" id={id} aria-labelledby="zapis-title" data-hide-bar>
       <div className="shell lead-wrap">
         <div className="lead-side">
           <span className="kicker">Bezpłatnie, bez zobowiązań</span>

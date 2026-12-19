@@ -2185,3 +2185,40 @@ a.card:hover,
   border-color: var(--green-3);
   border-top-color: var(--orange);
 }
+
+/* ───────── quick callback (landing pages, under the hero; 19.12.2026) ───────── */
+.quick__wrap {
+  display: grid;
+  gap: 20px;
+}
+.quick .h2 {
+  margin-top: 6px;
+}
+.quick .lead {
+  margin-top: 10px;
+}
+@media (min-width: 1000px) {
+  .quick__wrap {
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 56px;
+    align-items: center;
+  }
+}
+.form__level {
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+.form__level b {
+  color: var(--ink);
+}
+.form__level button {
+  margin-left: 4px;
+  font: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+.hero__sub--after .link {
+  font-weight: 750;
+}
