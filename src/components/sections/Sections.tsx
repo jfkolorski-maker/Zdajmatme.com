@@ -39,6 +39,9 @@ export function Hero({
     photo === "home"
       ? { src: "/team/oliwia-o-nas.webp", w: 899, h: 1350, pos: "50% 18%", alt: "Oliwia Siedlec, założycielka ZdajMatme, przy biurku" }
       : { src: "/team/oliwia-siedlec.webp", w: 864, h: 1536, pos: "50% 24%", alt: "Oliwia Siedlec przy biurku, za nią tablica z zadaniem z funkcji kwadratowej" };
+  const [kickerHead, ...rest] = kicker.split(" · ");
+  const kickerTail = rest.join(" · ");
+  const kickerShort = kicker.length > 36 && kickerTail ? kickerHead : kicker;
   return (
     <section className="hero" aria-labelledby="h1">
       <div className="shell hero__grid">
@@ -63,7 +66,11 @@ export function Hero({
           </div>
         </div>
         <div className="hero__copy">
-          <span className="kicker">{kicker}</span>
+          {/* Phone: kicker on one line (Juliusz 19.12) – long ones drop the part after "·", font fits the length. */}
+          <span className="kicker hero__kicker" style={{ "--kl": kickerShort.length } as React.CSSProperties}>
+            {kickerHead}
+            {kickerTail ? <span className={kickerShort === kicker ? undefined : "hero__wide"}> · {kickerTail}</span> : null}
+          </span>
           <h1 className="h1" id="h1">
             {h1[0]}
             <span className="mark">{h1[1]}</span>
