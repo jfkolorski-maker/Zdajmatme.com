@@ -96,11 +96,21 @@ export function Hero({
             )}
           </div>
           <div className="hero__ctas" data-hide-bar>
-            <CtaLink href="#zapis" placement={`${placement}_hero`} label="umow_rozmowe" className="btn">
-              Umów bezpłatną rozmowę 15 min <Icon name="arrow" />
-            </CtaLink>
+            {/* Phone: "Zadzwoń" next to the main button, on the first screen (Ads traffic is 98% mobile, 19.12). */}
+            <div className="hero__btns">
+              <PhoneLink placement={`${placement}_hero`} className="btn btn--ghost hero__call">
+                <Icon name="phone" /> Zadzwoń
+              </PhoneLink>
+              <CtaLink href="#zapis" placement={`${placement}_hero`} label="umow_rozmowe" className="btn">
+                <span>
+                  Umów <span className="hero__wide">bezpłatną </span>rozmowę 15&nbsp;min
+                </span>{" "}
+                <Icon name="arrow" className="hero__arrow" />
+              </CtaLink>
+            </div>
             <p className="hero__sub">
-              albo zadzwoń: <PhoneLink placement={`${placement}_hero`} /> · {BRAND.hours}
+              <span className="hero__wide">albo zadzwoń: </span>
+              <PhoneLink placement={`${placement}_hero`} /> · {BRAND.hours}
             </p>
           </div>
         </div>

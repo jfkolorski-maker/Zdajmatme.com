@@ -671,9 +671,63 @@ textarea {
   font-weight: 750;
   color: var(--green);
 }
+.hero__btns {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 8px;
+}
+.hero__btns .btn {
+  min-height: 52px;
+  padding: 0 12px;
+}
+/*
+ * Phone, first screen (19.12, Ads 98% mobile, Clarity: visitors left without scrolling):
+ * headline → prices → "Zadzwoń" + "Umów rozmowę" first, then the lead text, then the photo.
+ * Breadcrumbs above the hero are hidden on phones (JSON-LD breadcrumbs stay).
+ */
+@media (max-width: 899px) {
+  .crumbs:has(+ .hero) {
+    display: none;
+  }
+  .hero {
+    padding-top: 16px;
+  }
+  .hero__photo {
+    order: 2;
+  }
+  .hero__copy {
+    gap: 12px;
+  }
+  .hero .h1 {
+    font-size: clamp(1.8rem, 7.6vw, 2.6rem);
+  }
+  .hero .lead {
+    order: 5;
+  }
+  .hero__wide,
+  .hero__arrow {
+    display: none;
+  }
+}
+@media (max-width: 360px) {
+  .hero .kicker {
+    font-size: 0.86rem;
+  }
+  .hero__btns .btn {
+    font-size: 0.92rem;
+    padding: 0 8px;
+  }
+}
 @media (min-width: 900px) {
   .hero {
     padding-top: 28px;
+  }
+  .hero__btns {
+    grid-template-columns: auto;
+    justify-content: start;
+  }
+  .hero__call {
+    display: none;
   }
   .hero__grid {
     grid-template-columns: 1.08fr 0.92fr;
