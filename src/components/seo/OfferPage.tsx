@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { PageShell } from "@/components/layout/PageShell";
-import { FaqSection, Facts, Hero, LeadSection, LessonProof, Opinions, Pricing, StartSteps } from "@/components/sections/Sections";
+import { FaqSection, Facts, Hero, LeadSection, LessonProof, Opinions, Pricing, QuickCallback, StartSteps } from "@/components/sections/Sections";
 import { SeeAlso, SeoArticle } from "@/components/seo/SeoArticle";
 import { Icon } from "@/components/ui/Icon";
 import { SectionHead } from "@/components/ui/SectionHead";
@@ -46,6 +46,9 @@ export function OfferPage({
       <Breadcrumbs items={[{ name: crumb }]} />
       <Hero kicker={hero.kicker} h1={[`${hero.title} `, hero.accent, ""]} lead={hero.lead} exam={exam} placement={hero.slug} />
       <Facts />
+      {/* 19.12.2026: short callback form and opinions right under the first screen (Ads traffic: /korepetycje-online, /cennik). */}
+      <QuickCallback level={level} placement={hero.slug} />
+      <Opinions tone="sand" />
       <section className="sec sec--paper" aria-labelledby="help-title">
         <div className="shell">
           <SectionHead kicker={help.kicker} title={<span id="help-title">{help.title}</span>} lead={help.lead} />
@@ -68,10 +71,9 @@ export function OfferPage({
       <SeoArticle id="art-title" title={article.title} tone={pricing ? "cream" : "paper"}>
         {article.body}
       </SeoArticle>
-      <Opinions tone="sand" />
       <FaqSection extra={faq} tone="paper" />
       <SeeAlso current={path} tone="cream" />
-      <LeadSection level={level} placement={hero.slug} />
+      <LeadSection level={level} placement={hero.slug} id="zapis-dol" />
     </PageShell>
   );
 }
