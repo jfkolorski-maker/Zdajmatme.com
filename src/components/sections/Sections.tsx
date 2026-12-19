@@ -15,6 +15,9 @@ import { Icon } from "@/components/ui/Icon";
 import { PhoneLink } from "@/components/ui/PhoneLink";
 import { SectionHead } from "@/components/ui/SectionHead";
 
+/** Light section backgrounds. 19.12.2026: pages alternate cream ↔ sand (dark green for key blocks) so sections read apart. */
+export type Tone = "cream" | "sand" | "paper";
+
 /* ───────────────────────── HERO ───────────────────────── */
 export function Hero({
   kicker,
@@ -150,10 +153,10 @@ const LEVEL_TEXT: Record<LevelId, string> = {
   mr: "Dowody, parametry, optymalizacja. Punkty na studia.",
   other: "Studia, poprawka, powrót do matematyki po przerwie.",
 };
-export function LevelGrid() {
+export function LevelGrid({ tone = "sand" }: { tone?: Tone }) {
   const items = LEVELS.filter((l) => l.id !== "other");
   return (
-    <section className="sec sec--paper" aria-labelledby="lvl-title">
+    <section className={`sec sec--${tone}`} aria-labelledby="lvl-title">
       <div className="shell">
         <SectionHead kicker="Dla kogo" title={<span id="lvl-title">Wybierz etap nauki, a pokażemy, jak pracujemy</span>} />
         <div className="grid-3">
@@ -186,7 +189,7 @@ export function LevelGrid() {
 }
 
 /* ───────────────────────── PROBLEMS + PLAN (landing pages) ───────────────────────── */
-export function Problems({ title, items, tone = "paper" }: { title: string; items: { icon: string; title: string; text: string }[]; tone?: "paper" | "cream" }) {
+export function Problems({ title, items, tone = "cream" }: { title: string; items: { icon: string; title: string; text: string }[]; tone?: Tone }) {
   return (
     <section className={`sec sec--${tone}`} aria-labelledby="pr-title">
       <div className="shell">
@@ -268,9 +271,9 @@ export function LessonProof({ first = "lo", more = true }: { first?: "lo" | "e8"
 }
 
 /* ───────────────────────── HOW IT STARTS ───────────────────────── */
-export function StartSteps() {
+export function StartSteps({ tone = "cream" }: { tone?: Tone }) {
   return (
-    <section className="sec sec--cream" aria-labelledby="start-title">
+    <section className={`sec sec--${tone}`} aria-labelledby="start-title">
       <div className="shell">
         <SectionHead kicker="Jak zacząć" title={<span id="start-title">Od telefonu do pierwszej lekcji</span>} lead="Nie musisz niczego kupować, żeby porozmawiać. Decyzję podejmujesz po rozmowie." />
         <ol role="list" className="steps">
@@ -288,7 +291,7 @@ export function StartSteps() {
 }
 
 /* ───────────────────────── PRICING ───────────────────────── */
-export function Pricing({ exam, placement, tone = "paper" }: { exam?: ExamId; placement: string; tone?: "paper" | "cream" }) {
+export function Pricing({ exam, placement, tone = "cream" }: { exam?: ExamId; placement: string; tone?: Tone }) {
   return (
     <section className={`sec sec--${tone}`} aria-labelledby="price-title" id="cennik">
       <div className="shell">
@@ -336,7 +339,7 @@ export function Pricing({ exam, placement, tone = "paper" }: { exam?: ExamId; pl
 }
 
 /* ───────────────────────── RULES ───────────────────────── */
-export function Rules({ tone = "sand" }: { tone?: "sand" | "cream" | "paper" }) {
+export function Rules({ tone = "sand" }: { tone?: Tone }) {
   return (
     <section className={`sec sec--${tone}`} aria-labelledby="rules-title">
       <div className="shell">
@@ -361,7 +364,7 @@ export function Rules({ tone = "sand" }: { tone?: "sand" | "cream" | "paper" }) 
 }
 
 /* ───────────────────────── FOUNDER ───────────────────────── */
-export function Founder({ tone = "paper" }: { tone?: "paper" | "cream" }) {
+export function Founder({ tone = "sand" }: { tone?: Tone }) {
   return (
     <section className={`sec sec--${tone}`} aria-labelledby="founder-title">
       <div className="shell founder">
@@ -391,7 +394,7 @@ export function Founder({ tone = "paper" }: { tone?: "paper" | "cream" }) {
 }
 
 /* ───────────────────────── OPINIONS ───────────────────────── */
-export function Opinions({ tone = "cream" }: { tone?: "cream" | "sand" }) {
+export function Opinions({ tone = "sand" }: { tone?: Tone }) {
   return (
     <section className={`sec sec--${tone}`} aria-labelledby="op-title">
       <div className="shell">
@@ -405,7 +408,7 @@ export function Opinions({ tone = "cream" }: { tone?: "cream" | "sand" }) {
 /* ───────────────────────── EXAM DATES ───────────────────────── */
 export function ExamDates({ main }: { main?: ExamId }) {
   return (
-    <section className="sec sec--paper" aria-labelledby="ex-title">
+    <section className="sec sec--cream" aria-labelledby="ex-title">
       <div className="shell">
         <SectionHead kicker="Terminy CKE 2027" title={<span id="ex-title">Ile czasu zostało do egzaminów</span>} lead="Daty z harmonogramu Centralnej Komisji Egzaminacyjnej. Liczymy od dzisiaj." />
         <ExamCountdown main={main} />
@@ -415,7 +418,7 @@ export function ExamDates({ main }: { main?: ExamId }) {
 }
 
 /* ───────────────────────── FAQ ───────────────────────── */
-export function FaqSection({ extra = [], tone = "paper" }: { extra?: readonly { q: string; a: string }[]; tone?: "paper" | "cream" | "sand" }) {
+export function FaqSection({ extra = [], tone = "cream" }: { extra?: readonly { q: string; a: string }[]; tone?: Tone }) {
   return (
     <section className={`sec sec--${tone}`} aria-labelledby="faq-title">
       <div className="shell">

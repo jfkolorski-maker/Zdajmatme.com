@@ -49,7 +49,7 @@ export function OfferPage({
       {/* 19.12.2026: short callback form and opinions right under the first screen (Ads traffic: /korepetycje-online, /cennik). */}
       <QuickCallback level={level} placement={hero.slug} />
       <Opinions tone="sand" />
-      <section className="sec sec--paper" aria-labelledby="help-title">
+      <section className="sec sec--cream" aria-labelledby="help-title">
         <div className="shell">
           <SectionHead kicker={help.kicker} title={<span id="help-title">{help.title}</span>} lead={help.lead} />
           <ul role="list" className="grid-4">
@@ -66,12 +66,12 @@ export function OfferPage({
         </div>
       </section>
       <LessonProof first={level === "mr" ? "mr" : level === "e8" || level === "sp" ? "e8" : "lo"} />
-      <StartSteps />
-      {pricing ? <Pricing exam={exam} placement={`${hero.slug}_pricing`} tone="paper" /> : null}
-      <SeoArticle id="art-title" title={article.title} tone={pricing ? "cream" : "paper"}>
+      <StartSteps tone={pricing ? "cream" : "sand"} />
+      {pricing ? <Pricing exam={exam} placement={`${hero.slug}_pricing`} tone="sand" /> : null}
+      <SeoArticle id="art-title" title={article.title} tone="cream">
         {article.body}
       </SeoArticle>
-      <FaqSection extra={faq} tone="paper" />
+      <FaqSection extra={faq} tone="sand" />
       <SeeAlso current={path} tone="cream" />
       <LeadSection level={level} placement={hero.slug} id="zapis-dol" />
     </PageShell>
