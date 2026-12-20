@@ -6,7 +6,7 @@
 
 :root {
   --cream: #fbf7f1;
-  --sand: #f3ece1;
+  --sand: #f0e5d4; /* 19.12.2026: deeper than #f3ece1 so sand and cream sections read apart */
   --paper: #ffffff;
   --green: #17352f;
   --green-2: #20443b;
@@ -137,7 +137,8 @@ textarea {
   background: var(--cream);
 }
 .sec--paper {
-  background: var(--paper);
+  /* 19.12.2026: no plain-white sections (owner: "za biała"); white stays for cards on top of them */
+  background: var(--cream);
 }
 .sec--sand {
   background: var(--sand);
@@ -2254,4 +2255,29 @@ a.card:hover,
 }
 .hero__sub--after .link {
   font-weight: 750;
+}
+
+/* ───────── 19.12.2026: clearer section starts, less text on phones ───────── */
+.sec-head .kicker::before {
+  content: "";
+  display: inline-block;
+  width: 26px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--orange);
+  vertical-align: middle;
+  margin: -3px 10px 0 0;
+}
+.sec-head--center .kicker::before {
+  display: none;
+}
+@media (max-width: 600px) {
+  /* lesson flow: step titles only on phones (descriptions stay for larger screens) */
+  .flow li > span > span {
+    display: none;
+  }
+  .flow li {
+    padding: 11px 0;
+    align-items: center;
+  }
 }

@@ -31,11 +31,11 @@ export function LandingPage({ id }: { id: LandingId }) {
           already counts the days), start steps and rules (covered by facts + FAQ) left out to shorten the page. */}
       <QuickCallback level={l.level} placement={`lp_${id}`} fold={id !== "indywidualne" && id !== "zaleglosci"} />
       <Opinions tone="sand" />
-      <Problems title={l.problemsTitle} items={l.problems} />
+      <Problems title={l.problemsTitle} items={l.problems} tone="cream" />
       <Approach title={l.planTitle} items={l.plan} />
       <LessonProof first={board} />
       <Pricing exam={l.exam} placement={`lp_${id}_pricing`} tone="cream" />
-      <Founder tone="paper" />
+      <Founder tone="sand" />
       <FaqSection extra={l.faq} tone="cream" />
       <LeadSection level={l.level} placement={`lp_${id}`} id="zapis-dol" />
     </PageShell>

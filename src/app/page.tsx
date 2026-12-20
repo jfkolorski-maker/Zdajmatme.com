@@ -37,14 +37,14 @@ export default function HomePage() {
         placement="home"
       />
       <Facts />
-      <LevelGrid />
+      <LevelGrid tone="sand" />
       <LessonProof />
-      <StartSteps />
-      <Pricing placement="home_pricing" tone="paper" />
+      <StartSteps tone="cream" />
+      <Pricing placement="home_pricing" tone="sand" />
       <Founder tone="cream" />
       <Opinions tone="sand" />
       <Rules tone="cream" />
-      <FaqSection tone="paper" />
+      <FaqSection tone="sand" />
       <LeadSection placement="home" />
     </PageShell>
   );
