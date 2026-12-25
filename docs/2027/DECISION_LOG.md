@@ -13,3 +13,4 @@
 | D-09 | 17.12 | Pominięte opinia-1 i opinia-5 | identyczny tekst – ryzyko wiarygodności | tak |
 | D-10 | 17.12 | Nie publikujemy liczby korepetytorów, uczniów, wyników | brak danych (N-01) | — |
 | D-11 | 17.12 | Gałąź `redesign-2027` tylko lokalnie; push dopiero po zgodzie na zrzuty | repo CLAUDE.md: zrzuty + zgoda przed pushem | — |
+| D-12 | 25.12 | Bez `llms.txt` i osobnych reguł dla botów AI w robots.txt; zamiast tego dane firmy (schema.org) na każdej stronie, tabela faktów w /o-nas, poradniki z własnymi danymi | Google pisze wprost, że `llms.txt` nie używa; `User-agent: *` już wpuszcza OAI-SearchBot, Claude-SearchBot i PerplexityBot. Źródła zgłoszeń z asystentów: `ai:chatgpt` itd. w kolumnie Źródło | tak |

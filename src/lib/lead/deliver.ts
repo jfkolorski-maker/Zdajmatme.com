@@ -1,6 +1,7 @@
 import "server-only";
 import { IS_PRODUCTION } from "@/config/brand";
 import { levelById } from "@/data/site";
+import { sourceOf } from "./source";
 import { FREQ_LABEL, GOAL_LABEL, TIME_LABEL, normalizePhone, type Lead, type LeadStage } from "./schema";
 
 export class LeadDeliveryError extends Error {
@@ -18,13 +19,6 @@ export class LeadDeliveryError extends Error {
  * Override only on purpose with LEAD_DELIVERY=live (e.g. an end-to-end test on a preview).
  */
 export const LEAD_DEMO = !IS_PRODUCTION && process.env.LEAD_DELIVERY !== "live";
-
-function sourceOf(attr?: Record<string, string>): string {
-  if (attr?.gclid || attr?.gbraid || attr?.wbraid) return "google_ads";
-  if (attr?.fbclid) return "meta_ads";
-  if (attr?.utm_source) return `utm:${attr.utm_source}`.slice(0, 60);
-  return "website";
-}
 
 const STAGE_LABEL: Record<LeadStage, string> = {
   callback: "Prośba o telefon (numer + etap nauki)",

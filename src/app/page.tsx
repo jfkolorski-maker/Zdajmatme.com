@@ -1,27 +1,10 @@
 import { PageShell } from "@/components/layout/PageShell";
 import { FaqSection, Facts, Founder, Hero, LeadSection, LessonProof, LevelGrid, Opinions, Pricing, Rules, StartSteps } from "@/components/sections/Sections";
-import { BRAND, LEGAL, PRICES } from "@/config/brand";
+import { BRAND, PRICES } from "@/config/brand";
 import { FAQ_COMMON } from "@/data/site";
 import { faqLd, pageMeta, tutoringServiceLd } from "@/lib/seo";
 
 export const metadata = pageMeta("/", BRAND.seo.title, BRAND.seo.description);
-
-const org = {
-  "@type": "EducationalOrganization",
-  "@id": `${BRAND.url}/#org`,
-  name: BRAND.name,
-  url: BRAND.url,
-  telephone: `+48${BRAND.phone.replace(/\D/g, "")}`,
-  email: BRAND.email,
-  image: `${BRAND.url}/opengraph-image.jpg`,
-  description: BRAND.seo.description,
-  founder: { "@type": "Person", name: BRAND.owner.name },
-  knowsAbout: ["Matematyka", "Egzamin ósmoklasisty", "Matura z matematyki", "Korepetycje online"],
-  address: { "@type": "PostalAddress", streetAddress: "ul. Prymasa Augusta Hlonda 10B/10", postalCode: "02-972", addressLocality: "Warszawa", addressCountry: "PL" },
-  areaServed: { "@type": "Country", name: "Polska" },
-  legalName: LEGAL.name,
-  taxID: LEGAL.nip,
-};
 
 /**
  * Home: parent-first. Order answers the parent's questions in sequence (CUSTOMER_RESEARCH.md §objections):
@@ -29,7 +12,7 @@ const org = {
  */
 export default function HomePage() {
   return (
-    <PageShell ld={[org, tutoringServiceLd("Korepetycje z matematyki online 1:1"), faqLd(FAQ_COMMON)]}>
+    <PageShell ld={[tutoringServiceLd("Korepetycje z matematyki online 1:1"), faqLd(FAQ_COMMON)]}>
       <Hero
         kicker="Korepetycje z matematyki online · 1:1"
         h1={["Matematyka 1:1 online, ", "w tempie Twojego dziecka", ""]}

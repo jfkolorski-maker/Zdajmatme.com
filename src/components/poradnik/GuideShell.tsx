@@ -6,11 +6,12 @@ import { LeadSection } from "@/components/sections/Sections";
 import { BRAND } from "@/config/brand";
 import type { Guide } from "@/data/poradnik";
 import type { LevelId } from "@/data/site";
+import { ORG_REF, faqLd } from "@/lib/seo";
 
 const fmt = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString("pl-PL", { day: "numeric", month: "long", year: "numeric" });
 
 /** One guide: title, dates, text, a box leading to the matching offer page, then the call-back form. */
-export function GuideShell({ guide, cta, level, children }: { guide: Guide; cta: { href: string; title: string; text: string; label: string }; level?: LevelId; children: ReactNode }) {
+export function GuideShell({ guide, cta, level, faq, children }: { guide: Guide; cta: { href: string; title: string; text: string; label: string }; level?: LevelId; faq?: { q: string; a: string }[]; children: ReactNode }) {
   const url = `${BRAND.url}/poradnik/${guide.slug}`;
   const ld = [
     {
@@ -22,8 +23,8 @@ export function GuideShell({ guide, cta, level, children }: { guide: Guide; cta:
       inLanguage: "pl-PL",
       mainEntityOfPage: url,
       image: `${BRAND.url}/opengraph-image.jpg`,
-      author: { "@type": "Organization", name: BRAND.name, url: BRAND.url },
-      publisher: { "@type": "Organization", name: BRAND.name, url: BRAND.url },
+      author: ORG_REF,
+      publisher: ORG_REF,
     },
     {
       "@type": "BreadcrumbList",
@@ -33,6 +34,7 @@ export function GuideShell({ guide, cta, level, children }: { guide: Guide; cta:
         { "@type": "ListItem", position: 3, name: guide.kicker, item: url },
       ],
     },
+    ...(faq ? [faqLd(faq)] : []),
   ];
   return (
     <PageShell ld={ld}>
@@ -51,6 +53,17 @@ export function GuideShell({ guide, cta, level, children }: { guide: Guide; cta:
               ) : null}
             </p>
             {children}
+            {faq ? (
+              <>
+                <h2 className="t-h3">Pytania i odpowiedzi</h2>
+                {faq.map((f) => (
+                  <div key={f.q}>
+                    <h3>{f.q}</h3>
+                    <p>{f.a}</p>
+                  </div>
+                ))}
+              </>
+            ) : null}
             <aside className="box box--green" style={{ marginTop: 40 }}>
               <p style={{ fontSize: "1.2rem", fontWeight: 750, color: "#fff" }}>{cta.title}</p>
               <p style={{ marginTop: 8 }}>{cta.text}</p>

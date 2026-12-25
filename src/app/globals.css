@@ -1933,6 +1933,12 @@ textarea.inp {
   display: block;
   overflow-x: auto;
 }
+/* Room for every column: a real table fills the width (block + scroll is only for phones). */
+@media (min-width: 700px) {
+  .prose table {
+    display: table;
+  }
+}
 .prose th,
 .prose td {
   text-align: left;
