@@ -7,8 +7,8 @@ import { breadcrumbLd, pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta(
   "/poradnik",
-  "Poradnik – matura i egzamin ósmoklasisty z matematyki | ZdajMatme",
-  "Terminy, zasady i plany nauki do matury i egzaminu ósmoklasisty z matematyki. Praktyczne porady dla uczniów i rodziców.",
+  "Poradnik – matura, egzamin ósmoklasisty i korepetycje | ZdajMatme",
+  "Terminy, zasady i plany nauki do matury i egzaminu ósmoklasisty z matematyki oraz ceny korepetycji. Porady dla uczniów i rodziców.",
 );
 
 export default function PoradnikPage() {
@@ -21,7 +21,7 @@ export default function PoradnikPage() {
           <h1 className="h1">
             Matematyka <span className="mark">przed egzaminem</span>
           </h1>
-          <p className="lead">Terminy, zasady i plany nauki do matury i egzaminu ósmoklasisty z matematyki.</p>
+          <p className="lead">Terminy, zasady i plany nauki do matury i egzaminu ósmoklasisty z matematyki oraz ceny korepetycji.</p>
           <ul role="list" style={{ display: "grid", gap: 14, marginTop: 8 }}>
             {GUIDES.map((g) => (
               <li key={g.slug}>

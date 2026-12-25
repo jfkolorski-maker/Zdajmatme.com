@@ -5,10 +5,10 @@ import { YouTube } from "@/components/content/YouTube";
 import { ExamDates, FaqSection, Hero, LeadSection, Rules } from "@/components/sections/Sections";
 import { Icon } from "@/components/ui/Icon";
 import { SectionHead } from "@/components/ui/SectionHead";
-import { BRAND, type ExamId } from "@/config/brand";
+import type { ExamId } from "@/config/brand";
 import { COURSE_COMMON, COURSES, type CourseId } from "@/data/courses";
 import type { LevelId } from "@/data/site";
-import { breadcrumbLd, faqLd } from "@/lib/seo";
+import { ORG_REF, breadcrumbLd, faqLd } from "@/lib/seo";
 
 /** Group course page: facts, price, real lesson video, topic list. Data moved unchanged from the 2026 site. */
 export function CoursePage({
@@ -40,7 +40,7 @@ export function CoursePage({
       "@type": "Course",
       name: COURSES[id].name,
       description: `${COURSES[id].length}, online na Microsoft Teams, grupa do 10 osób.`,
-      provider: { "@type": "EducationalOrganization", name: BRAND.name, url: BRAND.url },
+      provider: ORG_REF,
     })),
     faqLd(mergeFaq(faq)),
   ];

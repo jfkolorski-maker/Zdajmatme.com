@@ -61,7 +61,7 @@ export default function Matura2027Page() {
 
       <h2 className="t-h3">Plan nauki: styczeń–maj 2027</h2>
       <ol>
-        <li><strong>Styczeń:</strong> przeanalizuj wynik próbnej matury z grudnia. Wypisz działy, w których straciłeś najwięcej punktów.</li>
+        <li><strong>Styczeń:</strong> przeanalizuj wynik próbnej matury z grudnia. Wypisz działy, w których uciekło najwięcej punktów – pomoże <A href="/poradnik/probna-matura-matematyka-2026-wynik">podział punktów w arkuszu z 18 grudnia</A>.</li>
         <li><strong>Luty–marzec:</strong> po kolei uzupełniaj braki – funkcje (w tym kwadratowa), ciągi, geometria, prawdopodobieństwo i statystyka. Jeden dział na 1–2 tygodnie.</li>
         <li><strong>Kwiecień:</strong> rozwiązuj pełne arkusze CKE z poprzednich lat na czas, 180 minut bez przerwy. Po każdym arkuszu omów błędy.</li>
         <li><strong>Maj:</strong> powtórka zadań, w których najczęściej się mylisz, i spokojny sen przed egzaminem.</li>

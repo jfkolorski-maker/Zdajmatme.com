@@ -3,7 +3,7 @@ import { PageShell } from "@/components/layout/PageShell";
 import { Founder, Hero, LeadSection, LessonProof, Opinions, Rules } from "@/components/sections/Sections";
 import { Icon } from "@/components/ui/Icon";
 import { SectionHead } from "@/components/ui/SectionHead";
-import { BRAND } from "@/config/brand";
+import { BRAND, LEGAL, PRICES } from "@/config/brand";
 import { breadcrumbLd, pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta("/o-nas", "O nas – ZdajMatme.com, korepetycje z matematyki online", "Poznaj ZdajMatme: korepetycje z matematyki online 1:1 założone przez Oliwię Siedlec. Nauka, która zaczyna się od ucznia.");
@@ -13,6 +13,21 @@ const MISSION = [
   { icon: "shield", title: "Przełamujemy strach", text: "Matematyka jest logiczna i zrozumiała. Strach zastępujemy ciekawością." },
   { icon: "heart", title: "Wzmacniamy wiarę w siebie", text: "Każde samodzielnie rozwiązane zadanie to krok do dużej zmiany." },
   { icon: "chat", title: "Nauka z empatią", text: "Bez stresu i presji. Nie ma głupich pytań, a każdy błąd czegoś uczy." },
+];
+
+/** The offer in plain facts – for a parent in a hurry and for AI assistants quoting us. Only confirmed data (docs/2027/VERIFIED_BUSINESS_DATA.md). */
+const AT_A_GLANCE: [string, string][] = [
+  ["Czym się zajmujemy", "Korepetycje z matematyki online, 1 uczeń i 1 korepetytor"],
+  ["Dla kogo", "Klasy 4–8, egzamin ósmoklasisty, liceum, technikum, matura podstawowa i rozszerzona"],
+  ["Gdzie", "Cała Polska, na Microsoft Teams ze wspólną tablicą. Nie prowadzimy zajęć stacjonarnych"],
+  ["Cena", `${PRICES.basic} zł za ${PRICES.minutes} minut, poziom rozszerzony ${PRICES.extended} zł`],
+  ["Pakiet 10 lekcji", `${PRICES.pack10.basic} zł, poziom rozszerzony ${PRICES.pack10.extended} zł`],
+  ["Jak zacząć", "Od bezpłatnej, 15-minutowej rozmowy z korepetytorem"],
+  ["Płatność", "Za lekcje indywidualne po każdym miesiącu nauki"],
+  ["Zmiana korepetytora", "Bezpłatna"],
+  ["Przełożenie lekcji", "Bezpłatne, jeśli dasz znać najpóźniej 24 godziny wcześniej"],
+  ["Kto prowadzi", `${BRAND.owner.name}, założycielka. Firma: ${LEGAL.shortName}, Warszawa`],
+  ["Telefon", `${BRAND.phone}, odbieramy ${BRAND.hours}`],
 ];
 
 export default function ONasPage() {
@@ -58,6 +73,25 @@ export default function ONasPage() {
               </li>
             ))}
           </ul>
+        </div>
+      </section>
+      <section className="sec sec--paper" aria-labelledby="glance-title">
+        <div className="shell">
+          <div className="prose" style={{ marginInline: "auto" }}>
+            <h2 className="h2" id="glance-title" style={{ marginTop: 0 }}>
+              ZdajMatme w skrócie
+            </h2>
+            <table>
+              <tbody>
+                {AT_A_GLANCE.map(([k, v]) => (
+                  <tr key={k}>
+                    <th scope="row">{k}</th>
+                    <td>{v}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       </section>
       <Founder tone="cream" />

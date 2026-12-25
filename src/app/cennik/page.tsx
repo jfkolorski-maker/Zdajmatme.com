@@ -80,7 +80,7 @@ export default function CennikPage() {
             <p>
               Lekcje 1-na-1 są najlepsze, gdy uczeń ma konkretne zaległości albo potrzebuje tempa dopasowanego do siebie. Kurs w małej
               grupie jest tańszy za godzinę i prowadzi przez cały materiał egzaminu krok po kroku. Nie wiesz, co wybrać? Zadzwoń albo
-              wypełnij krótki formularz poniżej – doradzimy. Więcej o lekcjach: <A href="/korepetycje-indywidualne">korepetycje z matematyki online</A>.
+              wypełnij krótki formularz poniżej – doradzimy. Więcej o lekcjach: <A href="/korepetycje-indywidualne">korepetycje z matematyki online</A>. Porównanie z cenami w Polsce: <A href="/poradnik/ile-kosztuja-korepetycje-z-matematyki">ile kosztują korepetycje z matematyki</A>.
             </p>
           </>
         ),
